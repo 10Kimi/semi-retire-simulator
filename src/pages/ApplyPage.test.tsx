@@ -19,15 +19,25 @@ describe('ApplyPage（同意のページ、FI_project #146）', () => {
     expect(html).not.toContain('仮の行き先');
   });
 
-  it('要点に返金・提供時期・投資助言ではないこと・全文へのリンクがある', () => {
+  it('最初はチェックが押せない（disabled）', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter>
         <ApplyPage />
       </MemoryRouter>,
     );
+    expect(html).toMatch(/<input[^>]*type="checkbox"[^>]*disabled/);
+    expect(html).toContain('最後までお読みいただくと、同意できます');
+  });
+
+  it('規約の全文（第1条・返金・投資助言）が出て、全文へのリンクがある', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <ApplyPage />
+      </MemoryRouter>,
+    );
+    expect(html).toContain('第1条');
     expect(html).toContain('返金');
-    expect(html).toContain('2027年2月1日');
-    expect(html).toContain('投資助言ではありません');
+    expect(html).toContain('投資助言');
     expect(html).toContain('href="/terms"');
   });
 });

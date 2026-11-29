@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
+import MarkdownContent from '../components/MarkdownContent'
 import { SEOHead } from '../components/seo/SEOHead'
+import termsText from '../content/terms.md?raw'
 
 // 申し込みの前の同意のページ（#146）。
 // 「次へ」の先は Stripe Checkout ができるまで仮（別の cc-task）。
@@ -9,12 +11,24 @@ import { SEOHead } from '../components/seo/SEOHead'
 export default function ApplyPage() {
   const [agreed, setAgreed] = useState(false)
   const [proceeded, setProceeded] = useState(false)
+  const [read, setRead] = useState(false)
+  const boxRef = useRef<HTMLDivElement>(null)
+
+  // 最後まで来たら（または最初から収まっていたら）押せるようにする。一度来たら押せるまま
+  const checkEnd = useCallback(() => {
+    const el = boxRef.current
+    if (!el) return
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 4) setRead(true)
+  }, [])
+  useEffect(() => {
+    checkEnd()
+  }, [checkEnd])
 
   return (
     <>
       <SEOHead
         title="お申し込みの前に | ウェルスプログラム"
-        description="ウェルスプログラムのお申し込みの前に、利用規約の要点をご確認ください。"
+        description="ウェルスプログラムのお申し込みの前に、利用規約の全文をご確認ください。"
         canonical="/apply"
         noindex
       />
@@ -23,44 +37,34 @@ export default function ApplyPage() {
           <div className="max-w-3xl mx-auto px-4 md:px-6 space-y-6 text-gray-800">
             <h1 className="text-2xl md:text-3xl font-bold">お申し込みの前に</h1>
             <p className="leading-relaxed">
-              お支払いの前に、利用規約の要点をご確認ください。同意いただいた方だけ、お支払いの画面に進めます。
+              お支払いの前に、利用規約の全文をご確認ください。同意いただいた方だけ、お支払いの画面に進めます。
             </p>
 
             <section className="rounded-lg border border-gray-200 bg-white p-5 space-y-4">
-              <h2 className="text-lg font-bold">要点</h2>
-              <ul className="list-disc pl-6 space-y-3 text-sm md:text-base leading-relaxed">
-                <li>
-                  <strong>返金：</strong>
-                  デジタルの商品で、お支払いと同時にご利用いただけるため、お支払いのあとの返金・申込みの撤回（クーリング・オフを含む）はお受けしません。
-                  ただし、当社の事情でご提供できなかったとき、二重にお支払いいただいたときは返金します。
-                </li>
-                <li>
-                  <strong>提供期間・提供時期：</strong>
-                  提供の開始は 2027年2月1日です。ご利用いただける期間は、利用規約 第5条のとおりです。
-                </li>
-                <li>
-                  <strong>投資助言ではありません：</strong>
-                  本サービスは、お金の仕組みを考えるための教育と、計算結果の表示です。特定の金融商品を勧めたり、個別の投資の助言を行うものではありません。投資の判断と結果は、ご自身が責任を負います。
-                </li>
-                <li>
-                  <strong>アカウントの共有・転載の禁止：</strong>
-                  アカウントの共有・譲渡と、動画・ツール・資料の無断転載はできません。
-                </li>
-              </ul>
+              <div
+                ref={boxRef}
+                onScroll={checkEnd}
+                tabIndex={0}
+                aria-label="利用規約の全文"
+                className="max-h-96 overflow-y-auto rounded border border-gray-200 p-4"
+              >
+                <MarkdownContent>{termsText}</MarkdownContent>
+              </div>
               <p className="text-sm">
-                全文は
+                {read ? 'お読みいただきありがとうございます。' : '最後までお読みいただくと、同意できます。'}
                 <Link to="/terms" target="_blank" rel="noopener noreferrer" className="text-blue-700 underline mx-1">
                   利用規約（別のタブで開きます）
                 </Link>
-                でご覧いただけます。
+                でも読めます。
               </p>
             </section>
 
-            <label className="flex items-start gap-3 cursor-pointer">
+            <label className={`flex items-start gap-3 ${read ? 'cursor-pointer' : 'cursor-not-allowed opacity-50'}`}>
               <input
                 type="checkbox"
                 className="mt-1 h-5 w-5"
                 checked={agreed}
+                disabled={!read}
                 onChange={(e) => {
                   setAgreed(e.target.checked)
                   if (!e.target.checked) setProceeded(false)
