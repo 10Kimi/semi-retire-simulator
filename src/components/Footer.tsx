@@ -17,6 +17,12 @@ export default function Footer() {
           <span className="text-gray-300" aria-hidden="true">
             ·
           </span>
+          <Link to="/terms" className="hover:text-gray-900 hover:underline">
+            利用規約
+          </Link>
+          <span className="text-gray-300" aria-hidden="true">
+            ·
+          </span>
           <a
             href="https://largogk.jp/tokushoho.html"
             target="_blank"
