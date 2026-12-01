@@ -61,6 +61,17 @@ describe('RiskResultDisplay', () => {
     expect(html).not.toContain('min(');
   });
 
+  it('無料：「リスク許容度の3つの段階」の一覧は 成長重視 → バランス → 安定重視 の順', () => {
+    const html = render(result(5, 6, 5));
+    const sec = html.slice(html.indexOf('リスク許容度の3つの段階'));
+    const g = sec.indexOf('成長重視');
+    const b = sec.indexOf('バランス');
+    const s = sec.indexOf('安定重視');
+    expect(g).toBeGreaterThan(-1);
+    expect(g).toBeLessThan(b);
+    expect(b).toBeLessThan(s);
+  });
+
   it('無料：Lv6・Lv7 はどちらも成長重視', () => {
     expect(render(result(6))).toContain('成長重視');
     expect(render(result(7))).toContain('成長重視');

@@ -72,7 +72,7 @@ export function FreeRiskResult({ result, onRetry }: Props) {
       <div className="bg-white rounded-xl border border-gray-200 p-5">
         <h3 className="text-sm font-bold text-gray-800 mb-3">リスク許容度の3つの段階</h3>
         <div className="space-y-1.5">
-          {RISK_TIER_DEFS.map((def) => {
+          {[...RISK_TIER_DEFS].reverse().map((def) => {
             const isActive = def.key === tier.key;
             return (
               <div
