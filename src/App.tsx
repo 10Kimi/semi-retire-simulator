@@ -9,6 +9,7 @@ import MonthlyAdvisorPage from './pages/MonthlyAdvisorPage';
 import RebalancePage from './pages/RebalancePage';
 import PortfolioCustomizePage from './pages/PortfolioCustomizePage';
 import AboutPage from './pages/AboutPage';
+import FreeSignupPage from './pages/FreeSignupPage';
 import TermsPage from './pages/TermsPage';
 import RiskToleranceLPPage from './pages/tools/RiskToleranceLPPage';
 import RetirementSimulationLPPage from './pages/tools/RetirementSimulationLPPage';
@@ -49,7 +50,8 @@ function App() {
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/free" element={<FreeSignupPage />} />
+        <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="*" element={<AuthGatePage />} />
@@ -70,7 +72,8 @@ function App() {
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
-          <Route path="/about" element={<AboutPage />} />
+          <Route path="/free" element={<FreeSignupPage />} />
+        <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="*" element={<EmailConfirmationPending email={user.email ?? ''} />} />
@@ -95,6 +98,7 @@ function App() {
         <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
         <Route path="/tools/age50s" element={<Age50sLPPage />} />
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
+        <Route path="/free" element={<FreeSignupPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
