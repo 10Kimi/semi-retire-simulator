@@ -47,11 +47,14 @@ export default function FreeSignupPage() {
           <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-8 md:space-y-10">
             <header>
               <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                資産運用を、長く続けるために。
+                その運用、20年続けられる形になっていますか？
               </h1>
               <p className="text-lg md:text-xl text-gray-600 mt-4">
-                続けるための「自分の許容度」と「持ち方」を、診断2つと解説動画3本で確かめます。
+                続けるための「自分の許容度」と「持ち方」を、診断2つと解説動画3本（メールで3日間、1日1本）で確かめます。
               </p>
+              <div className="mt-6">
+                <SignupButton />
+              </div>
             </header>
 
             <section>
@@ -108,6 +111,13 @@ export default function FreeSignupPage() {
                 登録後に確認のメールが届きます。リンクを押すと登録が完了し、1通目が届きます。
               </p>
               <SignupButton />
+            </section>
+
+            <section>
+              <h2 className={H2}>運営者より</h2>
+              <p>
+                正直に言います。私自身、投資のつもりで投機をやっていました。大きく増えたところで売ってしまい、続けられる設計が要ると気づきました。気持ちの強さではなく、あらかじめ設計しておくことが、続ける土台になる。その考えで、この診断と動画をつくっています。
+              </p>
             </section>
 
             <section>
