@@ -83,7 +83,7 @@ export default function FreeSignupPage() {
               <p>
                 相場が上がっているときは、
                 <br />
-                多くの人が<em className="italic text-gray-600">「自分は長く続けられる」</em>と思っています。
+                多くの人が<span className="underline decoration-gray-400 decoration-dotted decoration-2 underline-offset-4">「自分は長く続けられる」</span>と思っています。
               </p>
               <p className={P}>
                 資産が順調に増えていく状況では、
@@ -104,7 +104,7 @@ export default function FreeSignupPage() {
               <p className={P}>
                 資産がどんどん減っていく画面を、毎日見ているうちに。
                 <br />
-                <em className="italic text-gray-600">「これ以上減る前に」</em>と、売ってしまう。
+                <span className="underline decoration-gray-400 decoration-dotted decoration-2 underline-offset-4">「これ以上減る前に」</span>と、売ってしまう。
               </p>
               <Gap />
               <p>いわゆる、狼狽売りです。</p>
@@ -116,7 +116,7 @@ export default function FreeSignupPage() {
               </p>
               <Gap />
               <p>
-                <em className="italic text-gray-600">「いったん売って、底で買い直せばいい」。</em>
+                <span className="underline decoration-gray-400 decoration-dotted decoration-2 underline-offset-4">「いったん売って、底で買い直せばいい」。</span>
               </p>
               <Gap />
               <p>
@@ -127,7 +127,7 @@ export default function FreeSignupPage() {
               <p className={P}>
                 下がっているあいだは、怖くて買えない。
                 <br />
-                上がり始めると、<em className="italic text-gray-600">「また下がるかも」</em>と思って買えない。
+                上がり始めると、<span className="underline decoration-gray-400 decoration-dotted decoration-2 underline-offset-4">「また下がるかも」</span>と思って買えない。
               </p>
               <p className={P}>
                 気づいたときには、
