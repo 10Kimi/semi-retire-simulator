@@ -41,9 +41,9 @@ function InlineCTA() {
 }
 
 const SECTION = 'bg-white pt-12 md:pt-20'
-const BODY = 'max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8'
+const BODY = '[word-break:auto-phrase] max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8'
 const H2 = 'text-3xl md:text-4xl font-bold text-gray-800 mb-8'
-const BAND = 'bg-gray-900 text-white text-center py-8 px-6 rounded-lg text-xl md:text-2xl my-10'
+const BAND = 'bg-gray-900 text-white text-center py-8 px-6 rounded-lg text-lg md:text-2xl my-10 [word-break:auto-phrase]'
 const MARK = 'bg-yellow-200 px-1 rounded'
 
 export default function FreeSignupPage() {
@@ -67,8 +67,8 @@ export default function FreeSignupPage() {
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 max-w-3xl mx-auto px-6 py-32 text-white">
             <p className="text-xl md:text-2xl text-white/80">あなたに、ひとつ質問です。</p>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold leading-tight mt-4">
-              「ずっと続けられる」と言い切れる
+            <h1 className="text-2xl md:text-4xl font-bold leading-tight mt-4 [word-break:auto-phrase] [text-wrap:balance]">
+              「ずっと続けられる」と<wbr />言い切れる
               <br />
               仕組みを、持っていますか？
             </h1>
