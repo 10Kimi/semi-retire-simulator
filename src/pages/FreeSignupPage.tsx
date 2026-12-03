@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
@@ -40,7 +41,75 @@ function InlineCTA() {
   )
 }
 
-const SECTION = 'bg-white pt-12 md:pt-20'
+const CARD =
+  'bg-blue-50 border border-blue-100 border-l-4 border-l-blue-500 rounded-lg p-4 shadow-sm flex gap-4 items-start'
+const NUM =
+  'shrink-0 w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center'
+
+// 読んでいる間ついてくる登録の枠（ページの半分から。一番下の登録の枠が見えている間は隠す）
+function FollowingSignup() {
+  const [past, setPast] = useState(false)
+  const [bottomVisible, setBottomVisible] = useState(false)
+  const [dismissed, setDismissed] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const total = document.documentElement.scrollHeight - window.innerHeight
+      setPast(total > 0 && window.scrollY / total >= 0.5)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const el = document.getElementById('free-signup-bottom')
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([e]) => setBottomVisible(e.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  if (!isSignupFormReady() || dismissed) return null
+  const show = past && !bottomVisible
+  const base = `transition-opacity motion-reduce:transition-none duration-300 ${
+    show ? 'opacity-100' : 'opacity-0 pointer-events-none'
+  }`
+  const close = (
+    <button
+      type="button"
+      onClick={() => setDismissed(true)}
+      aria-label="閉じる"
+      className="absolute top-2 right-3 text-gray-400 hover:text-gray-600 text-lg"
+    >
+      ✕
+    </button>
+  )
+  return (
+    <>
+      <div
+        data-testid="follow-signup-pc"
+        aria-hidden={!show}
+        className={`${base} hidden md:block fixed bottom-6 right-6 z-40 max-w-xs bg-white shadow-lg rounded-xl p-5 border border-gray-100`}
+      >
+        {close}
+        <p className="font-bold text-gray-800 mb-4 pr-6">診断2つと解説動画3本を無料で</p>
+        <SignupButton />
+      </div>
+      <div
+        data-testid="follow-signup-sp"
+        aria-hidden={!show}
+        className={`${base} md:hidden fixed inset-x-0 bottom-0 z-40 bg-white border-t border-gray-200 px-4 pt-6 pb-3`}
+      >
+        {close}
+        <SignupButton />
+      </div>
+      <div className="h-24 md:hidden" aria-hidden="true" />
+    </>
+  )
+}
+
+const SECTION ='bg-white pt-12 md:pt-20'
 const BODY = '[word-break:auto-phrase] max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8'
 const H2 = 'text-3xl md:text-4xl font-bold text-gray-800 mb-8'
 const BAND = 'bg-gray-900 text-white text-center py-8 px-6 rounded-lg text-lg md:text-2xl my-10 [word-break:auto-phrase]'
@@ -215,19 +284,28 @@ export default function FreeSignupPage() {
           <div className={BODY}>
             <h2 className={H2}>受け取れるもの</h2>
             <ol className="space-y-4">
-              <li className="border border-gray-200 rounded-lg p-4">
-                <p className="font-bold text-gray-800">① リスク許容度診断（20問）</p>
-                <p className="mt-1">
-                  自分がどこまでの値動きを受け止められるかを、計算で確かめます。結果は3段階で表示されます。
-                </p>
+              <li className={CARD}>
+                <span className={NUM}>①</span>
+                <div>
+                  <p className="font-bold text-gray-800">リスク許容度診断（20問）</p>
+                  <p className="mt-1">
+                    自分がどこまでの値動きを受け止められるかを、計算で確かめます。結果は3段階で表示されます。
+                  </p>
+                </div>
               </li>
-              <li className="border border-gray-200 rounded-lg p-4">
-                <p className="font-bold text-gray-800">② ポートフォリオ診断（PF診断）</p>
-                <p className="mt-1">今のポートフォリオのリスク量を計算し、①とのズレを確かめます。</p>
+              <li className={CARD}>
+                <span className={NUM}>②</span>
+                <div>
+                  <p className="font-bold text-gray-800">ポートフォリオ診断（PF診断）</p>
+                  <p className="mt-1">今のポートフォリオのリスク量を計算し、①とのズレを確かめます。</p>
+                </div>
               </li>
-              <li className="border border-gray-200 rounded-lg p-4">
-                <p className="font-bold text-gray-800">③ 診断の見方を解説する動画3本</p>
-                <p className="mt-1">登録の確認のあと、メールで1日1本ずつ届きます。</p>
+              <li className={CARD}>
+                <span className={NUM}>③</span>
+                <div>
+                  <p className="font-bold text-gray-800">診断の見方を解説する動画3本</p>
+                  <p className="mt-1">登録の確認のあと、メールで1日1本ずつ届きます。</p>
+                </div>
               </li>
             </ol>
           </div>
@@ -244,7 +322,7 @@ export default function FreeSignupPage() {
           </div>
         </section>
 
-        <section className="bg-gray-50 mt-12 md:mt-20 py-12 md:py-16">
+        <section id="free-signup-bottom" className="bg-gray-50 mt-12 md:mt-20 py-12 md:py-16">
           <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed text-center">
             <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-2">
               メールアドレスを登録して受け取る
@@ -278,6 +356,7 @@ export default function FreeSignupPage() {
           </div>
         </section>
       </Layout>
+      <FollowingSignup />
     </>
   )
 }
