@@ -17,6 +17,9 @@ import RetirementLPPage from './pages/tools/RetirementLPPage';
 import ToolsHubPage from './pages/tools/ToolsHubPage';
 import PremiumGate from './components/PremiumGate';
 import ResetPasswordPage from './pages/ResetPasswordPage';
+import PreorderA from './pages/preorder/PreorderA';
+import PreorderB from './pages/preorder/PreorderB';
+import PreorderC from './pages/preorder/PreorderC';
 // 有料版で復活予定
 // import AssessmentPage from './pages/AssessmentPage';
 // import PortfolioDiagnosisPage from './pages/PortfolioDiagnosisPage';
@@ -51,6 +54,9 @@ function App() {
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/preorder/a" element={<PreorderA />} />
+          <Route path="/preorder/b" element={<PreorderB />} />
+          <Route path="/preorder/c" element={<PreorderC />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="*" element={<AuthGatePage />} />
         </Routes>
@@ -72,6 +78,9 @@ function App() {
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/preorder/a" element={<PreorderA />} />
+          <Route path="/preorder/b" element={<PreorderB />} />
+          <Route path="/preorder/c" element={<PreorderC />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="*" element={<EmailConfirmationPending email={user.email ?? ''} />} />
         </Routes>
@@ -97,6 +106,9 @@ function App() {
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        <Route path="/preorder/a" element={<PreorderA />} />
+        <Route path="/preorder/b" element={<PreorderB />} />
+        <Route path="/preorder/c" element={<PreorderC />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         {/* 有料版で復活予定 */}
         {/* <Route path="/assessment" element={<AssessmentPage />} /> */}
