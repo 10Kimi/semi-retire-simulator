@@ -4,14 +4,16 @@ import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
 import { FREE_SIGNUP_FORM_URL, isSignupFormReady } from '../lib/freeSignup'
 
-function SignupButton() {
+function SignupButton({ compact = false }: { compact?: boolean }) {
   if (isSignupFormReady()) {
     return (
       <a
         href={FREE_SIGNUP_FORM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-10 py-5 rounded-lg transition-colors"
+        className={`inline-block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors ${
+          compact ? 'text-base px-6 py-3 whitespace-nowrap text-center' : 'sm:w-auto text-lg px-10 py-5'
+        }`}
       >
         メールアドレスを登録する →
       </a>
@@ -90,11 +92,11 @@ function FollowingSignup() {
       <div
         data-testid="follow-signup-pc"
         aria-hidden={!show}
-        className={`${base} hidden md:block fixed bottom-6 right-6 z-40 max-w-xs bg-white shadow-lg rounded-xl p-5 border border-gray-100`}
+        className={`${base} hidden md:block fixed bottom-6 right-6 z-40 w-80 bg-white shadow-lg rounded-xl p-5 border border-gray-100`}
       >
         {close}
         <p className="font-bold text-gray-800 mb-4 pr-6">診断2つと解説動画3本を無料で</p>
-        <SignupButton />
+        <SignupButton compact />
       </div>
       <div
         data-testid="follow-signup-sp"
@@ -285,7 +287,7 @@ export default function FreeSignupPage() {
             <h2 className={H2}>受け取れるもの</h2>
             <ol className="space-y-4">
               <li className={CARD}>
-                <span className={NUM}>①</span>
+                <span className={NUM}>1</span>
                 <div>
                   <p className="font-bold text-gray-800">リスク許容度診断（20問）</p>
                   <p className="mt-1">
@@ -294,14 +296,14 @@ export default function FreeSignupPage() {
                 </div>
               </li>
               <li className={CARD}>
-                <span className={NUM}>②</span>
+                <span className={NUM}>2</span>
                 <div>
                   <p className="font-bold text-gray-800">ポートフォリオ診断（PF診断）</p>
                   <p className="mt-1">今のポートフォリオのリスク量を計算し、①とのズレを確かめます。</p>
                 </div>
               </li>
               <li className={CARD}>
-                <span className={NUM}>③</span>
+                <span className={NUM}>3</span>
                 <div>
                   <p className="font-bold text-gray-800">診断の見方を解説する動画3本</p>
                   <p className="mt-1">登録の確認のあと、メールで1日1本ずつ届きます。</p>
