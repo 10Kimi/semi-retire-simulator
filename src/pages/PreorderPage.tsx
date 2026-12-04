@@ -50,76 +50,84 @@ const CARD =
 const NUM =
   'shrink-0 w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center'
 
-/** 無料の診断とプログラムの比較（PC は表、スマホは行ごとのカード） */
-const COMPARE: [string, string, string][] = [
-  ['自分の耐震基準', '3つの段階の目安', '7つの段階で細かく測り、段階ごとのモデル配分まで出る'],
-  [
-    '配分（家の設計）',
-    '今の持ち方とのズレが分かる',
-    'モデル配分から自分で動かして決める。その配分で10年・20年続けたらどう動きうるかを、1000通りの値動きで試す',
-  ],
-  [
-    '毎月の積み立て',
-    '—',
-    'どの口座の、どの商品に、今月いくら入れるかを毎月計算。割高・割安の指標も見て入れる先を調整する',
-  ],
-  [
-    '暴落の日',
-    '—',
-    '暴落のときに使うお金（待機資金）を別枠でためておき、高値から −20%・−30%・−40% に入ったら、いくら入れるかが出る',
-  ],
-  [
-    'ずれの戻し',
-    '—',
-    '目標の配分とのずれと、戻すのに必要な額を計算。マネーフォワード ME の資産のページを貼り付けて残高を取り込める',
-  ],
-  ['生活のお金', '—', '生活費6か月分の緊急避難資金を、投資と分けて決める'],
-  [
-    '講義',
-    '診断の見方の動画3本',
-    '講義の動画8本で、許容度の計測 → 緊急避難資金 → 配分の設計 → 今の資産の引っ越し → 毎月の積み立て → 半年〜1年に一度の点検、を順に決めていく',
-  ],
+/** 入口から最後までの流れ（講義の順）。free が null の段は無料の診断では扱わない */
+const FLOW: { title: string; free: string | null; lecture: string; tool: string | null }[] = [
+  {
+    title: '自分の耐震基準を測る',
+    free: '3つの段階の目安',
+    lecture: 'リスク許容度とは何か、どう測るか',
+    tool: 'リスク許容度診断を7つの段階で。段階ごとのモデル配分まで出る',
+  },
+  {
+    title: '生活のお金を分けておく',
+    free: null,
+    lecture: '緊急避難資金（生活費6か月分）を、投資と切り離して持つ',
+    tool: null,
+  },
+  {
+    title: '自分の配分を設計する',
+    free: '今の持ち方とのずれが分かる',
+    lecture: '今の資産を診断して、許容度の範囲に収まる配分をつくる',
+    tool: '配分を自分で動かして決める道具。10年・20年先の動きの幅も試せる',
+  },
+  {
+    title: '今の資産を、新しい配分へ引っ越す',
+    free: null,
+    lecture: 'iDeCo・NISA・特定口座・現金にまたがる、最初の一度の移し方',
+    tool: '口座ごとのワークシート',
+  },
+  {
+    title: '毎月積み立てる（暴落の日も）',
+    free: null,
+    lecture: '毎月の額の決め方と、暴落の日に待機資金を入れる決まり',
+    tool: '月次投資アドバイザー：今月、どの口座のどの商品にいくら入れるか',
+  },
+  {
+    title: '半年〜1年に一度、配分を戻す',
+    free: null,
+    lecture: 'ずれをどう確かめ、どれだけずれたら戻すか',
+    tool: 'リバランスツール：ずれと戻す額。マネーフォワード ME から残高を取り込める',
+  },
 ]
 
-function CompareTable() {
+function FlowSteps() {
   return (
-    <>
-      <div className="hidden md:block overflow-hidden rounded-lg border border-gray-200">
-        <table className="w-full text-left text-base">
-          <thead>
-            <tr className="bg-gray-50">
-              <th className="p-4 w-[22%]"></th>
-              <th className="p-4 w-[26%] text-gray-600 font-bold">無料の診断</th>
-              <th className="p-4 text-blue-700 font-bold bg-blue-50">プログラム</th>
-            </tr>
-          </thead>
-          <tbody>
-            {COMPARE.map(([label, free, paid]) => (
-              <tr key={label} className="border-t border-gray-200 align-top">
-                <th className="p-4 font-bold text-gray-800">{label}</th>
-                <td className="p-4 text-gray-500">{free}</td>
-                <td className="p-4 text-gray-800 bg-blue-50/50">{paid}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="md:hidden space-y-4">
-        {COMPARE.map(([label, free, paid]) => (
-          <div key={label} className="rounded-lg border border-gray-200 overflow-hidden">
-            <p className="bg-gray-50 px-4 py-2 font-bold text-gray-800">{label}</p>
-            <div className="px-4 py-3 text-sm text-gray-500">
-              <span className="font-bold mr-2">無料</span>
-              {free}
-            </div>
-            <div className="px-4 py-3 bg-blue-50 text-gray-800">
-              <span className="font-bold text-blue-700 mr-2">プログラム</span>
-              {paid}
+    <ol className="relative space-y-4">
+      {FLOW.map((step, i) => (
+        <li key={step.title} className="relative flex gap-4">
+          {i < FLOW.length - 1 && (
+            <span aria-hidden className="absolute left-4 top-10 -bottom-4 w-0.5 bg-blue-200" />
+          )}
+          <span className={`${NUM} relative z-10 mt-3`}>{i + 1}</span>
+          <div className="flex-1 rounded-lg border border-gray-200 overflow-hidden bg-white shadow-sm">
+            <p className="px-4 py-3 font-bold text-gray-800 bg-gray-50">{step.title}</p>
+            <div className="md:grid md:grid-cols-[11rem_1fr]">
+              <div className="px-4 py-3 text-sm text-gray-500 border-b md:border-b-0 md:border-r border-gray-200">
+                <span className="font-bold mr-2 md:block md:mr-0 md:mb-1">無料の診断</span>
+                {step.free ?? <span className="text-gray-400">ありません</span>}
+              </div>
+              <div className="px-4 py-3 bg-blue-50/60 space-y-1">
+                <p className="font-bold text-blue-700 text-sm">プログラム</p>
+                <p>
+                  <span className="inline-block text-xs font-bold text-blue-700 border border-blue-300 rounded px-1.5 mr-2 align-[2px]">
+                    講義
+                  </span>
+                  {step.lecture}
+                </p>
+                {step.tool && (
+                  <p>
+                    <span className="inline-block text-xs font-bold text-blue-700 border border-blue-300 rounded px-1.5 mr-2 align-[2px]">
+                      道具
+                    </span>
+                    {step.tool}
+                  </p>
+                )}
+              </div>
             </div>
           </div>
-        ))}
-      </div>
-    </>
+        </li>
+      ))}
+    </ol>
   )
 }
 
@@ -162,7 +170,7 @@ export default function PreorderPage() {
     <>
       <SEOHead
         title="先行予約｜お金の仕組み化プログラム"
-        description="リスク許容度を7つの段階で測り、配分を設計し、毎月の積み立てと暴落の日の手順まで仕組みにする講義とツール。2027年2月1日から。1月31日まで先行予約を受け付けています。"
+        description="リスク許容度の計測から、配分の設計、今の資産の引っ越し、毎月の積み立て、定期的なリバランスまで、一本につながる講義とツール。2027年2月1日から。1月31日まで先行予約を受け付けています。"
         canonical="/preorder"
         noindex
       />
@@ -222,36 +230,32 @@ export default function PreorderPage() {
               を、自分の手でそろえます。
             </p>
 
-            <h3 className={H3}>いちばん大きい違いは、この2つです</h3>
-            <ol className="space-y-4">
-              <li className={CARD}>
-                <span className={NUM}>1</span>
-                <div>
-                  <p className="font-bold text-gray-800">耐震基準を、3つではなく7つの段階で測る</p>
-                  <p className="mt-1">
-                    無料の診断は「安定重視・バランス・成長重視」の3つの目安です。プログラムでは同じ診断を7つの段階に細かく分け、段階ごとのモデル配分まで出します。基準が細かいほど、自分にちょうど合う家を設計できます。
-                  </p>
-                </div>
-              </li>
-              <li className={CARD}>
-                <span className={NUM}>2</span>
-                <div>
-                  <p className="font-bold text-gray-800">
-                    その配分で、資産がこの先どう動きうるかを、先に見ておける
-                  </p>
-                  <p className="mt-1">
-                    配分を動かすたびに、10年・20年と続けた場合の資産の推移を、1000通りの値動きで試して表示します（モンテカルロ・シミュレーション）。うまくいった場合だけでなく、悪い年が続いた場合の幅も、数字で見ておけます。
-                  </p>
-                  <p className="mt-2">
-                    先に悪い場合まで見ておくと、実際に下がったときにも、
-                    <span className={LINE}>「想定の内側だ」と分かって、慌てずに続けられます。</span>
-                  </p>
-                </div>
-              </li>
-            </ol>
+            <h3 className={H3}>いちばん大きい違いは、入口から最後までが一本につながること</h3>
+            <p>
+              無料の診断は、流れのいちばん最初の部分です。プログラムでは、
+              <b>測る → 設計する → 引っ越す → 毎月積み立てる → 定期的に戻す</b>
+              までの全部を、講義の動画でやり方を、道具で計算を、そろえています。
+            </p>
+            <p>
+              <span className={MARK}>入口のあとを、自分で調べて組み立てる必要はありません。</span>
+            </p>
+            <FlowSteps />
+            <p>
+              途中のどこかが抜けると、そこで手が止まります。最初の診断から最後のリバランスまでがつながって、はじめて
+              <span className={LINE}>ずっと続けられる仕組み</span>になります。
+            </p>
 
-            <h3 className={H3}>並べると、こうなります</h3>
-            <CompareTable />
+            <h3 className={H3}>細かいところでも、違いがあります</h3>
+            <ul className="list-disc pl-6 space-y-3">
+              <li>
+                <b>耐震基準を、3つではなく7つの段階で測ります。</b>
+                無料の診断は「安定重視・バランス・成長重視」の3つの目安です。基準が細かいほど、自分にちょうど合う配分を設計できます。
+              </li>
+              <li>
+                <b>その配分で、資産がこの先どう動きうるかを先に見ておけます。</b>
+                10年・20年と続けた場合の推移を、1000通りの値動きで試します（モンテカルロ・シミュレーション）。悪い年が続いた場合の幅まで見ておくと、実際に下がったときにも「想定の内側だ」と分かって、慌てずに続けられます。
+              </li>
+            </ul>
 
             <h3 className={H3}>1年の使い方</h3>
             <dl className="divide-y divide-gray-200 border-y border-gray-200">
