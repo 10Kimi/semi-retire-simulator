@@ -45,8 +45,6 @@ const H2 = 'text-3xl md:text-4xl font-bold text-gray-800 mb-8'
 const H3 = 'text-xl md:text-2xl font-bold text-gray-800 mt-12 mb-4'
 const MARK = 'bg-yellow-200 px-1 rounded'
 const LINE = 'underline decoration-blue-400 decoration-2 underline-offset-4'
-const CARD =
-  'bg-blue-50 border border-blue-100 border-l-4 border-l-blue-500 rounded-lg p-4 md:p-5 shadow-sm flex gap-4 items-start'
 const NUM =
   'shrink-0 w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center'
 
@@ -57,12 +55,6 @@ const FLOW: { title: string; free: string | null; lecture: string; tool: string 
     free: '3つの段階の目安',
     lecture: 'リスク許容度とは何か、どう測るか',
     tool: 'リスク許容度診断を7つの段階で。段階ごとのモデル配分まで出る',
-  },
-  {
-    title: '生活のお金を分けておく',
-    free: null,
-    lecture: '緊急避難資金（生活費6か月分）を、投資と切り離して持つ',
-    tool: null,
   },
   {
     title: '自分の配分を設計する',
@@ -132,7 +124,7 @@ function FlowSteps() {
 }
 
 const YEAR: [string, string][] = [
-  ['最初に一度', '耐震基準を7つの段階で測り、配分を決める。緊急避難資金と待機資金の額も決める'],
+  ['最初に一度', '耐震基準を7つの段階で測り、配分を決める。暴落の日に使う待機資金の額も決める'],
   ['毎月', '今月どこにいくら積み立てるかを確かめる'],
   ['半年〜1年に一度', 'ずれを確かめて、戻す'],
   ['暴落の日', '決めてある額を、待機資金から入れる'],
@@ -270,54 +262,10 @@ export default function PreorderPage() {
               <span className={LINE}>一度建てた家に、点検しながら住み続ける。</span>そのための道具です。
             </p>
 
-            <h3 className={H3}>なぜ有料なのか</h3>
-            <ol className="space-y-4">
-              <li className={CARD}>
-                <span className={NUM}>1</span>
-                <div>
-                  <p className="font-bold text-gray-800">市場も、あなたの資産も、毎月動き続けるから</p>
-                  <p className="mt-1">
-                    割高・割安の指標や、資産ごとの値動きの大きさは、毎月取り直して計算に使っています。
-                  </p>
-                  <p className="mt-1">
-                    そして、あなたの資産も、積み立てと相場の動きで毎月変わっていきます。配分は何もしなくても少しずつずれていきますし、資産が増えたり、暮らしが変わったりすれば、受け止められる揺れの大きさも変わります。
-                  </p>
-                  <p className="mt-1">
-                    だから、一度設計して終わりではありません。毎月の計算と、定期的な点検を、同じ道具で続けていきます。そのための道具を、動かし続けています。
-                  </p>
-                </div>
-              </li>
-              <li className={CARD}>
-                <span className={NUM}>2</span>
-                <div>
-                  <p className="font-bold text-gray-800">あなたの口座と商品に合わせて計算するから</p>
-                  <p className="mt-1">
-                    無料の診断は、だれにでも同じ目安を出します。プログラムでは、ご自身の口座（NISA・iDeCo・特定口座）と、実際に買っている商品の単位で、毎月の額や戻す額を計算します。
-                  </p>
-                </div>
-              </li>
-              <li className={CARD}>
-                <span className={NUM}>3</span>
-                <div>
-                  <p className="font-bold text-gray-800">一度きりではなく、何年も使い続けるものだから</p>
-                  <p className="mt-1">
-                    提供の期間は定めていません（一回のお支払いで、続けて使えます）。ライフステージが変わるたびに、同じ道具で測り直し、設計し直せます。
-                  </p>
-                </div>
-              </li>
-            </ol>
-            <p>無料の診断は、これからも無料で使えます。年に一度の点検には、それで足ります。</p>
-            <p>
-              プログラムは、
-              <span className={LINE}>設計して、毎月の作業と暴落の日の手順まで仕組みにしたい人</span>
-              のためのものです。
-            </p>
-
             <h3 className={H3}>講義を終えたとき、手元に残るもの</h3>
             <p>講義を順に進めると、手元にはご自身の運用の設計図が残ります。</p>
             <ol className="list-decimal pl-6 space-y-2">
               <li>自分のリスク許容度（7つの段階のどこにいるか）</li>
-              <li>緊急避難資金の額（生活費6か月分）と、その置き場所</li>
               <li>自分で決めた目標の配分と、その配分で将来どう動きうるかの幅</li>
               <li>今の資産を、目標の配分へ移す手順（口座ごとのワークシート）</li>
               <li>
