@@ -45,81 +45,138 @@ const H2 = 'text-3xl md:text-4xl font-bold text-gray-800 mb-8'
 const H3 = 'text-xl md:text-2xl font-bold text-gray-800 mt-12 mb-4'
 const MARK = 'bg-yellow-200 px-1 rounded'
 const LINE = 'underline decoration-blue-400 decoration-2 underline-offset-4'
-const NUM =
-  'shrink-0 w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center'
-
-/** 入口から最後までの流れ（講義の順）。free が null の段は無料の診断では扱わない */
-const FLOW: { title: string; free: string | null; lecture: string; tool: string | null }[] = [
+/** 無料の診断とプログラムの比較（料金表の形。行は講義の順の5段） */
+type Cover = 'part' | 'none'
+const STEPS: { title: string; free: Cover; freeText: string; paid: string; lecture: string; tool: string }[] = [
   {
     title: '自分の耐震基準を測る',
-    free: '3つの段階の目安',
+    free: 'part',
+    freeText: '3つの段階の目安',
+    paid: '7つの段階で測り、段階ごとのモデル配分まで出す',
     lecture: 'リスク許容度とは何か、どう測るか',
-    tool: 'リスク許容度診断を7つの段階で。段階ごとのモデル配分まで出る',
+    tool: 'リスク許容度診断（7段階）',
   },
   {
     title: '自分の配分を設計する',
-    free: '今の持ち方とのずれが分かる',
-    lecture: '今の資産を診断して、許容度の範囲に収まる配分をつくる',
-    tool: '配分を自分で動かして決める道具。10年・20年先の動きの幅も試せる',
+    free: 'part',
+    freeText: '今の持ち方とのずれが分かる',
+    paid: '配分を自分で決めて、10年・20年先の動きの幅まで試す',
+    lecture: '許容度の範囲に収まる配分のつくり方',
+    tool: 'ポートフォリオ設計ツール',
   },
   {
     title: '今の資産を、新しい配分へ引っ越す',
-    free: null,
-    lecture: 'iDeCo・NISA・特定口座・現金にまたがる、最初の一度の移し方',
+    free: 'none',
+    freeText: 'なし',
+    paid: '口座ごとに、何をどれだけ移すかを決める',
+    lecture: 'iDeCo・NISA・特定口座・現金の移し方',
     tool: '口座ごとのワークシート',
   },
   {
     title: '毎月積み立てる（暴落の日も）',
-    free: null,
-    lecture: '毎月の額の決め方と、暴落の日に待機資金を入れる決まり',
-    tool: '月次投資アドバイザー：今月、どの口座のどの商品にいくら入れるか',
+    free: 'none',
+    freeText: 'なし',
+    paid: '今月どの口座のどの商品にいくら入れるか。暴落の日に入れる額も',
+    lecture: '毎月の額と、暴落の日の決まり',
+    tool: '月次投資アドバイザー',
   },
   {
     title: '半年〜1年に一度、配分を戻す',
-    free: null,
-    lecture: 'ずれをどう確かめ、どれだけずれたら戻すか',
-    tool: 'リバランスツール：ずれと戻す額。マネーフォワード ME から残高を取り込める',
+    free: 'none',
+    freeText: 'なし',
+    paid: '目標とのずれと、戻すのに必要な額を出す',
+    lecture: 'どれだけずれたら戻すか',
+    tool: 'リバランスツール',
   },
 ]
 
-function FlowSteps() {
+function Check() {
   return (
-    <ol className="relative space-y-4">
-      {FLOW.map((step, i) => (
-        <li key={step.title} className="relative flex gap-4">
-          {i < FLOW.length - 1 && (
-            <span aria-hidden className="absolute left-4 top-10 -bottom-4 w-0.5 bg-blue-200" />
-          )}
-          <span className={`${NUM} relative z-10 mt-3`}>{i + 1}</span>
-          <div className="flex-1 rounded-lg border border-gray-200 overflow-hidden bg-white shadow-sm">
-            <p className="px-4 py-3 font-bold text-gray-800 bg-gray-50">{step.title}</p>
-            <div className="md:grid md:grid-cols-[11rem_1fr]">
-              <div className="px-4 py-3 text-sm text-gray-500 border-b md:border-b-0 md:border-r border-gray-200">
-                <span className="font-bold mr-2 md:block md:mr-0 md:mb-1">無料の診断</span>
-                {step.free ?? <span className="text-gray-400">ありません</span>}
-              </div>
-              <div className="px-4 py-3 bg-blue-50/60 space-y-1">
-                <p className="font-bold text-blue-700 text-sm">プログラム</p>
-                <p>
-                  <span className="inline-block text-xs font-bold text-blue-700 border border-blue-300 rounded px-1.5 mr-2 align-[2px]">
-                    講義
-                  </span>
-                  {step.lecture}
-                </p>
-                {step.tool && (
-                  <p>
-                    <span className="inline-block text-xs font-bold text-blue-700 border border-blue-300 rounded px-1.5 mr-2 align-[2px]">
-                      道具
-                    </span>
-                    {step.tool}
-                  </p>
-                )}
-              </div>
+    <svg aria-hidden viewBox="0 0 20 20" className="w-5 h-5 shrink-0 text-blue-600" fill="currentColor">
+      <path
+        fillRule="evenodd"
+        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.7-9.3a1 1 0 00-1.4-1.4L9 10.6 7.7 9.3a1 1 0 00-1.4 1.4l2 2a1 1 0 001.4 0l4-4z"
+        clipRule="evenodd"
+      />
+    </svg>
+  )
+}
+
+function FreeMark({ cover }: { cover: Cover }) {
+  return cover === 'part' ? (
+    <span className="shrink-0 text-[11px] font-bold text-amber-700 bg-amber-100 rounded px-1.5 py-0.5">一部</span>
+  ) : (
+    <span className="shrink-0 text-[11px] font-bold text-gray-400 bg-gray-100 rounded px-1.5 py-0.5">なし</span>
+  )
+}
+
+const TAG =
+  'inline-block text-[11px] font-bold text-blue-700 border border-blue-300 rounded px-1 mr-1.5 align-[1px]'
+
+function PlanCompare() {
+  return (
+    <div className="text-sm md:text-base">
+      {/* 見出し（プランの名前） */}
+      <div className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1.5fr] items-end">
+        <div className="hidden md:block" />
+        <div className="rounded-t-lg bg-gray-100 border border-gray-200 border-b-0 px-3 py-4 text-center">
+          <p className="font-bold text-gray-700">無料の診断</p>
+          <p className="mt-1 text-xs md:text-sm text-gray-500">0円・入口だけ</p>
+        </div>
+        <div className="relative rounded-t-lg bg-blue-600 text-white px-3 pt-6 pb-4 text-center">
+          <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] md:text-xs font-bold bg-yellow-300 text-gray-800 rounded-full px-3 py-1">
+            入口から最後まで
+          </span>
+          <p className="font-bold">お金の仕組み化プログラム</p>
+          <p className="mt-1 text-xs md:text-sm text-white/85">講義の動画8本＋道具</p>
+        </div>
+      </div>
+
+      {/* 行（5段） */}
+      {STEPS.map((step, i) => (
+        <div key={step.title} className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
+          <div className="col-span-2 md:col-span-1 flex items-center gap-2 px-3 pt-4 pb-2 md:py-4 font-bold text-gray-800">
+            <span className="shrink-0 w-6 h-6 rounded-full bg-gray-800 text-white text-xs flex items-center justify-center">
+              {i + 1}
+            </span>
+            {step.title}
+          </div>
+          <div className="flex items-start gap-2 px-3 py-3 md:py-4 bg-gray-50 border-x border-gray-200 text-gray-500">
+            <FreeMark cover={step.free} />
+            <span className={step.free === 'none' ? 'text-gray-400' : ''}>
+              {step.free === 'none' ? '—' : step.freeText}
+            </span>
+          </div>
+          <div className="px-3 py-3 md:py-4 bg-blue-50 border-x-2 border-blue-600 text-gray-800">
+            <div className="flex items-start gap-2">
+              <Check />
+              <span className="font-bold md:font-normal">{step.paid}</span>
+            </div>
+            <div className="hidden md:block mt-2 pl-7 text-sm text-gray-600 space-y-1">
+              <p>
+                <span className={TAG}>講義</span>
+                {step.lecture}
+              </p>
+              <p>
+                <span className={TAG}>道具</span>
+                {step.tool}
+              </p>
             </div>
           </div>
-        </li>
+        </div>
       ))}
-    </ol>
+
+      {/* 最後の行（講義の動画） */}
+      <div className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
+        <div className="col-span-2 md:col-span-1 px-3 pt-4 pb-2 md:py-4 font-bold text-gray-800">講義の動画</div>
+        <div className="px-3 py-3 md:py-4 bg-gray-50 border-x border-b border-gray-200 rounded-b-lg text-gray-500">
+          診断の見方の3本
+        </div>
+        <div className="px-3 py-3 md:py-4 bg-blue-50 border-x-2 border-b-2 border-blue-600 rounded-b-lg text-gray-800 font-bold">
+          8本で、1〜5の全部
+        </div>
+      </div>
+    </div>
   )
 }
 
@@ -180,11 +237,11 @@ export default function PreorderPage() {
           <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 text-white">
             <p className="text-lg md:text-xl text-white/80">5日間、読んでくださってありがとうございました。</p>
             <h1 className="text-2xl md:text-4xl font-bold leading-tight mt-4 [word-break:auto-phrase] [text-wrap:balance]">
-              自分の運用の設計図を、
+              堅牢な資産運用の仕組みを、
               <wbr />
-              自分の手で引く
+              自分の手で作る
             </h1>
-            <p className="mt-6 text-white/90">お金の仕組み化プログラム（2027年2月1日から）</p>
+            <p className="mt-6 text-white/90">正式販売開始：2027年2月1日</p>
           </div>
         </section>
 
@@ -193,15 +250,13 @@ export default function PreorderPage() {
             <p>ここまでのメールで、こんな順にお話ししてきました。</p>
             <ul className="list-disc pl-6 space-y-2">
               <li>
-                長期の運用で大切なのは、<span className={LINE}>ずっと続けられること</span>
+                長期の運用で大切なのは、<span className={LINE}>災害が来たとしてもずっと続けられること</span>
               </li>
-              <li>そのためには、自分がどこまでの揺れに耐えられるか（耐震基準）を知ること</li>
-              <li>今の持ち方が、その基準からどれだけずれているかを確かめること</li>
-              <li>
-                そして、そのズレを自分で直そうとすると、計算・税金・続けること・暴落のとき、の4つで手が止まりやすいこと
-              </li>
+              <li>そのために、自分のリスク許容度を知ること</li>
+              <li>基準からずれていないかを確かめる方法</li>
             </ul>
-            <p>このページでは、その先を引き受ける「お金の仕組み化プログラム」の中身と、先行予約のご案内をまとめています。</p>
+            <p>ここまでの内容は、堅牢な資産運用の仕組みを構築するための、前半のステップです。</p>
+            <p>このページでは、その先を完成させるための「お金の仕組み化プログラム」の中身と、先行予約のご案内をまとめています。</p>
           </div>
         </section>
 
@@ -224,14 +279,11 @@ export default function PreorderPage() {
 
             <h3 className={H3}>いちばん大きい違いは、入口から最後までが一本につながること</h3>
             <p>
-              無料の診断は、流れのいちばん最初の部分です。プログラムでは、
+              本プログラムでは、
               <b>測る → 設計する → 引っ越す → 毎月積み立てる → 定期的に戻す</b>
-              までの全部を、講義の動画でやり方を、道具で計算を、そろえています。
+              までの一連の流れを、講義形式の動画でご案内し、それを道具を使って実践できるようになっています。
             </p>
-            <p>
-              <span className={MARK}>入口のあとを、自分で調べて組み立てる必要はありません。</span>
-            </p>
-            <FlowSteps />
+            <PlanCompare />
             <p>
               途中のどこかが抜けると、そこで手が止まります。最初の診断から最後のリバランスまでがつながって、はじめて
               <span className={LINE}>ずっと続けられる仕組み</span>になります。
