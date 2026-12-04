@@ -4,7 +4,7 @@ import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
 import { FREE_SIGNUP_FORM_URL, isSignupFormReady } from '../lib/freeSignup'
 
-function SignupButton({ compact = false }: { compact?: boolean }) {
+function SignupButton({ compact = false, shake = false }: { compact?: boolean; shake?: boolean }) {
   if (isSignupFormReady()) {
     return (
       <a
@@ -13,7 +13,7 @@ function SignupButton({ compact = false }: { compact?: boolean }) {
         rel="noopener noreferrer"
         className={`inline-block w-full bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors ${
           compact ? 'text-base px-6 py-3 whitespace-nowrap text-center' : 'sm:w-auto text-lg px-10 py-5'
-        }`}
+        }${shake ? ' signup-shake' : ''}`}
       >
         メールアドレスを登録する →
       </a>
@@ -332,7 +332,8 @@ export default function FreeSignupPage() {
             <p className="text-sm text-gray-600 mb-6">
               登録後に確認のメールが届きます。リンクを押すと登録が完了し、1通目が届きます。
             </p>
-            <SignupButton />
+            {/* 最後の登録ボタンだけ、数秒おきに小さく震える（オーナーの回答、2026-12-04） */}
+            <SignupButton shake />
           </div>
         </section>
 

@@ -14,3 +14,24 @@
     transform: translateY(0);
   }
 }
+
+/* /free の最後の登録ボタン：3秒ごとに 0.6 秒だけ小さく左右に震える。触れたら止める。動きを減らす設定の人には動かさない */
+@keyframes signup-shake {
+  0%, 20%, 100% { transform: translateX(0); }
+  4% { transform: translateX(-4px); }
+  8% { transform: translateX(4px); }
+  12% { transform: translateX(-3px); }
+  16% { transform: translateX(2px); }
+}
+.signup-shake {
+  animation: signup-shake 3s ease-in-out infinite;
+}
+.signup-shake:hover,
+.signup-shake:focus-visible {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .signup-shake {
+    animation: none;
+  }
+}
