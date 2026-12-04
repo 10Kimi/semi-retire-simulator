@@ -139,9 +139,12 @@ export default function FreeSignupPage() {
           <div className="relative z-10 max-w-3xl mx-auto px-6 py-32 text-white">
             <p className="text-xl md:text-2xl text-white/80">あなたに、ひとつ質問です。</p>
             <h1 className="text-2xl md:text-4xl font-bold leading-tight mt-4 [word-break:auto-phrase] [text-wrap:balance]">
-              「ずっと続けられる」と<wbr />言い切れる
+              <span className="underline decoration-blue-300 decoration-[3px] md:decoration-4 underline-offset-[6px] md:underline-offset-8">
+                ずっと続けられる
+              </span>
+              と<wbr />言い切れる
               <br />
-              仕組みを、持っていますか？
+              「投資の仕組み」を、<wbr />持っていますか？
             </h1>
           </div>
         </section>
