@@ -1,9 +1,10 @@
 /**
  * 登録用 LP（/free）の MailerLite ホスト型フォームの設定（#169）。
- * フォームができたら FREE_SIGNUP_FORM_URL を本物の URL に差し替える（1か所だけ）。
+ * フォームの URL は FREE_SIGNUP_FORM_URL の1か所だけ（2026-12-04 に本物の URL を入れた、FI_project #181）。
  * 仮の値（空・PLACEHOLDER）のあいだは、LP の登録ボタンは押せず「準備中」と出る。
  */
-export const FREE_SIGNUP_FORM_URL = 'PLACEHOLDER'
+export const FREE_SIGNUP_FORM_URL =
+  'https://preview.mailerlite.io/forms/2132906/205818214318343655/share'
 
 /** 登録ボタンを押せる状態か。https の URL が入っているときだけ true */
 export function isSignupFormReady(url: string = FREE_SIGNUP_FORM_URL): boolean {

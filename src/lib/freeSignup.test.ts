@@ -2,9 +2,9 @@ import { describe, it, expect } from 'vitest'
 import { FREE_SIGNUP_FORM_URL, isSignupFormReady } from './freeSignup'
 
 describe('isSignupFormReady', () => {
-  it('現在の設定は仮の値で、押せない', () => {
-    expect(FREE_SIGNUP_FORM_URL).toBe('PLACEHOLDER')
-    expect(isSignupFormReady()).toBe(false)
+  it('現在の設定は MailerLite のホスト型フォームの https の URL で、押せる', () => {
+    expect(FREE_SIGNUP_FORM_URL).toMatch(/^https:\/\/preview\.mailerlite\.io\/forms\//)
+    expect(isSignupFormReady()).toBe(true)
   })
   it('空・空白・仮の値・URLでない文字列は押せない', () => {
     expect(isSignupFormReady('')).toBe(false)
