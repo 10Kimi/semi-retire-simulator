@@ -313,7 +313,7 @@ export default function FreeSignupPage() {
           </div>
         </section>
 
-        <section className={SECTION}>
+        <section className={`${SECTION} pb-12 md:pb-20`}>
           <div className={BODY}>
             <h2 className={H2}>こんな方に</h2>
             <ul className="list-disc pl-6 space-y-2">
@@ -324,7 +324,7 @@ export default function FreeSignupPage() {
           </div>
         </section>
 
-        <section id="free-signup-bottom" className="bg-gray-50 mt-12 md:mt-20 py-12 md:py-16">
+        <section id="free-signup-bottom" className="bg-gray-50 py-12 md:py-16">
           <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed text-center">
             <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-2">
               メールアドレスを登録して受け取る
