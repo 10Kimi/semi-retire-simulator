@@ -284,7 +284,10 @@ const KEEP = [
 
 export function KeepCard() {
   return (
-    <Card tab="講義を終えたとき">
+    <Card
+      tab="講義を終えたとき"
+      image={{ src: '/images/preorder-morning.jpg', alt: '休日の朝、コーヒーを片手にスマホを見て微笑む人', position: '65% 30%' }}
+    >
       <h2 className={TITLE}>
         手元に、
         <br />
