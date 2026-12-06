@@ -194,7 +194,7 @@ function GameCompare() {
       <div className="rounded-2xl bg-blue-700 text-white px-3 py-4">
         <p className="text-xs font-bold text-white/80">長期の資産運用</p>
         <p className="mt-1 font-bold">感情をコントロールするゲーム</p>
-        <p className="mt-2 text-white/85">相場が崩れたときに、振り回されずにいられるか。</p>
+        <p className="mt-2 text-white/85">相場が荒れたときでも、振り回されずにいられるか。</p>
       </div>
     </div>
   )
@@ -350,7 +350,7 @@ export default function FreeSignupPage() {
             <GameCompare />
             <div className="space-y-4">
               <p>
-                勝ち負けを分けるのは、分析の上手さではありません。相場が崩れたときに、感情に振り回されずにいられるかどうか。
+                勝ち負けを分けるのは、分析の上手さではありません。相場が荒れたときでも、感情に振り回されずにいられるかどうか。
               </p>
               <p>
                 長期の運用は、<Marker>感情をコントロールするゲーム</Marker>なんです。
