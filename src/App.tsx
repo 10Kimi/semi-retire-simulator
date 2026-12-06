@@ -9,6 +9,8 @@ import MonthlyAdvisorPage from './pages/MonthlyAdvisorPage';
 import RebalancePage from './pages/RebalancePage';
 import PortfolioCustomizePage from './pages/PortfolioCustomizePage';
 import AboutPage from './pages/AboutPage';
+import FreeSignupPage from './pages/FreeSignupPage';
+import PreorderPage from './pages/PreorderPage';
 import TermsPage from './pages/TermsPage';
 import ApplyPage from './pages/ApplyPage';
 import RiskToleranceLPPage from './pages/tools/RiskToleranceLPPage';
@@ -50,6 +52,8 @@ function App() {
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
+          <Route path="/free" element={<FreeSignupPage />} />
+          <Route path="/preorder" element={<PreorderPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/apply" element={<ApplyPage />} />
@@ -72,6 +76,8 @@ function App() {
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
+          <Route path="/free" element={<FreeSignupPage />} />
+          <Route path="/preorder" element={<PreorderPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/apply" element={<ApplyPage />} />
@@ -98,6 +104,8 @@ function App() {
         <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
         <Route path="/tools/age50s" element={<Age50sLPPage />} />
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
+        <Route path="/free" element={<FreeSignupPage />} />
+          <Route path="/preorder" element={<PreorderPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/apply" element={<ApplyPage />} />

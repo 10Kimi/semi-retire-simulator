@@ -170,7 +170,7 @@ export function PfResultView({ diagResult, gapResult, assessmentLevel, isPremium
         <div className="bg-white rounded-xl border border-gray-200 p-5">
           <h3 className="text-sm font-bold text-gray-800 mb-3">リスクの3つの段階</h3>
           <div className="space-y-1.5">
-            {RISK_TIER_DEFS.map(def => {
+            {[...RISK_TIER_DEFS].reverse().map(def => {
               const isPf = def.key === pfTier.key;
               const isAssessment = assessmentLevel !== null && def.key === levelToTier(assessmentLevel).key;
               return (

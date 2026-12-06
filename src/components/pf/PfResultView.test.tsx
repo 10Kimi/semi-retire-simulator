@@ -50,6 +50,17 @@ describe('PfResultView（/pf の結果）', () => {
     expect(html).not.toContain('RISK_EXCESS_WARNING');
   });
 
+  it('無料：「リスクの3つの段階」の一覧は 成長重視 → バランス → 安定重視 の順', () => {
+    const html = render(6, 3, false);
+    const sec = html.slice(html.indexOf('リスクの3つの段階'));
+    const g = sec.indexOf('成長重視');
+    const b = sec.indexOf('バランス');
+    const s = sec.indexOf('安定重視');
+    expect(g).toBeGreaterThan(-1);
+    expect(g).toBeLessThan(b);
+    expect(b).toBeLessThan(s);
+  });
+
   it('無料：7段階では違っても3段階で同じなら「合っている」', () => {
     // Lv4 と Lv5 はどちらもバランス
     const html = render(5, 4, false);
