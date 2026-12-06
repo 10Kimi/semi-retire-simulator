@@ -137,7 +137,7 @@ export function RecapCard() {
       <h2 className={TITLE}>
         ここまでは、
         <br />
-        仕組みづくりの<Em>前半</Em>です
+        仕組みづくりの<span className="text-blue-700 text-[1.12em]">序章</span>です
       </h2>
       <ol className="mt-6 space-y-3">
         {RECAP.map((text, i) => (
@@ -150,17 +150,17 @@ export function RecapCard() {
         ))}
       </ol>
 
-      {/* 前半・後半のバー（前半は2割。後半＝プログラムの受け持ちのほうがずっと多い） */}
+      {/* 序章・本編のバー（序章は2割。本編＝プログラムの受け持ちのほうがずっと多い） */}
       <div className="mt-8">
         <div className="flex h-11 rounded-full overflow-hidden text-xs md:text-sm font-bold">
-          <div className="w-[20%] bg-blue-700 text-white flex items-center justify-center">前半</div>
+          <div className="w-[20%] bg-blue-700 text-white flex items-center justify-center">序章</div>
           <div className="w-[80%] bg-[repeating-linear-gradient(135deg,#fed7aa_0_8px,#ffedd5_8px_16px)] text-orange-700 flex items-center justify-center">
-            後半：このプログラム
+            本編：このプログラム
           </div>
         </div>
         <ul className="mt-2 text-xs text-gray-500 space-y-0.5">
-          <li>前半＝ここまでのメールと無料の診断</li>
-          <li>後半＝お金の仕組み化プログラム</li>
+          <li>序章＝ここまでのメールと無料の診断</li>
+          <li>本編＝お金の仕組み化プログラム</li>
         </ul>
       </div>
       <p className="mt-6">
