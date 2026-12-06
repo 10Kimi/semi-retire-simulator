@@ -52,11 +52,21 @@ function PreorderButton() {
 
 /** 無料の診断とプログラムの比較（料金表の形。行は講義の順の5段） */
 type Cover = 'part' | 'none'
-const STEPS: { title: string; free: Cover; freeText: string; paid: string; lecture: string; tool: string }[] = [
+/** benefit＝何が手に入るか（太字）、paid＝どうやって（小さく）。オーナーの回答（claude.ai 経由、2026-12-06） */
+const STEPS: {
+  title: string
+  free: Cover
+  freeText: string
+  benefit: string
+  paid: string
+  lecture: string
+  tool: string
+}[] = [
   {
     title: '自分の耐震基準を測る',
     free: 'part',
     freeText: '3つの段階の目安',
+    benefit: '自分にぴったりのリスク許容度が分かる',
     paid: '7つの段階で測り、段階ごとのモデル配分まで出す',
     lecture: 'リスク許容度とは何か、どう測るか',
     tool: 'リスク許容度診断（7段階）',
@@ -65,6 +75,7 @@ const STEPS: { title: string; free: Cover; freeText: string; paid: string; lectu
     title: '自分の配分を設計する',
     free: 'part',
     freeText: '今の持ち方とのずれが分かる',
+    benefit: '「この配分なら続けられる」と納得して決められる',
     paid: '配分を自分で決めて、10年・20年先の動きの幅まで試す',
     lecture: '許容度の範囲に収まる配分のつくり方',
     tool: 'ポートフォリオ設計ツール',
@@ -73,6 +84,7 @@ const STEPS: { title: string; free: Cover; freeText: string; paid: string; lectu
     title: '今の資産を、新しい配分へ引っ越す',
     free: 'none',
     freeText: 'なし',
+    benefit: '何を売って何を買うかで迷わない',
     paid: '口座ごとに、何をどれだけ移すかを決める',
     lecture: 'iDeCo・NISA・特定口座・現金の移し方',
     tool: '口座ごとのワークシート',
@@ -81,6 +93,7 @@ const STEPS: { title: string; free: Cover; freeText: string; paid: string; lectu
     title: '毎月積み立てる（暴落の日も）',
     free: 'none',
     freeText: 'なし',
+    benefit: '常に感情を挟まずに、決めたとおりに動ける',
     paid: '今月どの口座のどの商品にいくら入れるか。暴落の日に入れる額も',
     lecture: '毎月の額と、暴落の日の決まり',
     tool: '月次投資アドバイザー',
@@ -89,6 +102,7 @@ const STEPS: { title: string; free: Cover; freeText: string; paid: string; lectu
     title: '半年〜1年に一度、配分を戻す',
     free: 'none',
     freeText: 'なし',
+    benefit: 'リスクの取りすぎも、取らなすぎも防げる',
     paid: '目標とのずれと、戻すのに必要な額を出す',
     lecture: 'どれだけずれたら戻すか',
     tool: 'リバランスツール',
@@ -122,7 +136,7 @@ function PlanCompare() {
   return (
     <div className="text-sm md:text-base">
       {/* 見出し（プランの名前） */}
-      <div className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1.5fr] items-end">
+      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[1.1fr_1fr_1.5fr] items-end">
         <div className="hidden md:block" />
         <div className="rounded-t-lg bg-gray-100 border border-gray-200 border-b-0 px-3 py-4 text-center">
           <p className="font-bold text-gray-700">無料の診断</p>
@@ -139,7 +153,7 @@ function PlanCompare() {
 
       {/* 行（5段） */}
       {STEPS.map((step, i) => (
-        <div key={step.title} className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
+        <div key={step.title} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
           <div className="col-span-2 md:col-span-1 flex items-center gap-2 px-3 pt-4 pb-2 md:py-4 font-bold text-gray-800">
             <span className="shrink-0 w-6 h-6 rounded-full bg-gray-800 text-white text-xs flex items-center justify-center">
               {i + 1}
@@ -155,8 +169,9 @@ function PlanCompare() {
           <div className="px-3 py-3 md:py-4 bg-blue-50 border-x-2 border-blue-600 text-gray-800">
             <div className="flex items-start gap-2">
               <Check />
-              <span className="font-bold md:font-normal">{step.paid}</span>
+              <span className="font-bold">{step.benefit}</span>
             </div>
+            <p className="mt-1.5 pl-7 text-xs md:text-sm text-gray-500">{step.paid}</p>
             <div className="hidden md:block mt-2 pl-7 text-sm text-gray-600 space-y-1">
               <p>
                 <span className={TAG}>講義</span>
@@ -172,7 +187,7 @@ function PlanCompare() {
       ))}
 
       {/* 最後の行（講義の動画） */}
-      <div className="grid grid-cols-2 md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
+      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
         <div className="col-span-2 md:col-span-1 px-3 pt-4 pb-2 md:py-4 font-bold text-gray-800">講義の動画</div>
         <div className="px-3 py-3 md:py-4 bg-gray-50 border-x border-b border-gray-200 rounded-b-lg text-gray-500">
           診断の見方の3本
