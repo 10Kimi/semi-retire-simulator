@@ -474,7 +474,11 @@ export default function FreeSignupPage() {
             </ol>
           </Card>
 
-          <Card tab="こんな方に" id="free-signup-bottom">
+          <Card
+            tab="こんな方に"
+            id="free-signup-bottom"
+            image={{ src: '/images/preorder-morning.jpg', alt: '休日の朝、コーヒーを片手にスマホを見て微笑む人', position: '65% 30%' }}
+          >
             <ul className="space-y-3">
               {[
                 '長い時間をかけて、資産を育てていきたい',
