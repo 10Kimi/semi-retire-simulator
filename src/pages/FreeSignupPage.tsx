@@ -277,9 +277,6 @@ export default function FreeSignupPage() {
             <p>
               複利を味方にして資産を築けるのは、<Marker>続けた人だけ</Marker>だからです。
             </p>
-            <div className="mt-8">
-              <SignupButton />
-            </div>
           </Card>
 
           <Card tab="続けられなくなるとき">
@@ -439,6 +436,9 @@ export default function FreeSignupPage() {
               <ShieldCheck className="w-5 h-5 mt-0.5 shrink-0 text-blue-700" aria-hidden />
               この2つは、無料で受けられます。解説動画では、使い方を順番に詳しくお伝えします。
             </p>
+            <div className="mt-8">
+              <SignupButton />
+            </div>
           </Card>
 
           <Card tab="受け取れるもの">
@@ -463,7 +463,7 @@ export default function FreeSignupPage() {
             </ol>
           </Card>
 
-          <Card tab="こんな方に">
+          <Card tab="こんな方に" id="free-signup-bottom">
             <ul className="space-y-3">
               {[
                 '長い時間をかけて、資産を育てていきたい',
@@ -476,28 +476,11 @@ export default function FreeSignupPage() {
                 </li>
               ))}
             </ul>
-          </Card>
-
-          <section
-            id="free-signup-bottom"
-            className="rounded-3xl overflow-hidden bg-gradient-to-br from-blue-700 to-blue-600 text-white shadow-[0_10px_30px_rgba(29,78,216,0.25)]"
-          >
-            <div className="px-5 md:px-8 py-10 text-center [word-break:auto-phrase]">
-              <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-bold">無料</p>
-              <h2 className="mt-4 text-[24px] md:text-[30px] font-black leading-snug">
-                メールアドレスを登録して
-                <br />
-                受け取る
-              </h2>
-              <p className="mt-3 text-white/90">
-                登録後に確認のメールが届きます。リンクを押すと登録が完了し、1通目が届きます。
-              </p>
-              {/* 最後の登録ボタンだけ、数秒おきに小さく震える（オーナーの回答、2026-12-04） */}
-              <div className="mt-6">
-                <SignupButton shake />
-              </div>
+            {/* 最後の登録ボタンだけ、数秒おきに小さく震える（オーナーの回答、2026-12-04） */}
+            <div className="mt-8">
+              <SignupButton shake />
             </div>
-          </section>
+          </Card>
 
           <section className="px-2 text-xs text-gray-500 leading-relaxed space-y-4">
             <div>
