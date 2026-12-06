@@ -4,6 +4,6 @@
     { "source": "/tokushoho", "destination": "https://largogk.jp/tokushoho.html", "permanent": true }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

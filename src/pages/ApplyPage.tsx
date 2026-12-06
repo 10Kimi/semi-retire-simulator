@@ -6,11 +6,12 @@ import { SEOHead } from '../components/seo/SEOHead'
 import termsText from '../content/terms.md?raw'
 
 // 申し込みの前の同意のページ（#146）。
-// 「次へ」の先は Stripe Checkout ができるまで仮（別の cc-task）。
+// 「次へ」で /api/checkout が作る Stripe Checkout に進む（#184）。
 // 同意の記録は Stripe の consent_collection.terms_of_service に任せる（DB には持たない）。
 export default function ApplyPage() {
   const [agreed, setAgreed] = useState(false)
-  const [proceeded, setProceeded] = useState(false)
+  const [going, setGoing] = useState(false)
+  const [failed, setFailed] = useState(false)
   const [read, setRead] = useState(false)
   const boxRef = useRef<HTMLDivElement>(null)
 
@@ -67,7 +68,6 @@ export default function ApplyPage() {
                 disabled={!read}
                 onChange={(e) => {
                   setAgreed(e.target.checked)
-                  if (!e.target.checked) setProceeded(false)
                 }}
               />
               <span className="text-sm md:text-base">利用規約に同意する</span>
@@ -75,16 +75,26 @@ export default function ApplyPage() {
 
             <button
               type="button"
-              disabled={!agreed}
-              onClick={() => setProceeded(true)}
+              disabled={!agreed || going}
+              onClick={async () => {
+                setGoing(true)
+                setFailed(false)
+                const url = await startCheckout()
+                if (url) {
+                  window.location.assign(url)
+                } else {
+                  setFailed(true)
+                  setGoing(false)
+                }
+              }}
               className="w-full md:w-auto px-8 py-3 rounded-md font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 disabled:text-gray-500 disabled:cursor-not-allowed"
             >
-              次へ（お支払いへ）
+              {going ? 'お支払いの画面を開いています…' : '次へ（お支払いへ）'}
             </button>
 
-            {proceeded && (
-              <p role="status" className="rounded-md bg-amber-50 border border-amber-200 p-4 text-sm">
-                （仮の行き先）お支払いの画面は準備中です。ここから Stripe Checkout に進む予定です。
+            {failed && (
+              <p role="alert" className="rounded-md bg-amber-50 border border-amber-200 p-4 text-sm">
+                お支払いの画面を開けませんでした。少し時間をおいて、もう一度お試しください。
               </p>
             )}
           </div>
@@ -92,4 +102,17 @@ export default function ApplyPage() {
       </Layout>
     </>
   )
+}
+
+// /api/checkout に Checkout のセッションを作ってもらい、その URL を返す。失敗したら null
+async function startCheckout(): Promise<string | null> {
+  try {
+    const res = await fetch('/api/checkout', { method: 'POST' })
+    if (!res.ok) return null
+    const data: unknown = await res.json()
+    const url = (data as { url?: unknown }).url
+    return typeof url === 'string' ? url : null
+  } catch {
+    return null
+  }
 }
