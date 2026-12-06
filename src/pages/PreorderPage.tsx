@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
 import { PREORDER_FORM_URL, isPreorderFormReady } from '../lib/preorderSignup'
+import { CardStack, DifferenceCard, HeroCard, RecapCard, YearCard } from './preorder/PreorderCards'
 
 /**
  * 先行予約のページ（FI_project #162、D-090・D-107・D-108）。
@@ -43,8 +44,6 @@ const BODY =
   '[word-break:auto-phrase] max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8'
 const H2 = 'text-3xl md:text-4xl font-bold text-gray-800 mb-8'
 const H3 = 'text-xl md:text-2xl font-bold text-gray-800 mt-12 mb-4'
-const MARK = 'bg-yellow-200 px-1 rounded'
-const LINE = 'underline decoration-blue-400 decoration-2 underline-offset-4'
 /** 無料の診断とプログラムの比較（料金表の形。行は講義の順の5段） */
 type Cover = 'part' | 'none'
 const STEPS: { title: string; free: Cover; freeText: string; paid: string; lecture: string; tool: string }[] = [
@@ -180,14 +179,6 @@ function PlanCompare() {
   )
 }
 
-const YEAR: [string, string][] = [
-  ['最初に一度', '耐震基準を7つの段階で測り、配分を決める。暴落の日に使う待機資金の額も決める'],
-  ['毎月', '今月どこにいくら積み立てるかを確かめる'],
-  ['半年〜1年に一度', 'ずれを確かめて、戻す'],
-  ['暴落の日', '決めてある額を、待機資金から入れる'],
-  ['人生の節目', '耐震基準を測り直して、配分を見直す'],
-]
-
 const FAQ: [string, React.ReactNode][] = [
   [
     '返金はできますか？',
@@ -224,72 +215,18 @@ export default function PreorderPage() {
         noindex
       />
       <Layout>
-        {/* 1. ひと言で受ける */}
-        <section
-          className="relative flex flex-col justify-center min-h-[70vh]"
-          style={{
-            backgroundImage: 'url(/images/hero-izu.jpeg)',
-            backgroundSize: 'cover',
-            backgroundPosition: 'center',
-          }}
-        >
-          <div className="absolute inset-0 bg-black/50" />
-          <div className="relative z-10 max-w-3xl mx-auto px-6 py-24 text-white">
-            <p className="text-lg md:text-xl text-white/80">5日間、読んでくださってありがとうございました。</p>
-            <h1 className="text-2xl md:text-4xl font-bold leading-tight mt-4 [word-break:auto-phrase] [text-wrap:balance]">
-              堅牢な資産運用の仕組みを、
-              <wbr />
-              自分の手で作る
-            </h1>
-            <p className="mt-6 text-white/90">正式販売開始：2027年2月1日</p>
-          </div>
-        </section>
+        {/* 1〜4. カードを積む見せ方（v0.7 の見本） */}
+        <CardStack>
+          <HeroCard />
+          <RecapCard />
+          <DifferenceCard compare={<PlanCompare />} />
+          <YearCard />
+        </CardStack>
 
+        {/* ここから下は v0.6 の見せ方のまま */}
         <section className={SECTION}>
           <div className={BODY}>
-            <p>ここまでのメールで、こんな順にお話ししてきました。</p>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>
-                長期の運用で大切なのは、<span className={LINE}>災害が来たとしてもずっと続けられること</span>
-              </li>
-              <li>そのために、自分のリスク許容度を知ること</li>
-              <li>基準からずれていないかを確かめる方法</li>
-            </ul>
-            <p>ここまでの内容は、堅牢な資産運用の仕組みを構築するための、前半のステップです。</p>
-            <p>このページでは、その先を完成させるための「お金の仕組み化プログラム」の中身と、先行予約のご案内をまとめています。</p>
-          </div>
-        </section>
-
-        {/* 2. 無料の診断と、プログラムの違い */}
-        <section className={SECTION}>
-          <div className={BODY}>
-            <h2 className={H2}>無料の診断と、プログラムの違い</h2>
-            <p>
-              無料のリスク許容度診断とポートフォリオ診断で分かるのは、
-              <b>自分の耐震基準と、今の家がそれを満たしているかどうか</b>です。
-            </p>
-            <p>ここまでは、とても大切な一歩です。ただ、診断の結果が分かっても、家は1ミリも強くなりません。</p>
-            <p>
-              プログラムでは、その先をやります。
-              <span className={MARK}>
-                基準に合う家を設計して、建てて、住み続けるための点検と、大地震の日の手順まで
-              </span>
-              を、自分の手でそろえます。
-            </p>
-
-            <h3 className={H3}>いちばん大きい違いは、入口から最後までが一本につながること</h3>
-            <p>
-              本プログラムでは、
-              <b>測る → 設計する → 引っ越す → 毎月積み立てる → 定期的に戻す</b>
-              までの一連の流れを、講義形式の動画でご案内し、それを道具を使って実践できるようになっています。
-            </p>
-            <PlanCompare />
-            <p>
-              途中のどこかが抜けると、そこで手が止まります。最初の診断から最後のリバランスまでがつながって、はじめて
-              <span className={LINE}>ずっと続けられる仕組み</span>になります。
-            </p>
-
-            <h3 className={H3}>細かいところでも、違いがあります</h3>
+            <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-4">細かいところでも、違いがあります</h3>
             <ul className="list-disc pl-6 space-y-3">
               <li>
                 <b>耐震基準を、3つではなく7つの段階で測ります。</b>
@@ -300,19 +237,6 @@ export default function PreorderPage() {
                 10年・20年と続けた場合の推移を、1000通りの値動きで試します（モンテカルロ・シミュレーション）。悪い年が続いた場合の幅まで見ておくと、実際に下がったときにも「想定の内側だ」と分かって、慌てずに続けられます。
               </li>
             </ul>
-
-            <h3 className={H3}>1年の使い方</h3>
-            <dl className="divide-y divide-gray-200 border-y border-gray-200">
-              {YEAR.map(([when, what]) => (
-                <div key={when} className="py-3 md:grid md:grid-cols-[10rem_1fr] md:gap-4">
-                  <dt className="font-bold text-gray-800">{when}</dt>
-                  <dd className="mt-1 md:mt-0">{what}</dd>
-                </div>
-              ))}
-            </dl>
-            <p>
-              <span className={LINE}>一度建てた家に、点検しながら住み続ける。</span>そのための道具です。
-            </p>
 
             <h3 className={H3}>講義を終えたとき、手元に残るもの</h3>
             <p>講義を順に進めると、手元にはご自身の運用の設計図が残ります。</p>
