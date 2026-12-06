@@ -25,8 +25,8 @@ export function Card({
   tab: string
   children: ReactNode
   id?: string
-  /** カードの上に置く写真（src・alt・見せる位置） */
-  image?: { src: string; alt: string; position?: string }
+  /** カードの上に置く写真（src・alt・見せる位置・隅に小さく出す注記） */
+  image?: { src: string; alt: string; position?: string; note?: string }
 }) {
   return (
     <section
@@ -34,13 +34,20 @@ export function Card({
       className="relative bg-white rounded-3xl shadow-[0_10px_30px_rgba(29,78,216,0.08)] ring-1 ring-sky-100 overflow-hidden"
     >
       {image && (
-        <img
-          src={image.src}
-          alt={image.alt}
-          loading="lazy"
-          className="w-full h-44 md:h-56 object-cover"
-          style={{ objectPosition: image.position ?? 'center' }}
-        />
+        <div className="relative">
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            className="w-full h-44 md:h-56 object-cover"
+            style={{ objectPosition: image.position ?? 'center' }}
+          />
+          {image.note && (
+            <span className="absolute bottom-2 right-3 text-[10px] text-white/80 bg-black/30 rounded px-1.5 py-0.5">
+              {image.note}
+            </span>
+          )}
+        </div>
       )}
       <p className="absolute top-0 left-0 bg-blue-700 text-white font-bold text-[15px] md:text-base px-5 py-2 rounded-br-3xl">
         {tab}

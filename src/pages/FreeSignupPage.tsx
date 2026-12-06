@@ -317,7 +317,15 @@ export default function FreeSignupPage() {
             </div>
           </Card>
 
-          <Card tab="私の話">
+          <Card
+            tab="私の話"
+            image={{
+              src: '/images/free-study-night.jpg',
+              alt: '夜の書斎で、ノートパソコンの前で頭を抱える人の後ろ姿',
+              position: '55% 35%',
+              note: '写真はイメージです',
+            }}
+          >
             <h2 className={TITLE}>
               私も、<Em>そうでした</Em>
             </h2>
