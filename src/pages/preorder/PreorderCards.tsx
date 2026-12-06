@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import {
+  ArrowUp,
   CalendarDays,
   CircleCheck,
   Flag,
@@ -137,9 +138,18 @@ function FlowDiagram() {
           </div>
         ))}
       </div>
+      {/* 定期的に戻したら、また測るに戻る（くり返す） */}
+      <div className="relative mx-[10%] mt-2 h-6 border-x-2 border-b-2 border-dashed border-blue-300 rounded-b-2xl" aria-hidden>
+        <ArrowUp className="absolute -left-[9px] -top-3 w-4 h-4 text-blue-400" />
+        <span className="absolute left-1/2 -bottom-2.5 -translate-x-1/2 flex items-center gap-1 bg-sky-50 px-2 text-[11px] font-bold text-blue-700 whitespace-nowrap">
+          <Repeat className="w-3 h-3" />
+          くり返す
+        </span>
+      </div>
+      <p className="sr-only">5の定期的に戻すのあとは、また1の測るに戻ってくり返します。</p>
       {/* どこまでを受け持つか */}
       <div className="mt-5 grid grid-cols-5 gap-1 text-[11px] md:text-xs font-bold">
-        <div className="col-span-2 rounded-full bg-gray-200 text-gray-600 text-center py-1.5">無料の診断：一部</div>
+        <div className="col-span-2 rounded-full bg-gray-200 text-gray-600 text-center py-1.5">無料の診断：一部だけ</div>
       </div>
       <div className="mt-2 grid grid-cols-5 gap-1 text-[11px] md:text-xs font-bold">
         <div className="col-span-5 rounded-full bg-blue-700 text-white text-center py-1.5">
@@ -150,7 +160,7 @@ function FlowDiagram() {
   )
 }
 
-export function DifferenceCard({ compare }: { compare: ReactNode }) {
+export function DifferenceCard() {
   return (
     <Card tab="無料の診断との違い">
       <h2 className={TITLE}>
@@ -184,8 +194,21 @@ export function DifferenceCard({ compare }: { compare: ReactNode }) {
         </p>
       </div>
 
-      <h3 className="mt-10 mb-4 text-lg md:text-xl font-bold text-gray-800">くわしく比べると</h3>
-      {compare}
+    </Card>
+  )
+}
+
+/* ---------- 3-2. くわしく比べると ---------- */
+
+export function CompareCard({ table }: { table: ReactNode }) {
+  return (
+    <Card tab="くわしく比べると">
+      <h2 className={TITLE}>
+        無料の診断と、
+        <br />
+        プログラムを<Em>比べる</Em>
+      </h2>
+      <div className="mt-10">{table}</div>
     </Card>
   )
 }

@@ -5,6 +5,7 @@ import { PREORDER_FORM_URL, isPreorderFormReady } from '../lib/preorderSignup'
 import {
   CardStack,
   DetailCard,
+  CompareCard,
   DifferenceCard,
   FaqCard,
   HeroCard,
@@ -74,7 +75,7 @@ const STEPS: {
   {
     title: '自分の配分を設計する',
     free: 'part',
-    freeText: '今の持ち方とのずれが分かる',
+    freeText: '現在のポートフォリオとのズレを可視化',
     benefit: '「この配分なら続けられる」と納得して決められる',
     paid: '配分を自分で決めて、10年・20年先の動きの幅まで試す',
     lecture: '許容度の範囲に収まる配分のつくり方',
@@ -94,7 +95,7 @@ const STEPS: {
     free: 'none',
     freeText: 'なし',
     benefit: '常に感情を挟まずに、決めたとおりに動ける',
-    paid: '今月どの口座のどの商品にいくら入れるか。暴落の日に入れる額も',
+    paid: '今月どの口座のどの商品にいくら入れるか。暴落に向けて仕込む金額も計算',
     lecture: '毎月の額と、暴落の日の決まり',
     tool: '月次投資アドバイザー',
   },
@@ -123,11 +124,15 @@ function Check() {
 
 function FreeMark({ cover }: { cover: Cover }) {
   return cover === 'part' ? (
-    <span className="shrink-0 text-[11px] font-bold text-amber-700 bg-amber-100 rounded px-1.5 py-0.5">一部</span>
+    <span className="text-[11px] font-bold text-amber-700 bg-amber-100 rounded px-1.5 py-0.5">一部だけ</span>
   ) : (
-    <span className="shrink-0 text-[11px] font-bold text-gray-400 bg-gray-100 rounded px-1.5 py-0.5">なし</span>
+    <span className="text-lg md:text-xl font-bold text-gray-300">なし</span>
   )
 }
+
+/** 列の幅（minmax(0,…) で、中身の長さで線がずれないようにする） */
+const GRID =
+  'grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.5fr)]'
 
 const TAG =
   'inline-block text-[11px] font-bold text-blue-700 border border-blue-300 rounded px-1 mr-1.5 align-[1px]'
@@ -136,11 +141,10 @@ function PlanCompare() {
   return (
     <div className="text-sm md:text-base">
       {/* 見出し（プランの名前） */}
-      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[1.1fr_1fr_1.5fr] items-end">
+      <div className={`${GRID} items-end`}>
         <div className="hidden md:block" />
         <div className="rounded-t-lg bg-gray-100 border border-gray-200 border-b-0 px-3 py-4 text-center">
           <p className="font-bold text-gray-700">無料の診断</p>
-          <p className="mt-1 text-xs md:text-sm text-gray-500">0円・入口だけ</p>
         </div>
         <div className="relative rounded-t-lg bg-blue-600 text-white px-3 pt-6 pb-4 text-center">
           <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] md:text-xs font-bold bg-yellow-300 text-gray-800 rounded-full px-3 py-1">
@@ -153,18 +157,16 @@ function PlanCompare() {
 
       {/* 行（5段） */}
       {STEPS.map((step, i) => (
-        <div key={step.title} className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
+        <div key={step.title} className={`${GRID} border-t border-gray-200`}>
           <div className="col-span-2 md:col-span-1 flex items-center gap-2 px-3 pt-4 pb-2 md:py-4 font-bold text-gray-800">
             <span className="shrink-0 w-6 h-6 rounded-full bg-gray-800 text-white text-xs flex items-center justify-center">
               {i + 1}
             </span>
             {step.title}
           </div>
-          <div className="flex items-start gap-2 px-3 py-3 md:py-4 bg-gray-50 border-x border-gray-200 text-gray-500">
+          <div className="flex flex-col items-center justify-center gap-1.5 text-center px-3 py-3 md:py-4 bg-gray-50 border-x border-gray-200 text-gray-600">
             <FreeMark cover={step.free} />
-            <span className={step.free === 'none' ? 'text-gray-400' : ''}>
-              {step.free === 'none' ? '—' : step.freeText}
-            </span>
+            {step.free === 'part' && <span>{step.freeText}</span>}
           </div>
           <div className="px-3 py-3 md:py-4 bg-blue-50 border-x-2 border-blue-600 text-gray-800">
             <div className="flex items-start gap-2">
@@ -187,7 +189,7 @@ function PlanCompare() {
       ))}
 
       {/* 最後の行（講義の動画） */}
-      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:grid-cols-[1.1fr_1fr_1.5fr] border-t border-gray-200">
+      <div className={`${GRID} border-t border-gray-200`}>
         <div className="col-span-2 md:col-span-1 px-3 pt-4 pb-2 md:py-4 font-bold text-gray-800">講義の動画</div>
         <div className="px-3 py-3 md:py-4 bg-gray-50 border-x border-b border-gray-200 rounded-b-lg text-gray-500">
           診断の見方の3本
@@ -239,7 +241,8 @@ export default function PreorderPage() {
         <CardStack>
           <HeroCard />
           <RecapCard />
-          <DifferenceCard compare={<PlanCompare />} />
+          <DifferenceCard />
+          <CompareCard table={<PlanCompare />} />
           <YearCard />
           <DetailCard />
           <KeepCard />
