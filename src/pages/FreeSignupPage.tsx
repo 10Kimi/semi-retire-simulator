@@ -279,7 +279,10 @@ export default function FreeSignupPage() {
             </p>
           </Card>
 
-          <Card tab="続けられなくなるとき">
+          <Card
+            tab="続けられなくなるとき"
+            image={{ src: '/images/free-night-worry.jpg', alt: '夜のリビングでスマホを見て不安そうにしている人', position: '40% 12%' }}
+          >
             <h2 className={TITLE}>
               続けられなくなるのは、
               <br />
