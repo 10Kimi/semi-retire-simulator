@@ -2,10 +2,21 @@ import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
 import { PREORDER_FORM_URL, isPreorderFormReady } from '../lib/preorderSignup'
-import { CardStack, DifferenceCard, HeroCard, RecapCard, YearCard } from './preorder/PreorderCards'
+import {
+  CardStack,
+  DetailCard,
+  DifferenceCard,
+  FaqCard,
+  HeroCard,
+  KeepCard,
+  PriceCard,
+  RecapCard,
+  SignupCard,
+  YearCard,
+} from './preorder/PreorderCards'
 
 /**
- * 先行予約のページ（FI_project #162、D-090・D-107・D-108）。
+ * 先行予約のページ（FI_project #162・#179、D-090・D-107・D-108）。v0.7 から1つの話を1枚のカードにした（`preorder/PreorderCards.tsx`）。
  * 来るのは、リードマグネットの5通目（と 1/25 の締め切りのお知らせ）の「先行予約」を押した人だけ。
  * LP・動画3本・メール5通を読み終えているので、最初から語り直さず、5通目の続きとして置く。
  * 文言の正本は claude.ai の project の `claude/予約ページ_文言_案.md`。
@@ -18,7 +29,7 @@ function PreorderButton() {
         href={PREORDER_FORM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-block w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-10 py-5 rounded-lg transition-colors"
+        className="block w-full bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold px-6 py-5 rounded-full shadow-lg transition-colors"
       >
         先行予約する（メールアドレスだけ） →
       </a>
@@ -30,20 +41,15 @@ function PreorderButton() {
         type="button"
         disabled
         aria-disabled="true"
-        className="inline-block w-full sm:w-auto bg-gray-300 text-gray-500 text-lg font-bold px-10 py-5 rounded-lg cursor-not-allowed"
+        className="block w-full bg-gray-300 text-gray-500 text-lg font-bold px-6 py-5 rounded-full cursor-not-allowed"
       >
         準備中です
       </button>
-      <p className="text-sm text-gray-500 mt-3">予約の受付は、準備ができしだいはじめます。</p>
+      <p className="text-sm text-white/80 mt-3">予約の受付は、準備ができしだいはじめます。</p>
     </div>
   )
 }
 
-const SECTION = 'bg-white pt-12 md:pt-20'
-const BODY =
-  '[word-break:auto-phrase] max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8'
-const H2 = 'text-3xl md:text-4xl font-bold text-gray-800 mb-8'
-const H3 = 'text-xl md:text-2xl font-bold text-gray-800 mt-12 mb-4'
 /** 無料の診断とプログラムの比較（料金表の形。行は講義の順の5段） */
 type Cover = 'part' | 'none'
 const STEPS: { title: string; free: Cover; freeText: string; paid: string; lecture: string; tool: string }[] = [
@@ -215,111 +221,29 @@ export default function PreorderPage() {
         noindex
       />
       <Layout>
-        {/* 1〜4. カードを積む見せ方（v0.7 の見本） */}
         <CardStack>
           <HeroCard />
           <RecapCard />
           <DifferenceCard compare={<PlanCompare />} />
           <YearCard />
-        </CardStack>
-
-        {/* ここから下は v0.6 の見せ方のまま */}
-        <section className={SECTION}>
-          <div className={BODY}>
-            <h3 className="text-xl md:text-2xl font-bold text-gray-800 mb-4">細かいところでも、違いがあります</h3>
-            <ul className="list-disc pl-6 space-y-3">
-              <li>
-                <b>耐震基準を、3つではなく7つの段階で測ります。</b>
-                無料の診断は「安定重視・バランス・成長重視」の3つの目安です。基準が細かいほど、自分にちょうど合う配分を設計できます。
-              </li>
-              <li>
-                <b>その配分で、資産がこの先どう動きうるかを先に見ておけます。</b>
-                10年・20年と続けた場合の推移を、1000通りの値動きで試します（モンテカルロ・シミュレーション）。悪い年が続いた場合の幅まで見ておくと、実際に下がったときにも「想定の内側だ」と分かって、慌てずに続けられます。
-              </li>
-            </ul>
-
-            <h3 className={H3}>講義を終えたとき、手元に残るもの</h3>
-            <p>講義を順に進めると、手元にはご自身の運用の設計図が残ります。</p>
-            <ol className="list-decimal pl-6 space-y-2">
-              <li>自分のリスク許容度（7つの段階のどこにいるか）</li>
-              <li>自分で決めた目標の配分と、その配分で将来どう動きうるかの幅</li>
-              <li>今の資産を、目標の配分へ移す手順（口座ごとのワークシート）</li>
-              <li>
-                毎月の積み立ての決め方（いつもの額に、割高・割安で倍率をかける）と、暴落の日に待機資金をいくら入れるかの決まり
-              </li>
-              <li>半年〜1年に一度の点検と、どれだけずれたら戻すかの決まり</li>
-            </ol>
-            <p>相場が荒れた日も、この設計図と計算の結果をもとに、決めたとおりに続けます。</p>
-          </div>
-        </section>
-
-        {/* 3. 価格と先行予約 */}
-        <section className={`${SECTION} pb-12 md:pb-20`}>
-          <div className={BODY}>
-            <h2 className={H2}>価格と先行予約</h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="rounded-lg border border-gray-200 p-5">
-                <p className="text-sm text-gray-600">2027年2月1日からの価格</p>
-                <p className="text-2xl font-bold text-gray-800 mt-1">49,800円（税込）</p>
-              </div>
-              <div className="rounded-lg border-2 border-blue-500 p-5">
-                <p className="text-sm text-gray-600">1月31日までに先行予約をした方</p>
-                <p className="text-2xl font-bold text-gray-800 mt-1">24,900円（税込）</p>
-              </div>
-            </div>
-            <ul className="list-disc pl-6 space-y-2">
-              <li>予約は意思表明です。この時点でお支払いはありません。</li>
-              <li>2月1日に、予約してくださった方へ、24,900円で申し込めるページのご案内をメールでお送りします。</li>
-              <li>この価格で申し込めるのは、2月7日までです。内容を見て、申し込まないこともできます。</li>
-              <li>
-                お申し込みのあとは、
-                <Link to="/terms" className="text-blue-600 underline mx-1">
-                  利用規約
-                </Link>
-                に従います。
-              </li>
-              <li>この価格は、最初に参加してくださる方への一度きりのものです。</li>
-            </ul>
-          </div>
-        </section>
-
-        {/* 4. 先行予約する */}
-        <section id="preorder-signup" className="bg-gray-50 py-12 md:py-16">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed text-center">
-            <h2 className="text-xl md:text-2xl font-bold text-gray-800 mb-2">先行予約する</h2>
-            <p className="text-sm text-gray-600 mb-6">
-              メールアドレスを入れるだけです（1月31日まで・お支払いは2月から）。
-            </p>
-            <PreorderButton />
-            <p className="text-xs text-gray-500 mt-6">
-              予約を取り消したいときは、予約の確認のメールの下の配信停止のリンクから止められます。
-            </p>
-          </div>
-        </section>
-
-        {/* 5. よくある質問と、ご注意 */}
-        <section className={SECTION}>
-          <div className={BODY}>
-            <h2 className={H2}>よくある質問</h2>
-            <dl className="space-y-6">
-              {FAQ.map(([q, a]) => (
-                <div key={q}>
-                  <dt className="font-bold text-gray-800">Q. {q}</dt>
-                  <dd className="mt-2">{a}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
-
-        <section className={`${SECTION} pb-12 md:pb-20`}>
-          <div className={BODY}>
-            <h2 className={H2}>ご注意</h2>
-            <p className="text-sm text-gray-600">
+          <DetailCard />
+          <KeepCard />
+          <PriceCard
+            terms={
+              <Link to="/terms" className="text-blue-600 underline mx-1">
+                利用規約
+              </Link>
+            }
+          />
+          <SignupCard button={<PreorderButton />} />
+          <FaqCard items={FAQ} />
+          <section className="px-2 text-xs text-gray-500 leading-relaxed">
+            <h2 className="font-bold text-gray-600 mb-1">ご注意</h2>
+            <p>
               シミュレーションの結果は、過去のデータと仮定にもとづく試算で、将来の運用成果を約束するものではありません。ツールは入力された内容にもとづく計算結果を表示するもので、特定の金融商品の売買を勧めるものではありません。投資の判断はご自身で行ってください。
             </p>
-          </div>
-        </section>
+          </section>
+        </CardStack>
       </Layout>
     </>
   )

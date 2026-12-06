@@ -273,3 +273,229 @@ export function YearCard() {
     </Card>
   )
 }
+
+/* ---------- 5. 細かいところの違い ---------- */
+
+function LevelBar({ count, label, strong }: { count: number; label: string; strong?: boolean }) {
+  return (
+    <div>
+      <p className={`text-xs font-bold ${strong ? 'text-blue-700' : 'text-gray-500'}`}>{label}</p>
+      <div className="mt-1 flex gap-1">
+        {Array.from({ length: count }, (_, i) => (
+          <span
+            key={i}
+            className={`h-4 flex-1 rounded ${strong ? 'bg-blue-600' : 'bg-gray-300'}`}
+            style={strong ? { opacity: 0.45 + (0.55 * (i + 1)) / count } : undefined}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/** 1000通りの値動きの幅のイメージ（数字は入れない） */
+function FanImage() {
+  const lines = [
+    'M8 92 C 60 80, 120 40, 232 10',
+    'M8 92 C 60 82, 120 52, 232 28',
+    'M8 92 C 60 84, 120 62, 232 44',
+    'M8 92 C 60 86, 120 72, 232 60',
+    'M8 92 C 60 88, 120 82, 232 76',
+    'M8 92 C 60 92, 120 94, 232 92',
+  ]
+  return (
+    <svg viewBox="0 0 240 104" className="w-full h-auto" aria-hidden>
+      <path d="M8 92 C 60 80, 120 40, 232 10 L 232 92 C 120 94, 60 92, 8 92 Z" fill="#dbeafe" />
+      {lines.map((d, i) => (
+        <path key={i} d={d} fill="none" stroke={i === 3 ? '#1d4ed8' : '#93c5fd'} strokeWidth={i === 3 ? 2.5 : 1.2} />
+      ))}
+      <line x1="8" y1="100" x2="232" y2="100" stroke="#cbd5e1" strokeWidth="1" />
+    </svg>
+  )
+}
+
+export function DetailCard() {
+  return (
+    <Card tab="細かいところの違い">
+      <h2 className={TITLE}>
+        細かいところでも、
+        <br />
+        違いがあります
+      </h2>
+
+      <div className="mt-6 rounded-2xl bg-sky-50 px-4 py-5">
+        <p className="text-lg font-bold text-gray-800">
+          耐震基準を、3つではなく<Em>7つ</Em>の段階で測ります
+        </p>
+        <div className="mt-4 space-y-3">
+          <LevelBar count={3} label="無料の診断：3つの目安" />
+          <LevelBar count={7} label="プログラム：7つの段階" strong />
+        </div>
+        <p className="mt-4">
+          無料の診断は「安定重視・バランス・成長重視」の3つの目安です。基準が細かいほど、自分にちょうど合う配分を設計できます。
+        </p>
+      </div>
+
+      <div className="mt-4 rounded-2xl bg-sky-50 px-4 py-5">
+        <p className="text-lg font-bold text-gray-800">
+          その配分で、資産がこの先どう動きうるかを<Em>先に</Em>見ておけます
+        </p>
+        <div className="mt-4 rounded-xl bg-white px-3 pt-3 pb-1">
+          <FanImage />
+          <p className="text-[11px] text-gray-400 text-right pb-1">値動きの幅のイメージ</p>
+        </div>
+        <p className="mt-4">
+          10年・20年と続けた場合の推移を、1000通りの値動きで試します（モンテカルロ・シミュレーション）。悪い年が続いた場合の幅まで見ておくと、実際に下がったときにも「想定の内側だ」と分かって、慌てずに続けられます。
+        </p>
+      </div>
+    </Card>
+  )
+}
+
+/* ---------- 6. 手元に残るもの ---------- */
+
+const KEEP = [
+  '自分のリスク許容度（7つの段階のどこにいるか）',
+  '自分で決めた目標の配分と、その配分で将来どう動きうるかの幅',
+  '今の資産を、目標の配分へ移す手順（口座ごとのワークシート）',
+  '毎月の積み立ての決め方（いつもの額に、割高・割安で倍率をかける）と、暴落の日に待機資金をいくら入れるかの決まり',
+  '半年〜1年に一度の点検と、どれだけずれたら戻すかの決まり',
+]
+
+export function KeepCard() {
+  return (
+    <Card tab="講義を終えたとき">
+      <h2 className={TITLE}>
+        手元に、
+        <br />
+        <Em>自分の運用の設計図</Em>が残ります
+      </h2>
+      <div
+        className="mt-6 rounded-2xl border-2 border-blue-200 px-4 py-5"
+        style={{
+          backgroundColor: '#eff6ff',
+          backgroundImage:
+            'linear-gradient(rgba(59,130,246,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.08) 1px, transparent 1px)',
+          backgroundSize: '16px 16px',
+        }}
+      >
+        <p className="text-sm font-bold text-blue-700 tracking-wider">わたしの運用の設計図</p>
+        <ul className="mt-3 space-y-3">
+          {KEEP.map((text) => (
+            <li key={text} className="flex items-start gap-2">
+              <CircleCheck className="w-5 h-5 mt-0.5 shrink-0 text-blue-700" aria-hidden />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p className="mt-6">
+        相場が荒れた日も、
+        <Marker>この設計図と計算の結果をもとに、決めたとおりに続けます。</Marker>
+      </p>
+    </Card>
+  )
+}
+
+/* ---------- 7. 価格と先行予約 ---------- */
+
+const PREORDER_STEPS: { when: string; what: ReactNode }[] = [
+  { when: '今', what: 'メールアドレスで予約する。予約は意思表明で、この時点でお支払いはありません。' },
+  { when: '2月1日', what: '予約してくださった方へ、24,900円で申し込めるページのご案内をメールでお送りします。' },
+  { when: '2月7日まで', what: 'この価格で申し込めるのは、2月7日までです。内容を見て、申し込まないこともできます。' },
+]
+
+export function PriceCard({ terms }: { terms: ReactNode }) {
+  return (
+    <Card tab="価格と先行予約">
+      <h2 className={TITLE}>
+        価格と、
+        <br />
+        先行予約の<Em>流れ</Em>
+      </h2>
+      <div className="mt-6 grid grid-cols-2 gap-3">
+        <div className="rounded-2xl border border-gray-200 bg-gray-50 px-3 py-4 text-center">
+          <p className="text-xs md:text-sm text-gray-600">2027年2月1日からの価格</p>
+          <p className="mt-2 text-2xl md:text-3xl font-black text-gray-800">49,800円</p>
+          <p className="text-xs text-gray-500">（税込）</p>
+        </div>
+        <div className="rounded-2xl border-2 border-orange-400 bg-orange-50 px-3 py-4 text-center">
+          <p className="text-xs md:text-sm text-gray-700">1月31日までに先行予約をした方</p>
+          <p className="mt-2 text-2xl md:text-3xl font-black text-orange-600">24,900円</p>
+          <p className="text-xs text-gray-500">（税込）</p>
+        </div>
+      </div>
+
+      <ol className="mt-8">
+        {PREORDER_STEPS.map(({ when, what }, i) => (
+          <li key={when} className="relative flex gap-4 pb-5 last:pb-0">
+            {i < PREORDER_STEPS.length - 1 && (
+              <span aria-hidden className="absolute left-[22px] top-11 bottom-0 w-0.5 bg-blue-200" />
+            )}
+            <span className="relative z-10 shrink-0 w-11 h-11 rounded-full bg-blue-700 text-white text-sm font-bold flex items-center justify-center">
+              {i + 1}
+            </span>
+            <div className="pt-1">
+              <p className="font-bold text-blue-700">{when}</p>
+              <p className="mt-1">{what}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <ul className="mt-6 space-y-1 text-sm text-gray-600">
+        <li>・お申し込みのあとは、{terms}に従います。</li>
+        <li>・この価格は、最初に参加してくださる方への一度きりのものです。</li>
+      </ul>
+    </Card>
+  )
+}
+
+/* ---------- 8. 先行予約する ---------- */
+
+export function SignupCard({ button }: { button: ReactNode }) {
+  return (
+    <section
+      id="preorder-signup"
+      className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-blue-700 to-blue-600 text-white shadow-[0_10px_30px_rgba(29,78,216,0.25)]"
+    >
+      <div className="px-5 md:px-8 py-10 text-center [word-break:auto-phrase]">
+        <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-bold">1月31日まで</p>
+        <h2 className="mt-4 text-[26px] md:text-[32px] font-black leading-snug">先行予約する</h2>
+        <p className="mt-3 text-white/90">メールアドレスを入れるだけです（お支払いは2月から）。</p>
+        <div className="mt-6">
+          {button}
+        </div>
+        <p className="text-xs text-white/75 mt-6">
+          予約を取り消したいときは、予約の確認のメールの下の配信停止のリンクから止められます。
+        </p>
+      </div>
+    </section>
+  )
+}
+
+/* ---------- 9. よくある質問 ---------- */
+
+export function FaqCard({ items }: { items: [string, ReactNode][] }) {
+  return (
+    <Card tab="よくある質問">
+      <dl className="space-y-4">
+        {items.map(([q, a]) => (
+          <div key={q} className="rounded-2xl bg-sky-50 px-4 py-4">
+            <dt className="flex items-start gap-3 font-bold text-gray-800">
+              <span className="shrink-0 w-7 h-7 rounded-full bg-blue-700 text-white text-sm flex items-center justify-center">
+                Q
+              </span>
+              <span className="pt-0.5">{q}</span>
+            </dt>
+            <dd className="mt-3 flex items-start gap-3">
+              <span className="shrink-0 w-7 h-7 rounded-full bg-orange-500 text-white text-sm font-bold flex items-center justify-center">
+                A
+              </span>
+              <span className="pt-0.5">{a}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Card>
+  )
+}
