@@ -36,22 +36,27 @@ export function HeroCard() {
       </div>
       {/* 写真の下の机のあたりに重ねる白い帯 */}
       <div className="relative -mt-20 md:-mt-24 mx-3 md:mx-5 mb-3 md:mb-5 rounded-2xl bg-white/95 backdrop-blur-sm shadow-[0_6px_20px_rgba(15,23,42,0.10)] px-4 md:px-7 pt-6 pb-6 [word-break:auto-phrase]">
+        {/* 見出し（オーナーの回答（claude.ai 経由、2026-12-06）） */}
         <h1 className="font-black text-gray-800">
-          <span className="block text-[27px] md:text-[38px] leading-tight">
-            暴落の日も、<span className="text-orange-500">迷わない。</span>
+          <span className="block text-[22px] md:text-[26px] leading-snug">
+            仕組みを作り、
+            <br className="md:hidden" />
+            回し続けた人だけが、
           </span>
-          <span className="block mt-3 text-[19px] md:text-[24px] leading-snug">
-            続けられる運用の仕組みを、
-            <br />
-            <Marker>自分の手で</Marker>作る
+          <span className="block mt-2 text-[32px] md:text-[36px] leading-tight">
+            <span className="text-orange-500">複利効果</span>を
+            <br className="md:hidden" />
+            味方にできる。
           </span>
         </h1>
-        <p className="mt-4 text-sm md:text-base text-gray-600">
-          測る・設計する・引っ越す・積み立てる・戻す。ずっと続けられる仕組みを、講義と道具でそろえます。
+        <p className="mt-4 text-[15px] md:text-lg text-gray-700 leading-relaxed">
+          相場が荒れても、状況が変わっても。
+          <br />
+          測り直し、整えながら回し続ける仕組みを、<Marker>自分の手で。</Marker>
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-sm font-bold">
           <span className="rounded-full bg-blue-50 text-blue-700 px-3 py-1.5">正式販売開始：2027年2月1日</span>
-          <span className="rounded-full bg-orange-50 text-orange-600 px-3 py-1.5">先行予約：1月31日まで</span>
+          <span className="rounded-full bg-orange-50 text-orange-600 px-3 py-1.5">先行予約：2027年1月31日まで</span>
         </div>
       </div>
     </section>
@@ -413,7 +418,7 @@ export function PriceCard({ terms }: { terms: ReactNode }) {
           <p className="text-xs text-gray-500">（税込）</p>
         </div>
         <div className="rounded-2xl border-2 border-orange-400 bg-orange-50 px-3 py-4 text-center">
-          <p className="text-xs md:text-sm text-gray-700">1月31日までに先行予約をした方</p>
+          <p className="text-xs md:text-sm text-gray-700">2027年1月31日までに先行予約をした方</p>
           <p className="mt-2 text-2xl md:text-3xl font-black text-orange-600">24,900円</p>
           <p className="text-xs text-gray-500">（税込）</p>
         </div>
@@ -452,7 +457,7 @@ export function SignupCard({ button }: { button: ReactNode }) {
       className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-blue-700 to-blue-600 text-white shadow-[0_10px_30px_rgba(29,78,216,0.25)]"
     >
       <div className="px-5 md:px-8 py-10 text-center [word-break:auto-phrase]">
-        <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-bold">1月31日まで</p>
+        <p className="inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-bold">2027年1月31日まで</p>
         <h2 className="mt-4 text-[26px] md:text-[32px] font-black leading-snug">先行予約する</h2>
         <p className="mt-3 text-white/90">メールアドレスを入れるだけです（お支払いは2月から）。</p>
         <div className="mt-6">
