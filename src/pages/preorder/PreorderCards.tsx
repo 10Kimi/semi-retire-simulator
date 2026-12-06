@@ -29,16 +29,38 @@ export function Marker({ children }: { children: ReactNode }) {
   return <span className="bg-[linear-gradient(transparent_62%,#fde68a_62%)] px-0.5">{children}</span>
 }
 
-export function Card({ tab, children, id }: { tab: string; children: ReactNode; id?: string }) {
+export function Card({
+  tab,
+  children,
+  id,
+  image,
+}: {
+  tab: string
+  children: ReactNode
+  id?: string
+  /** カードの上に置く写真（src・alt・見せる位置） */
+  image?: { src: string; alt: string; position?: string }
+}) {
   return (
     <section
       id={id}
       className="relative bg-white rounded-3xl shadow-[0_10px_30px_rgba(29,78,216,0.08)] ring-1 ring-sky-100 overflow-hidden"
     >
+      {image && (
+        <img
+          src={image.src}
+          alt={image.alt}
+          loading="lazy"
+          className="w-full h-44 md:h-56 object-cover"
+          style={{ objectPosition: image.position ?? 'center' }}
+        />
+      )}
       <p className="absolute top-0 left-0 bg-blue-700 text-white font-bold text-[15px] md:text-base px-5 py-2 rounded-br-3xl">
         {tab}
       </p>
-      <div className="pt-16 pb-8 px-5 md:px-8 text-gray-700 leading-relaxed [word-break:auto-phrase]">{children}</div>
+      <div className={`${image ? 'pt-7' : 'pt-16'} pb-8 px-5 md:px-8 text-gray-700 leading-relaxed [word-break:auto-phrase]`}>
+        {children}
+      </div>
     </section>
   )
 }
@@ -65,27 +87,32 @@ export function CardStack({ children }: { children: ReactNode }) {
 export function HeroCard() {
   return (
     <section className="relative bg-white rounded-3xl shadow-[0_10px_30px_rgba(29,78,216,0.08)] ring-1 ring-sky-100 overflow-hidden">
-      <div className="relative h-40 md:h-52">
-        <img src="/images/hero-izu.jpeg" alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 to-black/40" />
+      <div className="relative aspect-[4/3]">
+        <img
+          src="/images/preorder-couple.jpg"
+          alt="リビングでノートパソコンを見ながら笑う夫婦"
+          className="absolute inset-0 w-full h-full object-cover object-top"
+        />
         <p className="absolute top-0 left-0 bg-blue-700 text-white font-bold text-[15px] md:text-base px-5 py-2 rounded-br-3xl">
           5日間、ありがとうございました
         </p>
       </div>
-      <div className="px-5 md:px-8 pt-6 pb-8 [word-break:auto-phrase]">
-        <h1 className="text-[30px] md:text-[40px] font-black text-gray-800 leading-[1.35]">
-          <span className="text-blue-700">堅牢な</span>資産運用の
-          <br />
-          仕組みを、
-          <Marker>
-            <Em>自分の手で</Em>
-          </Marker>
-          作る
+      {/* 写真の下の机のあたりに重ねる白い帯 */}
+      <div className="relative -mt-20 md:-mt-24 mx-3 md:mx-5 mb-3 md:mb-5 rounded-2xl bg-white/95 backdrop-blur-sm shadow-[0_6px_20px_rgba(15,23,42,0.10)] px-4 md:px-7 pt-6 pb-6 [word-break:auto-phrase]">
+        <h1 className="font-black text-gray-800">
+          <span className="block text-[27px] md:text-[38px] leading-tight">
+            暴落の日も、<span className="text-orange-500">迷わない。</span>
+          </span>
+          <span className="block mt-3 text-[19px] md:text-[24px] leading-snug">
+            続けられる運用の仕組みを、
+            <br />
+            <Marker>自分の手で</Marker>作る
+          </span>
         </h1>
-        <p className="mt-4 text-gray-600">
+        <p className="mt-4 text-sm md:text-base text-gray-600">
           測る・設計する・引っ越す・積み立てる・戻す。ずっと続けられる仕組みを、講義と道具でそろえます。
         </p>
-        <div className="mt-6 flex flex-wrap gap-2 text-sm font-bold">
+        <div className="mt-5 flex flex-wrap gap-2 text-sm font-bold">
           <span className="rounded-full bg-blue-50 text-blue-700 px-3 py-1.5">正式販売開始：2027年2月1日</span>
           <span className="rounded-full bg-orange-50 text-orange-600 px-3 py-1.5">先行予約：1月31日まで</span>
         </div>
@@ -106,7 +133,10 @@ const RECAP: ReactNode[] = [
 
 export function RecapCard() {
   return (
-    <Card tab="ここまでのおさらい">
+    <Card
+      tab="ここまでのおさらい"
+      image={{ src: '/images/preorder-train.jpg', alt: '帰りの電車でスマホを見ながら考える人', position: '70% 35%' }}
+    >
       <h2 className={TITLE}>
         ここまでは、
         <br />
