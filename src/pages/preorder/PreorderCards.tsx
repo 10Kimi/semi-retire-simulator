@@ -93,9 +93,6 @@ export function HeroCard() {
           alt="リビングでノートパソコンを見ながら笑う夫婦"
           className="absolute inset-0 w-full h-full object-cover object-top"
         />
-        <p className="absolute top-0 left-0 bg-blue-700 text-white font-bold text-[15px] md:text-base px-5 py-2 rounded-br-3xl">
-          5日間、ありがとうございました
-        </p>
       </div>
       {/* 写真の下の机のあたりに重ねる白い帯 */}
       <div className="relative -mt-20 md:-mt-24 mx-3 md:mx-5 mb-3 md:mb-5 rounded-2xl bg-white/95 backdrop-blur-sm shadow-[0_6px_20px_rgba(15,23,42,0.10)] px-4 md:px-7 pt-6 pb-6 [word-break:auto-phrase]">
@@ -153,14 +150,18 @@ export function RecapCard() {
         ))}
       </ol>
 
-      {/* 前半・後半のバー */}
+      {/* 前半・後半のバー（前半は2割。後半＝プログラムの受け持ちのほうがずっと多い） */}
       <div className="mt-8">
         <div className="flex h-11 rounded-full overflow-hidden text-xs md:text-sm font-bold">
-          <div className="w-1/2 bg-blue-700 text-white flex items-center justify-center">前半：メールと無料の診断</div>
-          <div className="w-1/2 bg-[repeating-linear-gradient(135deg,#fed7aa_0_8px,#ffedd5_8px_16px)] text-orange-700 flex items-center justify-center">
+          <div className="w-[20%] bg-blue-700 text-white flex items-center justify-center">前半</div>
+          <div className="w-[80%] bg-[repeating-linear-gradient(135deg,#fed7aa_0_8px,#ffedd5_8px_16px)] text-orange-700 flex items-center justify-center">
             後半：このプログラム
           </div>
         </div>
+        <ul className="mt-2 text-xs text-gray-500 space-y-0.5">
+          <li>前半＝ここまでのメールと無料の診断</li>
+          <li>後半＝お金の仕組み化プログラム</li>
+        </ul>
       </div>
       <p className="mt-6">
         このページでは、その先を完成させるための「お金の仕組み化プログラム」の中身と、先行予約のご案内をまとめています。
