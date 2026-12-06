@@ -26,7 +26,7 @@ export { CardStack } from '../../components/lp/cards'
 
 export function HeroCard() {
   return (
-    <section className="relative bg-white rounded-3xl shadow-[0_10px_30px_rgba(29,78,216,0.08)] ring-1 ring-sky-100 overflow-hidden">
+    <section id="preorder-hero" className="relative bg-white rounded-3xl shadow-[0_10px_30px_rgba(29,78,216,0.08)] ring-1 ring-sky-100 overflow-hidden">
       <div className="relative aspect-[4/3]">
         <img
           src="/images/preorder-couple.jpg"
@@ -205,7 +205,7 @@ export function DifferenceCard() {
 
 /* ---------- 3-2. くわしく比べると ---------- */
 
-export function CompareCard({ table }: { table: ReactNode }) {
+export function CompareCard({ table, cta }: { table: ReactNode; cta?: ReactNode }) {
   return (
     <Card tab="くわしく比べると">
       <h2 className={TITLE}>
@@ -214,6 +214,7 @@ export function CompareCard({ table }: { table: ReactNode }) {
         プログラムを<Em>比べる</Em>
       </h2>
       <div className="mt-10">{table}</div>
+      {cta && <div className="mt-8">{cta}</div>}
     </Card>
   )
 }
@@ -282,7 +283,7 @@ const KEEP = [
   '半年〜1年に一度の点検と、どれだけずれたら戻すかの決まり',
 ]
 
-export function KeepCard() {
+export function KeepCard({ cta }: { cta?: ReactNode }) {
   return (
     <Card
       tab="講義を終えたとき"
@@ -316,6 +317,7 @@ export function KeepCard() {
         相場が荒れた日も、
         <Marker>この設計図と計算の結果をもとに、決めたとおりに続けます。</Marker>
       </p>
+      {cta && <div className="mt-8">{cta}</div>}
     </Card>
   )
 }

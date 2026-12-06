@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
@@ -46,6 +47,73 @@ function PreorderButton() {
       </button>
       <p className="text-sm text-gray-500 mt-3 text-center">予約の受付は、準備ができしだいはじめます。</p>
     </div>
+  )
+}
+
+const MID_LABEL = '先行予約する（1/31まで）'
+const MID_CLASS =
+  'block w-full text-center bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold px-6 py-4 rounded-full shadow-md transition-colors'
+
+/**
+ * 途中のカードの下に置く予約ボタン（FI_project #182）。押したらフォームを直接開く。
+ * 震えるのは価格のカードのボタンだけにする（どこでも震えると急かす見え方になる）。
+ */
+function MidPreorderButton() {
+  if (!isPreorderFormReady()) return null
+  return (
+    <div>
+      <a href={PREORDER_FORM_URL} target="_blank" rel="noopener noreferrer" className={MID_CLASS}>
+        {MID_LABEL}
+      </a>
+      <p className="mt-2 text-center text-xs text-gray-500">予約の時点でお支払いはありません</p>
+    </div>
+  )
+}
+
+/**
+ * スマホの画面の下に固定の予約ボタン（FI_project #182）。
+ * ヒーローと、価格と先行予約のカード（#preorder-signup）が見えている間は隠す。見え隠れの作りは /free の FollowingSignup と同じ。
+ */
+function StickyPreorderButton() {
+  const [heroVisible, setHeroVisible] = useState(true)
+  const [priceVisible, setPriceVisible] = useState(false)
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return
+    const watch = (id: string, set: (v: boolean) => void) => {
+      const el = document.getElementById(id)
+      if (!el) return null
+      const io = new IntersectionObserver(([e]) => set(e.isIntersecting))
+      io.observe(el)
+      return io
+    }
+    const ios = [watch('preorder-hero', setHeroVisible), watch('preorder-signup', setPriceVisible)]
+    return () => ios.forEach((io) => io?.disconnect())
+  }, [])
+
+  if (!isPreorderFormReady()) return null
+  const show = !heroVisible && !priceVisible
+  return (
+    <>
+      <div
+        data-testid="preorder-sticky-sp"
+        aria-hidden={!show}
+        className={`md:hidden fixed inset-x-0 bottom-0 z-40 bg-white/95 backdrop-blur-sm border-t border-gray-200 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-opacity motion-reduce:transition-none duration-300 ${
+          show ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <a
+          href={PREORDER_FORM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={show ? 0 : -1}
+          className={MID_CLASS}
+        >
+          {MID_LABEL}
+        </a>
+      </div>
+      <div className="h-24 md:hidden" aria-hidden="true" />
+    </>
   )
 }
 
@@ -202,6 +270,18 @@ function PlanCompare() {
 
 const FAQ: [string, React.ReactNode][] = [
   [
+    '資産がまだ少なくても、意味はありますか？',
+    'あります。資産を育てる力の中心は複利で、続けた時間が長いほど大きく働きます。毎月とても大きな額を入れられる人でなければ、なおさら、この力を早くから長く借りる必要があります。途中で崩さずに続けられる土台を、早いうちに作ることが最も大切です。',
+  ],
+  [
+    '忙しくても続けられますか？',
+    '毎月の作業は、慣れれば5分ほどです。点検は半年〜1年に一度で、ずれが無ければ何もせずに閉じます。最初の土台づくりも、1日30分ほどずつ、1週間ほどで形になります（目安です）。',
+  ],
+  [
+    '投資の初心者でも大丈夫ですか？',
+    '金融の専門家でない人が、自分の力で設計できるように作っています。配分は、測った段階のモデル配分から始めて、そのまま使うことも、自分で動かすこともできます。',
+  ],
+  [
     '返金はできますか？',
     <>
       デジタルの商品のため、お支払いのあとの返金・申込みの撤回はお受けしていません（
@@ -240,9 +320,9 @@ export default function PreorderPage() {
           <HeroCard />
           <RecapCard />
           <DifferenceCard />
-          <CompareCard table={<PlanCompare />} />
+          <CompareCard table={<PlanCompare />} cta={<MidPreorderButton />} />
           <YearCard />
-          <KeepCard />
+          <KeepCard cta={<MidPreorderButton />} />
           <PriceCard
             button={<PreorderButton />}
             terms={
@@ -259,6 +339,7 @@ export default function PreorderPage() {
             </p>
           </section>
         </CardStack>
+        <StickyPreorderButton />
       </Layout>
     </>
   )
