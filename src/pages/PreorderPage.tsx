@@ -4,7 +4,6 @@ import { SEOHead } from '../components/seo/SEOHead'
 import { PREORDER_FORM_URL, isPreorderFormReady } from '../lib/preorderSignup'
 import {
   CardStack,
-  DetailCard,
   CompareCard,
   DifferenceCard,
   FaqCard,
@@ -12,7 +11,6 @@ import {
   KeepCard,
   PriceCard,
   RecapCard,
-  SignupCard,
   YearCard,
 } from './preorder/PreorderCards'
 
@@ -30,9 +28,9 @@ function PreorderButton() {
         href={PREORDER_FORM_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="block w-full bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold px-6 py-5 rounded-full shadow-lg transition-colors"
+        className="signup-shake block w-full text-center bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold px-6 py-5 rounded-full shadow-lg transition-colors"
       >
-        先行予約する（メールアドレスだけ） →
+        先行予約する →
       </a>
     )
   }
@@ -46,7 +44,7 @@ function PreorderButton() {
       >
         準備中です
       </button>
-      <p className="text-sm text-white/80 mt-3">予約の受付は、準備ができしだいはじめます。</p>
+      <p className="text-sm text-gray-500 mt-3 text-center">予約の受付は、準備ができしだいはじめます。</p>
     </div>
   )
 }
@@ -244,16 +242,15 @@ export default function PreorderPage() {
           <DifferenceCard />
           <CompareCard table={<PlanCompare />} />
           <YearCard />
-          <DetailCard />
           <KeepCard />
           <PriceCard
+            button={<PreorderButton />}
             terms={
               <Link to="/terms" className="text-blue-600 underline mx-1">
                 利用規約
               </Link>
             }
           />
-          <SignupCard button={<PreorderButton />} />
           <FaqCard items={FAQ} />
           <section className="px-2 text-xs text-gray-500 leading-relaxed">
             <h2 className="font-bold text-gray-600 mb-1">ご注意</h2>
