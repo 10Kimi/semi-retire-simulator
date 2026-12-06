@@ -15,16 +15,19 @@
   }
 }
 
-/* /free の最後の登録ボタンと /preorder の予約ボタン：3秒ごとに 0.6 秒だけ小さく左右に震える。触れたら止める。動きを減らす設定の人には動かさない */
+/* /free の最後の登録ボタンと /preorder の予約ボタン：2.5秒ごとに 0.8 秒ほど左右に震える（2026-12-06 に目立つよう大きくした）。触れたら止める。動きを減らす設定の人には動かさない */
 @keyframes signup-shake {
-  0%, 20%, 100% { transform: translateX(0); }
-  4% { transform: translateX(-4px); }
-  8% { transform: translateX(4px); }
-  12% { transform: translateX(-3px); }
-  16% { transform: translateX(2px); }
+  0%, 32%, 100% { transform: translateX(0); }
+  4% { transform: translateX(-7px); }
+  8% { transform: translateX(7px); }
+  12% { transform: translateX(-6px); }
+  16% { transform: translateX(6px); }
+  20% { transform: translateX(-4px); }
+  24% { transform: translateX(4px); }
+  28% { transform: translateX(-2px); }
 }
 .signup-shake {
-  animation: signup-shake 3s ease-in-out infinite;
+  animation: signup-shake 2.5s ease-in-out infinite;
 }
 .signup-shake:hover,
 .signup-shake:focus-visible {
