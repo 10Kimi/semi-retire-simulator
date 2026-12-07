@@ -7,7 +7,7 @@ export default function ApplyThanksPage() {
   return (
     <>
       <SEOHead
-        title="お申し込みありがとうございます | ウェルスプログラム"
+        title="お申し込みありがとうございます | お金の仕組み化プログラム"
         description="お支払いが完了しました。受け取りのご案内をメールでお送りします。"
         canonical="/apply/thanks"
         noindex

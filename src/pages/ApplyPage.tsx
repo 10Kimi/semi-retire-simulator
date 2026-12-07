@@ -28,8 +28,8 @@ export default function ApplyPage() {
   return (
     <>
       <SEOHead
-        title="お申し込みの前に | ウェルスプログラム"
-        description="ウェルスプログラムのお申し込みの前に、利用規約の全文をご確認ください。"
+        title="お申し込みの前に | お金の仕組み化プログラム"
+        description="お金の仕組み化プログラムのお申し込みの前に、利用規約の全文をご確認ください。"
         canonical="/apply"
         noindex
       />

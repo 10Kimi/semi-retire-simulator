@@ -8,8 +8,8 @@ export default function TermsPage() {
   return (
     <>
       <SEOHead
-        title="利用規約 | ウェルスプログラム"
-        description="ウェルスプログラムの利用規約です。"
+        title="利用規約 | お金の仕組み化プログラム"
+        description="お金の仕組み化プログラムの利用規約です。"
         canonical="/terms"
       />
       <Layout>
