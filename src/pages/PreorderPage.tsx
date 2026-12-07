@@ -16,9 +16,8 @@ import {
 } from './preorder/PreorderCards'
 
 /**
- * 先行予約のページ（FI_project #162・#179、D-090・D-107・D-108）。v0.7 から1つの話を1枚のカードにした（`preorder/PreorderCards.tsx`）。
- * 来るのは、リードマグネットの5通目（と 1/25 の締め切りのお知らせ）の「先行予約」を押した人だけ。
- * LP・動画3本・メール5通を読み終えているので、最初から語り直さず、5通目の続きとして置く。
+ * 販売開始のお知らせの登録ページ（FI_project #162・#179・#188、D-113。先行予約の半額はやめた）。1つの話を1枚のカードにした（`preorder/PreorderCards.tsx`）。
+ * LP・動画・メールを読んだ人に向けて、最初から語り直さない。
  * 文言の正本は claude.ai の project の `claude/予約ページ_文言_案.md`。
  */
 
@@ -31,7 +30,7 @@ function PreorderButton() {
         rel="noopener noreferrer"
         className="signup-shake block w-full text-center bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold px-6 py-5 rounded-full shadow-lg transition-colors"
       >
-        先行予約する →
+        販売開始のお知らせを受け取る →
       </a>
     )
   }
@@ -45,12 +44,12 @@ function PreorderButton() {
       >
         準備中です
       </button>
-      <p className="text-sm text-gray-500 mt-3 text-center">予約の受付は、準備ができしだいはじめます。</p>
+      <p className="text-sm text-gray-500 mt-3 text-center">登録の受付は、準備ができしだいはじめます。</p>
     </div>
   )
 }
 
-const MID_LABEL = '先行予約する（1/31まで）'
+const MID_LABEL = '販売開始のお知らせを受け取る'
 const MID_CLASS =
   'block w-full text-center bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold px-6 py-4 rounded-full shadow-md transition-colors'
 
@@ -65,14 +64,14 @@ function MidPreorderButton() {
       <a href={PREORDER_FORM_URL} target="_blank" rel="noopener noreferrer" className={MID_CLASS}>
         {MID_LABEL}
       </a>
-      <p className="mt-2 text-center text-xs text-gray-500">予約の時点でお支払いはありません</p>
+      <p className="mt-2 text-center text-xs text-gray-500">登録の時点でお支払いはありません</p>
     </div>
   )
 }
 
 /**
  * スマホの画面の下に固定の予約ボタン（FI_project #182）。
- * ヒーローと、価格と先行予約のカード（#preorder-signup）が見えている間は隠す。見え隠れの作りは /free の FollowingSignup と同じ。
+ * ヒーローと、価格と販売開始のカード（#preorder-signup）が見えている間は隠す。見え隠れの作りは /free の FollowingSignup と同じ。
  */
 function StickyPreorderButton() {
   const [heroVisible, setHeroVisible] = useState(true)
@@ -288,7 +287,7 @@ const FAQ: [string, React.ReactNode][] = [
       <Link to="/terms" className="text-blue-600 underline">
         利用規約
       </Link>
-      第6条。当社の責任による場合は返金します）。2月に申し込みのページで内容を確かめてから決めてください。
+      第6条。当社の責任による場合は返金します）。販売開始のご案内のページで内容を確かめてから決めてください。
     </>,
   ],
   ['いつまで使えますか？', '期間を定めずに提供します（利用規約 第5条）。一回のお支払いで、続けて使えます。'],
@@ -310,8 +309,8 @@ export default function PreorderPage() {
   return (
     <>
       <SEOHead
-        title="先行予約｜お金の仕組み化プログラム"
-        description="リスク許容度の計測から、配分の設計、今の資産の引っ越し、毎月の積み立て、定期的なリバランスまで、一本につながる講義とツール。2027年2月1日から。2027年1月31日まで先行予約を受け付けています。"
+        title="販売開始のお知らせ｜お金の仕組み化プログラム"
+        description="リスク許容度の計測から、配分の設計、今の資産の引っ越し、毎月の積み立て、定期的なリバランスまで、一本につながる講義とツール。2027年1月1日から販売を始めます。始まったら、メールでお知らせします。"
         canonical="/preorder"
         noindex
       />
