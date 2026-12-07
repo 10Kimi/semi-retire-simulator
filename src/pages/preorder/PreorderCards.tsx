@@ -333,13 +333,11 @@ export function PriceCard({ terms, button }: { terms: ReactNode; button: ReactNo
   return (
     <Card tab="価格と販売開始" id="preorder-signup">
       <h2 className={TITLE}>
-        価格と、
-        <br />
-        販売開始の<Em>流れ</Em>
+        価格と、販売開始の<Em>流れ</Em>
       </h2>
       <div className="mt-6 grid grid-cols-1 gap-3">
         <div className="rounded-2xl border border-gray-200 bg-gray-50 px-3 py-4 text-center">
-          <p className="text-xs md:text-sm text-gray-600">2027年1月1日からの価格</p>
+          <p className="text-xs md:text-sm text-gray-600">販売開始日　2027年1月1日</p>
           <p className="mt-2 text-2xl md:text-3xl font-black text-gray-800">49,800円</p>
           <p className="text-xs text-gray-500">（税込）</p>
         </div>
