@@ -263,7 +263,7 @@ export default function FreeSignupPage() {
   return (
     <>
       <SEOHead
-        title="無料で受け取る｜診断2つと解説動画3本 | お金の仕組み化"
+        title="無料で受け取る｜診断2つと解説動画3本 | お金の仕組み化プログラム"
         description="長く続けられる資産運用の仕組みを持っているか。リスク許容度診断・ポートフォリオ診断と、その見方を解説する動画3本で確かめます。"
         canonical="/free"
       />

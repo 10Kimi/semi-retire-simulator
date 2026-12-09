@@ -41,7 +41,7 @@ export function SEOHead({
       <meta name="description" content={description} />
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
       {noindex && <meta name="robots" content="noindex,nofollow" />}
-      <meta property="og:site_name" content="fire.largogk.jp" />
+      <meta property="og:site_name" content="お金の仕組み化プログラム" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:type" content="website" />

@@ -6,7 +6,7 @@ export default function AboutPage() {
   return (
     <>
       <SEOHead
-        title="運営者について | お金の仕組み化"
+        title="運営者について | お金の仕組み化プログラム"
         description="外資IT 20年・48歳でセミリタイアした運営者が、自分のリスク許容度に合わせた資産設計のための計算ツール群を提供しています。"
         canonical="/about"
       />

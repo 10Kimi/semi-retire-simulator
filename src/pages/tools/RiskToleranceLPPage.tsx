@@ -43,7 +43,7 @@ export default function RiskToleranceLPPage() {
   return (
     <>
       <SEOHead
-        title="リスク許容度診断 | 本業で稼ぎ、設計で増やす"
+        title="リスク許容度診断 | お金の仕組み化プログラム"
         description="資産形成の設計はリスク許容度を知ることから始まります。1から7の7段階で客観的・心理的の2軸で計測。感情ではなく設計で長期運用を。"
         canonical="/tools/risk"
       />
