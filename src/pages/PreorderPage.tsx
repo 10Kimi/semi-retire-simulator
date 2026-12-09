@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
 import { PREORDER_FORM_URL, isPreorderFormReady } from '../lib/preorderSignup'
+import { isOnSale } from '../lib/salesPhase'
 import {
   CardStack,
   CompareCard,
@@ -16,12 +17,28 @@ import {
 } from './preorder/PreorderCards'
 
 /**
- * 販売開始のお知らせの登録ページ（FI_project #162・#179・#188、D-113。先行予約の半額はやめた）。1つの話を1枚のカードにした（`preorder/PreorderCards.tsx`）。
+ * 販売ページ（/program、§13-54、FI_project #184）と、販売開始のお知らせの登録ページ（/preorder、#162・#179・#188、D-113）。
+ * 中身は同じカード（`preorder/PreorderCards.tsx`）。2027-01-01 0:00（日本時間、`lib/salesPhase.ts`）から、ボタンが
+ * 「お知らせ登録」から「申し込む → /apply」に変わり、/preorder は /program に転送する。
+ * 紹介の割引（44,800円、D-113）はこのページには書かない（オーナーの回答（claude.ai 経由、2026-12-09）「販売ページには書かない」）。
  * LP・動画・メールを読んだ人に向けて、最初から語り直さない。
  * 文言の正本は claude.ai の project の `claude/予約ページ_文言_案.md`。
  */
 
-function PreorderButton() {
+const APPLY_CLASS =
+  'signup-shake block w-full text-center bg-orange-500 hover:bg-orange-600 text-white text-lg font-bold px-6 py-5 rounded-full shadow-lg transition-colors'
+
+/** 販売を始めたあとの申し込みボタン。同意のページ（/apply）へ */
+function ApplyButton() {
+  return (
+    <Link to="/apply" className={APPLY_CLASS}>
+      申し込む →
+    </Link>
+  )
+}
+
+function PreorderButton({ onSale }: { onSale: boolean }) {
+  if (onSale) return <ApplyButton />
   if (isPreorderFormReady()) {
     return (
       <a
@@ -57,7 +74,17 @@ const MID_CLASS =
  * 途中のカードの下に置く予約ボタン（FI_project #182）。押したらフォームを直接開く。
  * 震えるのは価格のカードのボタンだけにする（どこでも震えると急かす見え方になる）。
  */
-function MidPreorderButton() {
+function MidPreorderButton({ onSale }: { onSale: boolean }) {
+  if (onSale) {
+    return (
+      <div>
+        <Link to="/apply" className={MID_CLASS}>
+          申し込む
+        </Link>
+        <p className="mt-2 text-center text-xs text-gray-500">お支払いの前に、利用規約をご確認いただきます</p>
+      </div>
+    )
+  }
   if (!isPreorderFormReady()) return null
   return (
     <div>
@@ -73,7 +100,7 @@ function MidPreorderButton() {
  * スマホの画面の下に固定の予約ボタン（FI_project #182）。
  * ヒーローと、価格と販売開始のカード（#preorder-signup）が見えている間は隠す。見え隠れの作りは /free の FollowingSignup と同じ。
  */
-function StickyPreorderButton() {
+function StickyPreorderButton({ onSale }: { onSale: boolean }) {
   const [heroVisible, setHeroVisible] = useState(true)
   const [priceVisible, setPriceVisible] = useState(false)
 
@@ -90,7 +117,7 @@ function StickyPreorderButton() {
     return () => ios.forEach((io) => io?.disconnect())
   }, [])
 
-  if (!isPreorderFormReady()) return null
+  if (!onSale && !isPreorderFormReady()) return null
   const show = !heroVisible && !priceVisible
   return (
     <>
@@ -101,15 +128,21 @@ function StickyPreorderButton() {
           show ? 'opacity-100' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <a
-          href={PREORDER_FORM_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={show ? 0 : -1}
-          className={MID_CLASS}
-        >
-          {MID_LABEL}
-        </a>
+        {onSale ? (
+          <Link to="/apply" tabIndex={show ? 0 : -1} className={MID_CLASS}>
+            申し込む
+          </Link>
+        ) : (
+          <a
+            href={PREORDER_FORM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabIndex={show ? 0 : -1}
+            className={MID_CLASS}
+          >
+            {MID_LABEL}
+          </a>
+        )}
       </div>
       <div className="h-24 md:hidden" aria-hidden="true" />
     </>
@@ -287,7 +320,7 @@ const FAQ: [string, React.ReactNode][] = [
       <Link to="/terms" className="text-blue-600 underline">
         利用規約
       </Link>
-      第6条。当社の責任による場合は返金します）。販売開始のご案内のページで内容を確かめてから決めてください。
+      第6条。当社の責任による場合は返金します）。このページと利用規約で内容を確かめてから決めてください。
     </>,
   ],
   ['いつまで使えますか？', '期間を定めずに提供します（利用規約 第5条）。一回のお支払いで、続けて使えます。'],
@@ -305,25 +338,34 @@ const FAQ: [string, React.ReactNode][] = [
   ],
 ]
 
-export default function PreorderPage() {
+const SEO_PRESALE = {
+  title: '販売開始のお知らせ｜お金の仕組み化プログラム',
+  description:
+    'リスク許容度の計測から、配分の設計、今の資産の引っ越し、毎月の積み立て、定期的なリバランスまで、一本につながる講義とツール。2027年1月1日から販売を始めます。始まったら、メールでお知らせします。',
+}
+const SEO_ON_SALE = {
+  title: 'お金の仕組み化プログラム｜リスク許容度から配分・積み立て・リバランスまで',
+  description:
+    'リスク許容度の計測から、配分の設計、今の資産の引っ越し、毎月の積み立て、定期的なリバランスまで、一本につながる講義とツール。49,800円（税込）、一回のお支払いで期間を定めずにお使いいただけます。',
+}
+
+function SalesContent({ canonical, noindex }: { canonical: string; noindex?: boolean }) {
+  const onSale = isOnSale()
+  const seo = onSale ? SEO_ON_SALE : SEO_PRESALE
   return (
     <>
-      <SEOHead
-        title="販売開始のお知らせ｜お金の仕組み化プログラム"
-        description="リスク許容度の計測から、配分の設計、今の資産の引っ越し、毎月の積み立て、定期的なリバランスまで、一本につながる講義とツール。2027年1月1日から販売を始めます。始まったら、メールでお知らせします。"
-        canonical="/preorder"
-        noindex
-      />
+      <SEOHead title={seo.title} description={seo.description} canonical={canonical} noindex={noindex} />
       <Layout>
         <CardStack>
-          <HeroCard />
-          <RecapCard />
+          <HeroCard onSale={onSale} />
+          <RecapCard onSale={onSale} />
           <DifferenceCard />
-          <CompareCard table={<PlanCompare />} cta={<MidPreorderButton />} />
+          <CompareCard table={<PlanCompare />} cta={<MidPreorderButton onSale={onSale} />} />
           <YearCard />
-          <KeepCard cta={<MidPreorderButton />} />
+          <KeepCard cta={<MidPreorderButton onSale={onSale} />} />
           <PriceCard
-            button={<PreorderButton />}
+            onSale={onSale}
+            button={<PreorderButton onSale={onSale} />}
             terms={
               <Link to="/terms" className="text-blue-600 underline mx-1">
                 利用規約
@@ -338,8 +380,19 @@ export default function PreorderPage() {
             </p>
           </section>
         </CardStack>
-        <StickyPreorderButton />
+        <StickyPreorderButton onSale={onSale} />
       </Layout>
     </>
   )
+}
+
+/** 販売ページ（§13-54）。検索に載せる */
+export function ProgramPage() {
+  return <SalesContent canonical="/program" />
+}
+
+/** 販売開始のお知らせの登録ページ。販売を始めたら /program に転送する（メールのリンクを生かすため） */
+export default function PreorderPage() {
+  if (isOnSale()) return <Navigate to="/program" replace />
+  return <SalesContent canonical="/preorder" noindex />
 }

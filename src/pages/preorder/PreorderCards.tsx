@@ -24,7 +24,7 @@ export { CardStack } from '../../components/lp/cards'
 
 /* ---------- 1. つかみ ---------- */
 
-export function HeroCard() {
+export function HeroCard({ onSale = false }: { onSale?: boolean }) {
   return (
     <section id="preorder-hero" className="relative bg-white rounded-3xl shadow-[0_10px_30px_rgba(29,78,216,0.08)] ring-1 ring-sky-100 overflow-hidden">
       <div className="relative aspect-[4/3]">
@@ -55,7 +55,9 @@ export function HeroCard() {
           測り直し、整えながら回し続ける仕組みを、<Marker>自分の手で。</Marker>
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-sm font-bold">
-          <span className="rounded-full bg-blue-50 text-blue-700 px-3 py-1.5">販売開始：2027年1月1日</span>
+          <span className="rounded-full bg-blue-50 text-blue-700 px-3 py-1.5">
+            {onSale ? 'お申し込みを受け付けています' : '販売開始：2027年1月1日'}
+          </span>
         </div>
       </div>
     </section>
@@ -72,7 +74,7 @@ const RECAP: ReactNode[] = [
   <>基準からずれていないかを確かめる方法</>,
 ]
 
-export function RecapCard() {
+export function RecapCard({ onSale = false }: { onSale?: boolean }) {
   return (
     <Card
       tab="ここまでのおさらい"
@@ -108,7 +110,8 @@ export function RecapCard() {
         </ul>
       </div>
       <p className="mt-6">
-        このページでは、その先を完成させるための「お金の仕組み化プログラム」の中身と、販売開始のお知らせのご案内をまとめています。
+        このページでは、その先を完成させるための「お金の仕組み化プログラム」の中身と、
+        {onSale ? 'お申し込みの流れ' : '販売開始のお知らせのご案内'}をまとめています。
       </p>
     </Card>
   )
@@ -321,7 +324,7 @@ export function KeepCard({ cta }: { cta?: ReactNode }) {
   )
 }
 
-/* ---------- 7. 価格と販売開始 ---------- */
+/* ---------- 7. 価格と販売開始（販売を始めたら、価格と申し込み） ---------- */
 
 const PREORDER_STEPS: { when: string; what: ReactNode }[] = [
   { when: '今', what: 'メールアドレスで、販売開始のお知らせに登録する。この時点でお支払いはありません。' },
@@ -329,24 +332,34 @@ const PREORDER_STEPS: { when: string; what: ReactNode }[] = [
   { when: 'そのあと', what: '内容を見て、申し込むかどうかを決めていただけます。' },
 ]
 
-export function PriceCard({ terms, button }: { terms: ReactNode; button: ReactNode }) {
+const SALE_STEPS: { when: string; what: ReactNode }[] = [
+  { when: '申し込む', what: '利用規約をお読みいただき、同意のうえ、お支払いの画面へ進みます（クレジットカード）。' },
+  { when: 'お支払いのあとすぐ', what: '講義の動画・ツールの使い方・招待コードを、メールでお送りします。' },
+  { when: 'その日から', what: '講義を見ながら、ツールでご自身の配分を設計していきます。' },
+]
+
+export function PriceCard({ terms, button, onSale = false }: { terms: ReactNode; button: ReactNode; onSale?: boolean }) {
+  const steps = onSale ? SALE_STEPS : PREORDER_STEPS
   return (
-    <Card tab="価格と販売開始" id="preorder-signup">
+    <Card tab={onSale ? '価格と申し込み' : '価格と販売開始'} id="preorder-signup">
       <h2 className={TITLE}>
-        価格と、販売開始の<Em>流れ</Em>
+        {onSale ? '価格と、申し込みの' : '価格と、販売開始の'}
+        <Em>流れ</Em>
       </h2>
       <div className="mt-6 grid grid-cols-1 gap-3">
         <div className="rounded-2xl border border-gray-200 bg-gray-50 px-3 py-4 text-center">
-          <p className="text-xs md:text-sm text-gray-600">販売開始日　2027年1月1日</p>
+          <p className="text-xs md:text-sm text-gray-600">
+            {onSale ? '一回のお支払いで、期間を定めずにお使いいただけます' : '販売開始日　2027年1月1日'}
+          </p>
           <p className="mt-2 text-2xl md:text-3xl font-black text-gray-800">49,800円</p>
           <p className="text-xs text-gray-500">（税込）</p>
         </div>
       </div>
 
       <ol className="mt-8">
-        {PREORDER_STEPS.map(({ when, what }, i) => (
+        {steps.map(({ when, what }, i) => (
           <li key={when} className="relative flex gap-4 pb-5 last:pb-0">
-            {i < PREORDER_STEPS.length - 1 && (
+            {i < steps.length - 1 && (
               <span aria-hidden className="absolute left-[22px] top-11 bottom-0 w-0.5 bg-blue-200" />
             )}
             <span className="relative z-10 shrink-0 w-11 h-11 rounded-full bg-blue-700 text-white text-sm font-bold flex items-center justify-center">
@@ -364,7 +377,9 @@ export function PriceCard({ terms, button }: { terms: ReactNode; button: ReactNo
       </ul>
       <div className="mt-8">{button}</div>
       <p className="mt-4 text-center text-xs text-gray-500">
-        登録をやめたいときは、確認のメールの下の配信停止のリンクから止められます。
+        {onSale
+          ? 'デジタルの商品のため、お支払いのあとの返金はお受けしていません（利用規約 第6条）。'
+          : '登録をやめたいときは、確認のメールの下の配信停止のリンクから止められます。'}
       </p>
     </Card>
   )

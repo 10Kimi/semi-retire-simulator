@@ -10,7 +10,7 @@ import RebalancePage from './pages/RebalancePage';
 import PortfolioCustomizePage from './pages/PortfolioCustomizePage';
 import AboutPage from './pages/AboutPage';
 import FreeSignupPage from './pages/FreeSignupPage';
-import PreorderPage from './pages/PreorderPage';
+import PreorderPage, { ProgramPage } from './pages/PreorderPage';
 import TermsPage from './pages/TermsPage';
 import ApplyPage from './pages/ApplyPage';
 import ApplyThanksPage from './pages/ApplyThanksPage';
@@ -55,6 +55,7 @@ function App() {
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
+          <Route path="/program" element={<ProgramPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/apply" element={<ApplyPage />} />
@@ -80,6 +81,7 @@ function App() {
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
+          <Route path="/program" element={<ProgramPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/apply" element={<ApplyPage />} />
@@ -109,6 +111,7 @@ function App() {
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
         <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
+          <Route path="/program" element={<ProgramPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/apply" element={<ApplyPage />} />

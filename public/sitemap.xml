@@ -60,6 +60,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://fire.largogk.jp/program</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://fire.largogk.jp/free</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>

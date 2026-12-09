@@ -51,6 +51,7 @@ const PRERENDER_ROUTES: string[] = [
   '/about',
   '/terms',
   '/free',
+  '/program',
   '/tools',
   '/tools/risk',
   '/tools/retirement-simulation',
