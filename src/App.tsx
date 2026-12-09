@@ -12,6 +12,8 @@ import AboutPage from './pages/AboutPage';
 import FreeSignupPage from './pages/FreeSignupPage';
 import PreorderPage from './pages/PreorderPage';
 import TermsPage from './pages/TermsPage';
+import ApplyPage from './pages/ApplyPage';
+import ApplyThanksPage from './pages/ApplyThanksPage';
 import RiskToleranceLPPage from './pages/tools/RiskToleranceLPPage';
 import RetirementSimulationLPPage from './pages/tools/RetirementSimulationLPPage';
 import Age50sLPPage from './pages/tools/Age50sLPPage';
@@ -55,6 +57,8 @@ function App() {
           <Route path="/preorder" element={<PreorderPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/apply" element={<ApplyPage />} />
+          <Route path="/apply/thanks" element={<ApplyThanksPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="*" element={<AuthGatePage />} />
         </Routes>
@@ -78,6 +82,8 @@ function App() {
           <Route path="/preorder" element={<PreorderPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/terms" element={<TermsPage />} />
+          <Route path="/apply" element={<ApplyPage />} />
+          <Route path="/apply/thanks" element={<ApplyThanksPage />} />
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="*" element={<EmailConfirmationPending email={user.email ?? ''} />} />
         </Routes>
@@ -105,6 +111,8 @@ function App() {
           <Route path="/preorder" element={<PreorderPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/terms" element={<TermsPage />} />
+        <Route path="/apply" element={<ApplyPage />} />
+          <Route path="/apply/thanks" element={<ApplyThanksPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         {/* 有料版で復活予定 */}
         {/* <Route path="/assessment" element={<AssessmentPage />} /> */}
