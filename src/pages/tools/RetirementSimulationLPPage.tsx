@@ -313,7 +313,7 @@ export default function RetirementSimulationLPPage() {
             <div className="space-y-4 py-4">
               <h3 className="text-xl font-bold">STEP 1：リスク許容度診断</h3>
               <p className="leading-loose">
-                客観的なリスク許容力と主観的なリスク選好の2軸から、1〜7の段階で総合判定する。
+                客観的なリスク許容力と主観的なリスク選好の2軸から、安定重視・バランス・成長重視の3段階で総合判定する。
               </p>
               <p className="leading-loose">
                 「この範囲までは取れる」という枠が見えてくる。

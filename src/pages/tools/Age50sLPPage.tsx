@@ -482,9 +482,9 @@ export default function Age50sLPPage() {
               <h3 className="text-xl font-bold">STEP 1：リスク許容度診断</h3>
 
               <ul className="list-disc list-inside space-y-2 leading-loose">
-                <li>19問の質問に答えることで、自分のリスク許容度を測ります</li>
+                <li>20問の質問に答えることで、自分のリスク許容度を測ります</li>
                 <li>所要時間は5分程度</li>
-                <li>中立的な立場で設計（商品販売には一切つながりません）</li>
+                <li>中立的な立場で設計（金融商品の販売にはつながりません。有料の講義とツールは別にあります）</li>
               </ul>
 
               <p className="leading-loose">

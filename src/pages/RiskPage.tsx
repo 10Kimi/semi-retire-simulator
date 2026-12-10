@@ -230,7 +230,7 @@ export default function RiskPage() {
       <>
         <SEOHead
           title="リスク許容度診断｜20問で資産運用の適正レベルを判定"
-          description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたに合ったリスクレベル（1〜7）を算出します。米国大学の学術調査ベースで日本向けに設計した20問・約8〜10分。"
+          description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたのリスク許容度を3段階（安定重視・バランス・成長重視）で判定します。米国大学の学術調査ベースで日本向けに設計した20問・約8〜10分。"
           canonical="/risk"
         />
       <Layout>
@@ -246,14 +246,14 @@ export default function RiskPage() {
     <>
       <SEOHead
         title="リスク許容度診断｜20問で資産運用の適正レベルを判定"
-        description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたに合ったリスクレベル（1〜7）を算出します。米国大学の学術調査ベースで日本向けに設計した20問・約8〜10分。"
+        description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたのリスク許容度を3段階（安定重視・バランス・成長重視）で判定します。米国大学の学術調査ベースで日本向けに設計した20問・約8〜10分。"
         canonical="/risk"
       />
       <JsonLd
         data={softwareApplicationSchema({
           name: 'リスク許容度診断',
           description:
-            '20問の質問で投資家としてのリスク許容度（1〜7のレベル）を判定する診断ツール。米国大学の学術調査ベースで日本向けに設計。',
+            '20問の質問で投資家としてのリスク許容度（安定重視・バランス・成長重視の3段階）を判定する診断ツール。米国大学の学術調査ベースで日本向けに設計。',
           url: '/risk',
         })}
       />

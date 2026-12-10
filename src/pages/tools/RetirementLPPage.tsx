@@ -445,9 +445,9 @@ export default function RetirementLPPage() {
               20問・5分で、市場下落にどこまで耐えられるかが、客観的な数字として出る。
             </p>
             <p className="leading-loose">
-              診断結果は、<span className="underline decoration-blue-400 decoration-2 underline-offset-2">Lv1からLv7までの7段階で表示される</span>。
-              Lv1が最も保守的なリスク許容度、Lv7が最も積極的なリスク許容度。
-              自分がこの7段階のどこに位置するのかが分かると、それに合った PF の方向性も見えてくる。
+              診断結果は、<span className="underline decoration-blue-400 decoration-2 underline-offset-2">安定重視・バランス・成長重視の3段階で表示される</span>。
+              安定重視が最も保守的なリスク許容度、成長重視が最も積極的なリスク許容度。
+              自分がこの3段階のどこに位置するのかが分かると、それに合った PF の方向性も見えてくる。
             </p>
             <p className="leading-loose">
               「自分は何%までの下落なら耐えられるのか」が数字で見えると、攻めすぎでも守りすぎでもない、自分の事情に合わせた配分の出発点が立ち上がる。
@@ -508,11 +508,11 @@ export default function RetirementLPPage() {
               </h3>
               <p className="leading-loose">
                 米国大学の学術調査をベースに、日本向けに設計した詳細診断。
-                20問に答えると、自分が市場下落にどこまで耐えられるかが、Lv1からLv7の7段階で出る。
+                20問に答えると、自分が市場下落にどこまで耐えられるかが、安定重視・バランス・成長重視の3段階で出る。
               </p>
               <p className="leading-loose">
                 「自分は何%までの下落なら耐えられるのか」<br />
-                「同じ年代・収入の人と比べて、自分はどの位置にいるのか」
+                「自分の資産や収入から見て、どこまでのリスクを取れるのか」
               </p>
               <p className="leading-loose">
                 これが見えると、攻めすぎでも守りすぎでもない、自分の事情に合わせた配分の出発点が立ち上がる。
