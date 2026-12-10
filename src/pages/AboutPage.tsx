@@ -22,7 +22,7 @@ export default function AboutPage() {
             </p>
 
             <p className="leading-loose">
-              現在52歳。伊豆の海が見える家から、自分自身の数億円規模のポートフォリオを運用しながら、このサイトを1人で動かしています。
+              現在53歳。伊豆の海が見える家から、自分自身の数億円規模のポートフォリオを運用しながら、このサイトを1人で動かしています。
             </p>
 
             <p className="leading-loose">
