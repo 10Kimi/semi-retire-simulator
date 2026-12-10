@@ -230,7 +230,7 @@ export default function RiskPage() {
       <>
         <SEOHead
           title="リスク許容度診断｜20問で資産運用の適正レベルを判定"
-          description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたのリスク許容度を3段階（安定重視・バランス・成長重視）で判定します。米国大学の学術調査ベースで日本向けに設計した20問・約8〜10分。"
+          description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたのリスク許容度を3段階（安定重視・バランス・成長重視）で判定します。米国大学の学術調査ベースで日本向けに設計した20問・約5分。"
           canonical="/risk"
         />
       <Layout>
@@ -246,7 +246,7 @@ export default function RiskPage() {
     <>
       <SEOHead
         title="リスク許容度診断｜20問で資産運用の適正レベルを判定"
-        description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたのリスク許容度を3段階（安定重視・バランス・成長重視）で判定します。米国大学の学術調査ベースで日本向けに設計した20問・約8〜10分。"
+        description="Risk Capacity（財務体力）とRisk Tolerance（心理耐性）の両軸で、あなたのリスク許容度を3段階（安定重視・バランス・成長重視）で判定します。米国大学の学術調査ベースで日本向けに設計した20問・約5分。"
         canonical="/risk"
       />
       <JsonLd
@@ -295,7 +295,7 @@ export default function RiskPage() {
               リスク許容度診断
             </h1>
             <p className="text-xs text-gray-500">
-              約8〜10分 ・ 全{TOTAL_QUESTIONS}問
+              約5分 ・ 全{TOTAL_QUESTIONS}問
             </p>
           </div>
         )}
