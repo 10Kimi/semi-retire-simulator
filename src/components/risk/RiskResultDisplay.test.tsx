@@ -77,6 +77,12 @@ describe('RiskResultDisplay', () => {
     expect(render(result(7))).toContain('成長重視');
   });
 
+  it('/free（無料の解説動画の登録）への案内は、無料の結果にだけ出す', () => {
+    expect(render(result(5, 6, 5))).toContain('href="/free"');
+    premium.value = true;
+    expect(render(result(5, 6, 5))).not.toContain('href="/free"');
+  });
+
   it('有料：7段階・モデル配分・採用ボタンのまま', () => {
     premium.value = true;
     const html = render(result(5, 6, 5));

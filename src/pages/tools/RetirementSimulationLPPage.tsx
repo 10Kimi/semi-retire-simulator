@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
+import { FreeSignupCTA, FreeSignupPopup } from '../../components/lp/FreeSignup'
 
 export default function RetirementSimulationLPPage() {
   const [showPopup, setShowPopup] = useState(false)
@@ -344,44 +344,16 @@ export default function RetirementSimulationLPPage() {
             {/* CTA */}
             <div className="text-center pt-8 space-y-4">
               <p className="text-lg text-gray-700">
-                あなたのリスク許容度、まず測ってみますか?
+                2つの診断と、その見方を解説する動画を、無料で届けている。
               </p>
-              <Link
-                to="/risk"
-                className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-lg font-bold px-10 py-5 rounded-lg transition-colors"
-              >
-                5分で診断する（無料） →
-              </Link>
+              <FreeSignupCTA />
             </div>
           </div>
         </section>
       </Layout>
 
       {/* スクロールポップアップ (70%到達で1回のみ) */}
-      {showPopup && (
-        <div className="fixed bottom-6 right-6 z-50 bg-white shadow-2xl rounded-xl p-6 max-w-sm border border-gray-100">
-          <button
-            onClick={handleDismiss}
-            aria-label="閉じる"
-            className="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-lg"
-          >
-            ✕
-          </button>
-          <p className="text-sm text-gray-500 mb-1">己を知るところから</p>
-          <p className="font-bold text-gray-900 mb-4">
-            あなたのリスク許容度、
-            <br />
-            把握していますか？
-          </p>
-          <Link
-            to="/risk"
-            onClick={handleDismiss}
-            className="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
-          >
-            5分で診断する（無料） →
-          </Link>
-        </div>
-      )}
+      {showPopup && <FreeSignupPopup eyebrow="己を知るところから" onDismiss={handleDismiss} />}
     </>
   )
 }

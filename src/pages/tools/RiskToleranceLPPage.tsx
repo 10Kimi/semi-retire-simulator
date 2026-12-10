@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
+import { FreeSignupCTA, FreeSignupPopup } from '../../components/lp/FreeSignup'
 
 function InlineCTA() {
   return (
@@ -449,7 +450,7 @@ export default function RiskToleranceLPPage() {
           </div>
         </section>
 
-        {/* クロージング (gray-50) — InlineCTA で締める。最後 section: フッター余白として pb 維持 */}
+        {/* クロージング (gray-50) — 読み終わりなので /free への FreeSignupCTA で締める。最後 section: フッター余白として pb 維持 */}
         <section className="bg-gray-50 pt-12 md:pt-20 pb-12 md:pb-20">
           <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
             <p>
@@ -465,36 +466,15 @@ export default function RiskToleranceLPPage() {
               お金のために走り続けなくていい。設計した仕組みが、あなたの代わりに静かに動いている。そういう状態を作るための、最初の一歩をここから始めてみてください。
             </p>
 
-            <InlineCTA />
+            <div className="py-12">
+              <FreeSignupCTA />
+            </div>
           </div>
         </section>
       </Layout>
 
       {/* スクロールポップアップ (70%到達で1回のみ) */}
-      {showPopup && (
-        <div className="fixed bottom-6 right-6 z-50 bg-white shadow-2xl rounded-xl p-6 max-w-sm border border-gray-100">
-          <button
-            onClick={handleDismiss}
-            aria-label="閉じる"
-            className="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-lg"
-          >
-            ✕
-          </button>
-          <p className="text-sm text-gray-500 mb-1">己を知るところから</p>
-          <p className="font-bold text-gray-900 mb-4">
-            あなたのリスク許容度、
-            <br />
-            把握していますか？
-          </p>
-          <Link
-            to="/risk"
-            onClick={handleDismiss}
-            className="block text-center bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
-          >
-            5分で診断する（無料） →
-          </Link>
-        </div>
-      )}
+      {showPopup && <FreeSignupPopup eyebrow="己を知るところから" onDismiss={handleDismiss} />}
     </>
   )
 }

@@ -93,6 +93,24 @@ export function FreeRiskResult({ result, onRetry }: Props) {
         </p>
       </div>
 
+      {/* 解説ページを通らずに診断した人の受け皿（FI_project #193）。有料の画面には出さない */}
+      <div className="bg-blue-50 rounded-xl border border-blue-100 p-5 text-center">
+        <h3 className="text-base font-bold text-gray-800 mb-2">
+          次は、今の持ち方が
+          <br className="sm:hidden" />
+          この段階に合っているか
+        </h3>
+        <p className="text-sm text-gray-700 leading-relaxed mb-4 text-left">
+          診断の見方から、今の持ち方の確かめ方までを、動画3本で無料で解説しています。メールで1日1本ずつお届けします。
+        </p>
+        <Link
+          to="/free"
+          className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+        >
+          無料で受け取る →
+        </Link>
+      </div>
+
       <div className="text-center">
         <button
           onClick={onRetry}
