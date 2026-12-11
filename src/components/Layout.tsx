@@ -33,9 +33,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <header className="relative bg-white border-b border-gray-200 px-3 py-2 md:px-4 md:py-3 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 md:gap-4 min-w-0">
           <div className="shrink-0">
-            <h1 className="text-sm md:text-lg font-bold text-gray-800">
+            <p className="text-sm md:text-lg font-bold text-gray-800">
               お金の仕組み化プログラム
-            </h1>
+            </p>
             <p className="text-xs text-gray-500 hidden sm:block">Wealth Program</p>
           </div>
         </div>
