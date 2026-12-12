@@ -6,7 +6,9 @@ import type { Holdings, TargetAllocation, DeviationItem, AdjustmentItem, Adjustm
 import { calculateDeviation, calculateAddAdjustment, calculateSellAdjustment, estimateMonthsToRebalance, calculateEmergencyFund, applyEmergencyFund, calculatePeriod, isOverThreshold, isOverOneYear, isOverTenYears, formatUnreachable, periodSellRows, formatPeriodSellRow, countOverThreshold, REBALANCE_THRESHOLDS, DEFAULT_REBALANCE_THRESHOLD, getTotalAssets, formatCurrency, formatThousands } from '../lib/rb/logic';
 import { fetchTargetAllocation, saveTargetAllocation, fetchRbProfile, saveRbProfile, clearServerLivingCost, todayInJapan, fetchMaReserveRow } from '../lib/rb/db';
 import { pickMaReserve, type MaReserve, type MaReserveSource } from '../lib/rb/maReserve';
-import { browserStorage, loadRbAmounts, saveLocalHoldings, saveLocalLivingCost, planLivingCostMove } from '../lib/rb/localAmounts';
+import { browserAmountStorage } from '../lib/storage/keepSetting';
+import KeepAmountsControl from '../components/KeepAmountsControl';
+import { allRbStorageKeys, browserStorage, loadRbAmounts,saveLocalHoldings, saveLocalLivingCost, planLivingCostMove } from '../lib/rb/localAmounts';
 import { loadLatestRisk } from '../lib/riskDb';
 import MfImportFlow from '../components/rb/MfImportFlow';
 import AllocationDisclaimer from '../components/AllocationDisclaimer';
@@ -174,8 +176,9 @@ function RebalancePageContent() {
         fetchMaReserveRow(user.id),
       ]);
       // 残高と生活費はブラウザから（サーバーには置かない、D-065・#109）
-      const storage = browserStorage();
-      setMaReserve(pickMaReserve(maRow.row, storage, user.id, maRow.failed));
+      const storage = browserStorage(user.id);
+      // /ma の値は /ma 側の「残さない」の設定に従った置き場から読む（#196）
+      setMaReserve(pickMaReserve(maRow.row, browserAmountStorage('ma', user.id), user.id, maRow.failed));
       const local = storage ? loadRbAmounts(storage, user.id) : null;
       if (riskData?.final_level) setUserRiskLevel(riskData.final_level);
 
@@ -266,7 +269,7 @@ function RebalancePageContent() {
   const runSaves = async (kinds: SaveKind[]) => {
     if (!user) return;
     // 残高と生活費はブラウザだけに保存し、サーバーには送らない（D-065・#109）。サーバーに送るのは月数と目標配分（割合）だけ
-    const storage = browserStorage();
+    const storage = browserStorage(user.id);
     const savers: Record<SaveKind, () => Promise<boolean>> = {
       snapshot: async () => storage != null && saveLocalHoldings(storage, user.id, holdings, todayInJapan()),
       profile: async () => {
@@ -313,6 +316,8 @@ function RebalancePageContent() {
             <p className="text-gray-600 text-sm mt-1">ポートフォリオ乖離チェック</p>
           </div>
         </div>
+
+        {user && <KeepAmountsControl kind="rb" userId={user.id} keys={allRbStorageKeys(user.id)} canChoose />}
 
         {/* ステップインジケーター */}
         <div className="flex items-center gap-2 mb-6">

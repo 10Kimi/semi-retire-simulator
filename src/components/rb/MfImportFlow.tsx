@@ -140,7 +140,7 @@ export default function MfImportFlow({ onImportComplete, onCancel }: Props) {
 
   // 取り込んだ残高はブラウザにだけ保存し、サーバーには送らない（D-065、FI_project #109）
   const handleConfirm = () => {
-    const storage = browserStorage();
+    const storage = browserStorage(user?.id);
     const saved = user ? storage != null && saveLocalHoldings(storage, user.id, summary, todayInJapan()) : true;
     onImportComplete(summary, saved);
   };

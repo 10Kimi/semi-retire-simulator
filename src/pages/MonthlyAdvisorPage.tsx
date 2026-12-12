@@ -14,12 +14,18 @@ import type {
 } from '../lib/ma/types';
 import { MA_ASSET_CLASS_OPTIONS, MA_ACCOUNT_OPTIONS, ACCOUNT_MONTHLY_CAP, SLOT_LABELS, SLOT_KEYS, isTaxAdvantaged } from '../lib/ma/types';
 import {
-  checkVaultUnchanged, fetchLatestIndicators, loadUserSettingsWithVault, pushVault, resetVault, setupVault, unlockVault,
+  browserStorage, checkVaultUnchanged, fetchLatestIndicators, loadUserSettingsWithVault, pushVault, resetVault, setupVault, unlockVault,
   updateReserveBalance, updateSettings,
 } from '../lib/ma/db';
 import { EMPTY_VAULT, passphraseIssueText, vaultErrorText, type VaultColumns, type VaultStatus } from '../lib/ma/vaultAmounts';
 import type { VaultKey } from '../lib/vault/vault';
 import MaVaultPanel from '../components/ma/MaVaultPanel';
+import KeepAmountsControl from '../components/KeepAmountsControl';
+import { allStorageKeys } from '../lib/ma/localAmounts';
+import { canChooseNoKeep, isNoKeep, setNoKeep } from '../lib/storage/keepSetting';
+
+/** この人の金額の置き場（「この端末に残さない」を選んだ人は sessionStorage、#196） */
+const amountStore = (userId: string): Storage => (browserStorage(userId) as Storage | null) ?? window.localStorage;
 import { calculateAllocation, formatCurrency, getCapeMultiplier, estimateNikkeiPbr, resolveReserveBase, deriveMonthlyInputs, computeCape5yMA, monthKey, nikkeiNow, evaluateCrashForMonth } from '../lib/ma/logic';
 import { resolveCrashBase, type CrashEvaluation } from '../lib/ma/crash';
 import { draftLedgerMonth, ledgerMonthlyCalc, latestRow, nextMonth, seedFromLegacy, type LedgerInputs, type LedgerRow } from '../lib/ma/ledger';
@@ -125,7 +131,7 @@ function MonthlyAdvisorPageContent() {
   const handleVaultSetup = async (passphrase: string): Promise<string[] | null> => {
     if (!user) return null;
     try {
-      const r = await setupVault(user.id, passphrase, window.localStorage);
+      const r = await setupVault(user.id, passphrase, amountStore(user.id));
       if ('issues' in r) return passphraseIssueText(r.issues);
       if ('error' in r) {
         if (r.error === 'already-set') {
@@ -144,7 +150,7 @@ function MonthlyAdvisorPageContent() {
   };
   const handleVaultUnlock = async (passphrase: string) => {
     if (!user) return;
-    const r = await unlockVault(user.id, passphrase, vault, window.localStorage);
+    const r = await unlockVault(user.id, passphrase, vault, amountStore(user.id));
     await reloadFromVault();
     setVaultKey(r.key);
     if (r.discarded) setVaultNotice('ほかの端末で保存した値に戻しました。この端末で変えた金額は使っていません。必要なら入れ直してください');
@@ -156,6 +162,10 @@ function MonthlyAdvisorPageContent() {
   };
   const handleVaultReset = async (): Promise<boolean> => {
     if (!user || !(await resetVault(user.id))) return false;
+    // パスフレーズが無くなるので「残さない」は外して、タブの中の値を端末に戻す（残したままだと暴落ルールの段階が失われうる、#196）
+    if (isNoKeep(window.localStorage, 'ma', user.id)) {
+      setNoKeep(window.localStorage, window.sessionStorage, 'ma', user.id, false, allStorageKeys(user.id));
+    }
     setVaultKey(null);
     setVaultNotice(null);
     await reloadFromVault();
@@ -164,7 +174,7 @@ function MonthlyAdvisorPageContent() {
   /** 保存のあと：鍵があれば暗号文もサーバーに置く。ぶつかったら（ほかの端末が保存した）戻す画面に。成功か鍵が無ければ true */
   const syncVault = async (): Promise<boolean> => {
     if (!user || onServer || !vaultKey || !vault.vault_verifier) return true;
-    const r = await pushVault(user.id, vaultKey, vault.vault_verifier, window.localStorage);
+    const r = await pushVault(user.id, vaultKey, vault.vault_verifier, amountStore(user.id));
     if (r === 'conflict') {
       setVaultKey(null);
       await reloadFromVault();
@@ -181,6 +191,14 @@ function MonthlyAdvisorPageContent() {
   const vaultPanel =
     user && !onServer ? (
       <>
+        <KeepAmountsControl
+          kind="ma"
+          userId={user.id}
+          keys={allStorageKeys(user.id)}
+          canChoose={canChooseNoKeep('ma', { hasVault: !!vault.vault_verifier, alreadyOn: isNoKeep(window.localStorage, 'ma', user.id) })}
+          unavailableNote="「この端末に金額を残さない」は、先にパスフレーズを設定してください（タブを閉じたあと、暗号化してサーバーに置いた金額から戻すため）"
+          clearNote={vault.vault_verifier ? 'サーバーの暗号化した控えは残ります（パスフレーズで戻せます）。' : undefined}
+        />
         {vaultNotice && <p className="text-amber-700 text-sm mb-2">{vaultNotice}</p>}
         <MaVaultPanel
           key={panelStatus}
@@ -256,7 +274,7 @@ function MonthlyAdvisorPageContent() {
     // 案B（#117）：投資実行の直前に、ほかの端末がそのあとに保存していないかを確かめる（鍵が無くても確かめられる）。
     // 古い値のまま投資実行すると、暴落ルールの投入が二重になりうる（§13-69、レビュー役の指摘・高1）
     if (!onServer) {
-      const check = await checkVaultUnchanged(user.id, window.localStorage);
+      const check = await checkVaultUnchanged(user.id, amountStore(user.id));
       if (check === 'changed') {
         // ほかの端末の新しい暗号文を読み直してから、戻す画面に（読み直さないと古い暗号文で戻してしまう）
         setVaultNotice('ほかの端末で、この端末よりあとに保存された値があります。パスフレーズを入れて戻してから、もう一度お試しください');

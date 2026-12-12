@@ -3,6 +3,7 @@
 // Supabase クライアントを持たない純粋な関数だけにして、テストから直接呼べるようにする（/ma の localAmounts.ts と同じ形）。
 import { ASSET_CLASSES } from './types';
 import type { Holdings } from './types';
+import { browserAmountStorage } from '../storage/keepSetting';
 import { readVersioned, upgradeData, type ReadResult, type Upgrade, type VersionedStorage } from '../storage/versioned';
 
 /** ブラウザに持つ /rb の金額 */
@@ -33,6 +34,11 @@ export function rbStorageKey(userId: string): string {
 /** 版ごとの保存の名前（アカウントごとに分ける、D-074） */
 export function rbStorageKeyFor(version: number, userId: string): string {
   return `fi.rb.amounts.v${version}.${userId}`;
+}
+
+/** この人の金額の保存の名前を全部の版ぶん（今の版まで。「消す」と「残さない」の切り替えで使う、#196） */
+export function allRbStorageKeys(userId: string): string[] {
+  return Array.from({ length: VERSION + 1 }, (_, v) => rbStorageKeyFor(v, userId));
 }
 
 function readLocal(storage: AmountStorage, userId: string): ReadResult {
@@ -129,11 +135,7 @@ export function planLivingCostMove(
   return { use: serverCost, saveToLocal: serverCost, clearServer: true };
 }
 
-/** ブラウザの localStorage（使えない環境では null） */
-export function browserStorage(): AmountStorage | null {
-  try {
-    return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null;
-  } catch {
-    return null;
-  }
+/** ブラウザの置き場（使えない環境では null）。「この端末に残さない」を選んだ人は sessionStorage（#196）。userId が無ければ localStorage */
+export function browserStorage(userId?: string): AmountStorage | null {
+  return browserAmountStorage('rb', userId);
 }

@@ -1,6 +1,7 @@
 import { supabase } from '../supabase';
 import type { Indicators, UserMaSettings, MaSlot, MaAssetClass, MaAccount, SlotKey, JpIndex, CrashRecord } from './types';
 import { DEFAULT_SETTINGS } from './types';
+import { browserAmountStorage } from '../storage/keepSetting';
 import { rowToSettings, settingsToRow, type UserMaSettingsRow } from './settingsRow';
 import {
   amountsToRowPatch, baseOf, defaultAmounts, loadLocalAmounts, loadLocalRaw, mergeAmounts, nullAmountsPatch, parseAmountsJson,
@@ -75,25 +76,22 @@ export async function fetchUserSettings(userId: string): Promise<UserMaSettings>
   return row ? rowToSettings(row) : { user_id: userId, ...DEFAULT_SETTINGS };
 }
 
-function browserStorage(): AmountStorage | null {
-  try {
-    return typeof window !== 'undefined' && window.localStorage ? window.localStorage : null;
-  } catch {
-    return null; // ストレージが無効なブラウザ
-  }
+/** この人の /ma の置き場。「この端末に残さない」を選んだ人は sessionStorage（#196）。ストレージが無効なら null */
+export function browserStorage(userId?: string): AmountStorage | null {
+  return browserAmountStorage('ma', userId);
 }
 
 /**
  * /ma の画面が使う設定。オーナー本人の行（amounts_on_server）はサーバーの金額をそのまま使う。
  * それ以外は金額をブラウザ（localStorage）から読み、サーバーに金額が残っていれば一度ブラウザへ移してからサーバー側を消す（D-065、#111）。
  */
-export async function loadUserSettings(userId: string, storage: AmountStorage | null = browserStorage()): Promise<UserMaSettings> {
+export async function loadUserSettings(userId: string, storage: AmountStorage | null = browserStorage(userId)): Promise<UserMaSettings> {
   return (await loadUserSettingsWithVault(userId, storage)).settings;
 }
 
 /** /ma の画面が開いたときに使う：設定と、サーバーの暗号文の列と、その状態（#117） */
 export async function loadUserSettingsWithVault(
-  userId: string, storage: AmountStorage | null = browserStorage(),
+  userId: string, storage: AmountStorage | null = browserStorage(userId),
 ): Promise<{ settings: UserMaSettings; vault: VaultColumns; status: VaultStatus }> {
   const row = await fetchUserSettingsRow(userId);
   const settings = await settingsFromRow(userId, row, storage);
@@ -145,7 +143,7 @@ async function settingsFromRow(
  */
 export async function updateReserveBalance(
   userId: string, balance: number, month: string, monthBase: number, crashState: CrashRecord | undefined,
-  amountsOnServer: boolean, storage: AmountStorage | null = browserStorage(),
+  amountsOnServer: boolean, storage: AmountStorage | null = browserStorage(userId),
 ): Promise<boolean> {
   if (!amountsOnServer) {
     const ok = !!storage && patchLocalAmounts(storage, userId, {
@@ -180,7 +178,7 @@ type UpdatePatch =
   | { slot: SlotKey; field: keyof MaSlot; value: number | string | MaAssetClass | MaAccount };
 
 export async function updateSettings(
-  userId: string, patch: UpdatePatch, amountsOnServer: boolean, storage: AmountStorage | null = browserStorage(),
+  userId: string, patch: UpdatePatch, amountsOnServer: boolean, storage: AmountStorage | null = browserStorage(userId),
 ): Promise<boolean> {
   // 金額（月の予算・待機資金・積立額）は、オーナー本人の行以外はブラウザにだけ保存する（D-065）
   if (!amountsOnServer) {
@@ -340,7 +338,7 @@ export async function unlockVault(
 }
 
 /** 「パスフレーズを忘れた」：暗号文・確かめ用の値・時刻を消す（この端末の値は残す）。行は消さない（DELETE のポリシーは無い） */
-export async function resetVault(userId: string, storage: AmountStorage | null = browserStorage()): Promise<boolean> {
+export async function resetVault(userId: string, storage: AmountStorage | null = browserStorage(userId)): Promise<boolean> {
   const { error } = await supabase
     .from('user_ma_settings')
     .update({ amounts_vault: null, vault_verifier: null, vault_saved_at: null })

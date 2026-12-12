@@ -36,6 +36,11 @@ export function storageKeyFor(version: number, userId: string): string {
   return `fi.ma.amounts.v${version}.${userId}`;
 }
 
+/** この人の金額の保存の名前を全部の版ぶん（今の版まで。「消す」と「残さない」の切り替えで使う、#196） */
+export function allStorageKeys(userId: string): string[] {
+  return Array.from({ length: VERSION + 1 }, (_, v) => storageKeyFor(v, userId));
+}
+
 /** 今の名前の文字列を読む。無ければ古い版の名前から引き継ぐ（保存し直せたら古い方を消す） */
 function readLocal(storage: AmountStorage, userId: string): ReadResult {
   return readVersioned(
