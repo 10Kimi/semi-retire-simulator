@@ -8,6 +8,7 @@ import { fetchTargetAllocation, saveTargetAllocation, fetchRbProfile, saveRbProf
 import { pickMaReserve, type MaReserve, type MaReserveSource } from '../lib/rb/maReserve';
 import { browserAmountStorage } from '../lib/storage/keepSetting';
 import KeepAmountsControl from '../components/KeepAmountsControl';
+import { allInputStorageKeys } from '../lib/simulator/localInputs';
 import { allRbStorageKeys, browserStorage, loadRbAmounts,saveLocalHoldings, saveLocalLivingCost, planLivingCostMove } from '../lib/rb/localAmounts';
 import { loadLatestRisk } from '../lib/riskDb';
 import MfImportFlow from '../components/rb/MfImportFlow';
@@ -317,7 +318,7 @@ function RebalancePageContent() {
           </div>
         </div>
 
-        {user && <KeepAmountsControl kind="rb" userId={user.id} keys={allRbStorageKeys(user.id)} canChoose />}
+        {user && <KeepAmountsControl kind="rb" userId={user.id} keys={allRbStorageKeys(user.id)} extraClearKeys={allInputStorageKeys(user.id)} canChoose />}
 
         {/* ステップインジケーター */}
         <div className="flex items-center gap-2 mb-6">

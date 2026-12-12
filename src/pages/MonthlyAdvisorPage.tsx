@@ -21,6 +21,7 @@ import { EMPTY_VAULT, passphraseIssueText, vaultErrorText, type VaultColumns, ty
 import type { VaultKey } from '../lib/vault/vault';
 import MaVaultPanel from '../components/ma/MaVaultPanel';
 import KeepAmountsControl from '../components/KeepAmountsControl';
+import { allInputStorageKeys } from '../lib/simulator/localInputs';
 import { allStorageKeys } from '../lib/ma/localAmounts';
 import { canChooseNoKeep, isNoKeep, setNoKeep } from '../lib/storage/keepSetting';
 
@@ -195,6 +196,7 @@ function MonthlyAdvisorPageContent() {
           kind="ma"
           userId={user.id}
           keys={allStorageKeys(user.id)}
+          extraClearKeys={allInputStorageKeys(user.id)}
           canChoose={canChooseNoKeep('ma', { hasVault: !!vault.vault_verifier, alreadyOn: isNoKeep(window.localStorage, 'ma', user.id) })}
           unavailableNote="「この端末に金額を残さない」は、先にパスフレーズを設定してください（タブを閉じたあと、暗号化してサーバーに置いた金額から戻すため）"
           clearNote={vault.vault_verifier ? 'サーバーの暗号化した控えは残ります（パスフレーズで戻せます）。' : undefined}

@@ -12,6 +12,7 @@ import { loadAssetClassParams, buildMarketDataFromParams } from '../lib/assetCla
 import { loadLatestRisk } from '../lib/riskDb';
 import { buildPfSaveInput, savePfWithSnapshot } from '../lib/diagnosisDb';
 import { useAuth } from '../contexts/AuthContext';
+import { browserInputStorage, loadPfHoldings, savePfHoldings } from '../lib/simulator/localInputs';
 import { useIsPremium } from '../hooks/useIsPremium';
 import { tierView } from '../logic/riskTiers';
 import { PfAssessmentBadge, PfResultView } from '../components/pf/PfResultView';
@@ -36,11 +37,20 @@ export default function PfDiagnosisSimplePage() {
   const { isPremium, loading: premiumLoading } = useIsPremium();
   const view = tierView(premiumLoading, isPremium);
 
+  // 保有額はこの端末のブラウザに保存し、次に開いたとき戻す（#198）。読めなければ 0
   const [holdings, setHoldings] = useState<PfHoldings>(() => {
+    const storage = user ? browserInputStorage() : null;
+    const saved = storage && user ? loadPfHoldings(storage, user.id) : null;
+    if (saved) return saved;
     const init: PfHoldings = {};
     for (const ac of ASSET_CLASSES) init[ac.key] = 0;
     return init;
   });
+  const userId = user?.id;
+  useEffect(() => {
+    const storage = userId ? browserInputStorage() : null;
+    if (storage && userId) savePfHoldings(storage, userId, holdings);
+  }, [holdings, userId]);
   const [phase, setPhase] = useState<Phase>('input');
   const [diagResult, setDiagResult] = useState<PfDiagnosisResult | null>(null);
   const [gapResult, setGapResult] = useState<PfGapResult | null>(null);
@@ -182,6 +192,9 @@ export default function PfDiagnosisSimplePage() {
             )}
 
             {/* 資産入力フォーム */}
+            <p className="text-xs text-gray-500 mb-3">
+              入力はこの端末のブラウザに保存されます（別の端末・ブラウザでは引き継がれません）。
+            </p>
             <div className="space-y-6">
               {CATEGORIES.map(cat => (
                 <div key={cat.label}>

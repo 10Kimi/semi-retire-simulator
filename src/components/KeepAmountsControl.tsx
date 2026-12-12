@@ -10,6 +10,8 @@ interface Props {
   keys: string[];
   /** 「残さない」を選べるか（/ma はパスフレーズを設定している人だけ） */
   canChoose: boolean;
+  /** 「消す」だけで一緒に消すキー（シミュレーター・/pf の入力、#198。「残さない」の切り替えには含めない） */
+  extraClearKeys?: string[];
   /** 選べないときの案内 */
   unavailableNote?: string;
   /** 消すときに添える文 */
@@ -24,7 +26,7 @@ function stores(): { local: Storage; session: Storage } | null {
   }
 }
 
-export default function KeepAmountsControl({ kind, userId, keys, canChoose, unavailableNote, clearNote }: Props) {
+export default function KeepAmountsControl({ kind, userId, keys, extraClearKeys, canChoose, unavailableNote, clearNote }: Props) {
   const s = stores();
   const [noKeep, setNoKeepState] = useState(() => isNoKeep(s?.local ?? null, kind, userId));
   const [confirming, setConfirming] = useState(false);
@@ -40,7 +42,7 @@ export default function KeepAmountsControl({ kind, userId, keys, canChoose, unav
     }
   };
   const clear = () => {
-    if (clearAmounts(s.local, s.session, keys)) window.location.reload();
+    if (clearAmounts(s.local, s.session, [...keys, ...(extraClearKeys ?? [])])) window.location.reload();
     else {
       setConfirming(false);
       setMessage('消しきれませんでした。ブラウザのサイトのデータを消してください');

@@ -1,4 +1,7 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useAuth } from '../contexts/AuthContext';
+import { makeDefaultInput } from '../lib/simulator/defaultInput';
+import { browserInputStorage, loadSimulationInput, saveSimulationInput } from '../lib/simulator/localInputs';
 import type { SimulationInput } from '../types';
 import { runSimulation } from '../logic/simulator';
 import InputForm from '../components/InputForm';
@@ -11,44 +14,18 @@ import { SEOHead } from '../components/seo/SEOHead';
 import { JsonLd } from '../components/seo/JsonLd';
 import { softwareApplicationSchema } from '../lib/seo/schemas';
 
-const defaultInput: SimulationInput = {
-  currentAge: 53,
-  retireAge: 60,
-  deathAge: 100,
-  taxableAssets: 8000000,
-  nisaAssets: 2000000,
-  idecoAssets: 0,
-  cashAssets: 2000000,
-  annualLivingExpense: 3840000,
-  legacyAmount: 0,
-  monthlyTaxable: 0,
-  monthlyNisa: 100000,
-  monthlyIdeco: 20000,
-  monthlyCash: 20000,
-  savingsStartAge: 53,
-  savingsEndAge: 60,
-  preRetirementROI: 0.05,
-  postRetirementROI: 0.03,
-  cashInterestRate: 0.001,
-  investmentTaxRate: 0.20,
-  inflationRate: 0.02,
-  reductionStartAge: 70,
-  reductionInterval: 10,
-  reductionRate: 0.10,
-  oneTimeEvents: Array.from({ length: 5 }, () => ({ name: '', amount: 0, age: 0 })),
-  retirementIncomes: Array.from({ length: 5 }, () => ({
-    name: '',
-    monthlyAmount: 0,
-    startAge: 0,
-    endAge: 0,
-    growthRate: 0,
-    growthStartMode: 'receiveStart' as const,
-  })),
-  currentMonth: new Date().getMonth() + 1,
-};
-
 export default function SimulatorPage() {
-  const [input, setInput] = useState<SimulationInput>(defaultInput);
+  const { user } = useAuth();
+  const userId = user?.id;
+  // 入力はこの端末のブラウザに保存し、次に開いたとき戻す（#198）。読めなければ初期値
+  const [input, setInput] = useState<SimulationInput>(() => {
+    const storage = userId ? browserInputStorage() : null;
+    return (storage && userId && loadSimulationInput(storage, userId)) || makeDefaultInput();
+  });
+  useEffect(() => {
+    const storage = userId ? browserInputStorage() : null;
+    if (storage && userId) saveSimulationInput(storage, userId, input);
+  }, [input, userId]);
   const [showTable, setShowTable] = useState(false);
 
   const result = useMemo(() => runSimulation(input), [input]);
@@ -75,6 +52,9 @@ export default function SimulatorPage() {
           <div className="xl:col-span-1">
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4">
               <h2 className="text-sm font-bold text-gray-700 mb-3">入力パラメータ</h2>
+              <p className="text-xs text-gray-500 mb-3">
+                入力はこの端末のブラウザに保存されます（別の端末・ブラウザでは引き継がれません）。
+              </p>
               <InputForm input={input} onChange={setInput} />
             </div>
           </div>
