@@ -42,6 +42,8 @@ npm run legal-check            # 法的表現チェック（baseline 7 件）
 2. `scripts/prerender.ts` の `PRERENDER_ROUTES`
 3. `public/sitemap.xml`
 
+prerender は `npm run build` の中で Vercel でも動く（`@sparticuz/chromium` + `puppeteer-core`）。`scripts/prerender.ts` がローカル（macOS の Chrome・最小の args）と Vercel（`chromium.args`・`chromium.executablePath()`・`chromium.headless`）で launch を切り替える。`chromium.args` には `--single-process` など Lambda 用のフラグが入っていて、デスクトップの Chrome に渡すとすぐ落ちるので、ローカルでは args・headless も切り替えたままにする。
+
 ### 認証は用途別
 - メインのログインゲート＝**パスワード認証**（`components/auth/LoginForm.tsx`）
 - `/risk` 等のメアドゲート＝**マジックリンク**（`components/risk/RiskAuthGate.tsx`）
@@ -178,7 +180,7 @@ scripts/market/.venv/bin/python scripts/optimize_portfolios.py --apply  # DB反�
 画面の例外は `ErrorBoundary`（`main.tsx`）が受けて再読み込みを促し、新しい版を出したあとの読み込みの失敗（`vite:preloadError`）は1回だけ自動で再読み込みする（`lib/reloadOnPreloadError.ts`）。
 
 ### マイグレーション
-`supabase/migrations/`（〜043）。**適用は Supabase CLI の `supabase db push`**（2026-11-04、#17。SQL Editor への貼り付けはやめた）。
+`supabase/migrations/`（〜052）。**適用は Supabase CLI の `supabase db push`**（#17）。migration の番号はブランチの間は付けず（`supabase/pending/` か仮の名前）、適用の直前に CC が「その時点の最大の番号＋1」を付けてコミットし、そのコミットを適用を確かめたらすぐ main に入れる（既存の番号は付け直さない、D-032）。
 CC がマイグレーションを書き、SQL をオーナーに見せ、**OK はオーナーが CC に直接伝える**（claude.ai 経由の回答は DB の変更の許可に使わない）。`db push`・`migration repair` は**オーナーが CC のプロンプトで `!` を付けて実行する**（自動の許可判定が本番 DB の変更を止めるため。2026-11-05、#26）。CC は実行するコマンドを1行で示し（アプリのディレクトリへの `cd` を含める）、適用の前後に `migration list --remote` で確かめる。`db push`・`migration repair` は settings.json の ask、`supabase db query`・`psql` は deny。`supabase login`・`link` はオーナーが行う。Supabase MCP は使わない。CLI は `npx supabase …` で使う（brew は不可）。`db push`・`migration repair`・`migration list` は既定でローカル（Docker）を見るので**必ず `--remote` を付ける**。本番を変える操作はエージェントからだと CLI が `--yes` を求めて止まる（`HostedMutationConsentRequiredError`、何も変わらない）。`--yes` はオーナーの直接の OK のあとだけ付ける（`--yes` 付きの1行を CC が実行せずオーナーに示す）。
 コード側を push する前に適用すること（逆順だと保存時にエラーになる）。適用を確かめるまでコードは push しない。
 **先に試験用、足す → 入れる → 消す**（2026-11-25、D-091。手順は FI_project の `Docs/DB変更の手順_試験用と足す入れる消す_20261125.md`）：
@@ -240,7 +242,7 @@ CC がマイグレーションを書き、SQL をオーナーに見せ、**OK �
   - **定期実行（2026-06-23 cron で追加、2026-07-27 `--fetch-only` 追加、2026-11-02 launchd `jp.largogk.fi.fetch-indicators` に移行）**: 毎月 15 日 9:00 に自動実行（2026-11-16 に1日を外した、FI_project #70 案A。1日は GitHub Actions、25日は /ma 月次メールが取得）。旧 crontab 行は `cd <dir> && set -a && . ./.env && set +a && .venv/bin/python fetch_indicators.py --fetch-only >> cron.log 2>&1`。launchd はスリープ中に過ぎた実行を復帰後に1回走らせる（電源オフ中の分は走らない）。ログは `~/Library/Logs/jp.largogk.fi/fetch-indicators.log`（2026-11-16 まで `scripts/market/cron.log`）
   - **gotcha**: プロジェクトを `~/semi-retire-app` → 現パスへ移動した影響で `.venv/bin/pip` の shebang が旧パス参照で壊れている。pip 操作は `.venv/bin/python -m pip ...` で回避（python 本体は動作する）
 - `public/robots.txt`, `public/sitemap.xml` — SEO 基盤
-- `supabase/migrations/` — DBマイグレーション（〜043。適用は `supabase db push`、#17。032〜035 は /ma 拡張）
+- `supabase/migrations/` — DBマイグレーション（〜052。適用は `supabase db push`、#17。032〜035 は /ma 拡張）
 
 ## 制約
 - Excel V4.2の計算ロジックを正確に再現すること
@@ -299,58 +301,6 @@ curl -s -H "apikey: $SUPABASE_SERVICE_KEY" \
      -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
      "$SUPABASE_URL/rest/v1/" | jq -r '.definitions | keys[]'
 ```
-
-### prerender を Vercel build に戻す（中期対応）
-
-✅ **2026-04-29 完了**（コミット 196e5f0）
-
-`puppeteer ^24` → **`@sparticuz/chromium ^148 + puppeteer-core ^24`** に置換、
-ローカル(macOS)/Vercel(Linux Lambda) 両対応の launch 分岐を `scripts/prerender.ts` に実装、
-`vercel.json` の `buildCommand: "npm run build:spa-only"` を削除して通常の `npm run build`
-に復帰。Vercel build で prerender 成功確認済み。
-
-※ 2026-04-30 の corporate サイト復活作業で `/privacy /tokushoho` を `largogk-corporate` に
-移行、その後 `/tools/retirement-simulation`（2026-05-01）/ `/tools/age50s`（2026-05-03）/
-`/tools/retirement`（2026-05-14）/ `/tools`（2026-05-19、ハブ）を追加したため、現在の
-`PRERENDER_ROUTES` は **7 ルート（`/risk /about /tools /tools/risk
-/tools/retirement-simulation /tools/age50s /tools/retirement`）**。
-
-**ローカル/Vercel 切替の要点**:
-- Vercel/Lambda: `chromium.args` + `chromium.executablePath()` + `chromium.headless`
-- ローカル (macOS): 既存の最小 args (`--no-sandbox` 等) + Mac Chrome の executablePath
-- ※ `chromium.args` には `--single-process` 等の Lambda 用フラグが含まれており、デスクトップ
-  Chrome に渡すと即クラッシュするため、ローカルでは args/headless も既存の値に切替
-
-元の暫定停止記録（2026-04-25〜2026-04-29）は履歴のみ。
-
----
-
-### マイグレーション番号衝突の修復（案A）
-
-✅ **2026-04-25 完了（案A' で実施）**
-
-実行時の事前確認 SQL で「schema_migrations 011 = risk_gap_snapshots」と判明
-（元の案A 前提と異なる）。Phase 2 を DELETE + INSERT 方式に修正した
-**案A'** に切り替えて実施。手順詳細・改訂理由・ロールバック SQL は
-[Docs/migration-repair-planA.md](Docs/migration-repair-planA.md) 参照。
-
-実施結果：
-- ローカル: `011_risk_gap_snapshots.sql` を `023_risk_gap_snapshots.sql` にリネーム、
-  `012_invite_codes.sql` を削除（018 で代替済み）
-- 本番 schema_migrations: 011 不整合行を削除した上で 011..024 を一括 INSERT。
-  最終 24 行（001..024 連続、各 name はローカルファイル名と完全一致）
-
----
-
-#### 元の修復方針（参考・履歴）
-`011_risk_gap_snapshots.sql`（未tracked）と `012_invite_codes.sql`（未tracked）が
-既 commit 済みの `011_rebalance_tool.sql` / `012_fund_master.sql` と番号衝突中。
-
-**修復方針**: `supabase migration repair --status applied 012..023` で schema_migrations
-を書き戻す + 未tracked ファイルを `023_risk_gap_snapshots.sql` へリネーム + `012_invite_codes.sql`
-は `018_invite_codes_profiles.sql` の重複なので削除。
-
----
 
 ### §13-42 候補: `calculateRiskSimpleResult` デッドコード削除
 
