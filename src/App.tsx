@@ -10,6 +10,13 @@ import RebalancePage from './pages/RebalancePage';
 import PortfolioCustomizePage from './pages/PortfolioCustomizePage';
 import AboutPage from './pages/AboutPage';
 import FreeSignupPage from './pages/FreeSignupPage';
+import FreeThanksPage from './pages/FreeThanksPage';
+import { captureAttribution } from './lib/attribution';
+
+// 最初に来たときの出どころを全ページで1回だけ残す（FI_project #201）。モジュール読み込み時＝最初のページ
+if (typeof window !== 'undefined') {
+  captureAttribution(window.location.search, document.referrer, window.location.hostname);
+}
 import PreorderPage, { ProgramPage } from './pages/PreorderPage';
 import TermsPage from './pages/TermsPage';
 import ApplyPage from './pages/ApplyPage';
@@ -54,6 +61,7 @@ function App() {
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
+          <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
           <Route path="/program" element={<ProgramPage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -80,6 +88,7 @@ function App() {
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
+          <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
           <Route path="/program" element={<ProgramPage />} />
           <Route path="/about" element={<AboutPage />} />
@@ -110,6 +119,7 @@ function App() {
         <Route path="/tools/age50s" element={<Age50sLPPage />} />
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
         <Route path="/free" element={<FreeSignupPage />} />
+        <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
           <Route path="/program" element={<ProgramPage />} />
         <Route path="/about" element={<AboutPage />} />

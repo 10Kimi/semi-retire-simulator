@@ -13,22 +13,26 @@ import {
   Ticket,
   TrendingDown,
 } from 'lucide-react'
-import { FREE_SIGNUP_FORM_URL, isSignupFormReady } from '../lib/freeSignup'
+import { isSignupFormReady } from '../lib/freeSignup'
+import FreeSignupModal from '../components/free/FreeSignupModal'
 import { Band, Card, CardStack, Em, Marker, TITLE } from '../components/lp/cards'
 
 function SignupButton({ compact = false, shake = false }: { compact?: boolean; shake?: boolean }) {
+  const [open, setOpen] = useState(false)
   if (isSignupFormReady()) {
     return (
-      <a
-        href={FREE_SIGNUP_FORM_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`block w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full shadow-lg transition-colors ${
-          compact ? 'text-base px-6 py-3 whitespace-nowrap' : 'text-lg px-6 py-5'
-        }${shake ? ' signup-shake' : ''}`}
-      >
-        メールアドレスを登録する →
-      </a>
+      <>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className={`block w-full text-center bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-full shadow-lg transition-colors ${
+            compact ? 'text-base px-6 py-3 whitespace-nowrap' : 'text-lg px-6 py-5'
+          }${shake ? ' signup-shake' : ''}`}
+        >
+          メールアドレスを登録する →
+        </button>
+        {open && <FreeSignupModal onClose={() => setOpen(false)} />}
+      </>
     )
   }
   return (

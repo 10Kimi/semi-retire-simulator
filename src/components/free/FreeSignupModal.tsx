@@ -1,0 +1,91 @@
+import { useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
+import { useNavigate } from 'react-router-dom'
+import { track } from '@vercel/analytics'
+import { FREE_SIGNUP_SUBMIT_URL } from '../../lib/freeSignup'
+import { ATTRIBUTION_FIELDS, getAttribution } from '../../lib/attribution'
+
+/** /free の登録フォーム（MailerLite の埋め込みフォームと同じ送信先。FI_project #201）。出どころの5欄は隠しフィールドで送る */
+export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
+  const navigate = useNavigate()
+  const [email, setEmail] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const attribution = getAttribution()
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true)
+    setError('')
+    try {
+      const fd = new FormData(e.currentTarget)
+      fd.set('ml-submit', '1')
+      fd.set('anticsrf', 'true')
+      const res = await fetch(FREE_SIGNUP_SUBMIT_URL, { method: 'POST', body: fd })
+      const json = (await res.json().catch(() => null)) as { success?: boolean } | null
+      if (!res.ok || !json || json.success !== true) throw new Error('submit failed')
+      track('free_signup_submitted')
+      navigate('/free/thanks')
+    } catch {
+      setError('登録できませんでした。メールアドレスをご確認のうえ、もう一度お試しください。')
+      setBusy(false)
+    }
+  }
+
+  return createPortal(
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="メールアドレスを登録する"
+      data-testid="free-signup-modal"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose()
+      }}
+    >
+      <form onSubmit={onSubmit} className="relative w-full max-w-md bg-white rounded-2xl shadow-xl p-6">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="閉じる"
+          className="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-lg"
+        >
+          ✕
+        </button>
+        <p className="font-bold text-gray-800 pr-6">診断2つと解説動画3本を無料で受け取る</p>
+        <label className="block mt-4 text-sm font-bold text-gray-700" htmlFor="free-signup-email">
+          メールアドレス
+        </label>
+        <input
+          id="free-signup-email"
+          name="fields[email]"
+          type="email"
+          required
+          autoComplete="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
+        />
+        {ATTRIBUTION_FIELDS.map((k) => (
+          <input key={k} type="hidden" name={`fields[${k}]`} value={attribution[k]} />
+        ))}
+        <input type="hidden" name="ml-submit" value="1" />
+        <input type="hidden" name="anticsrf" value="true" />
+        {error && (
+          <p role="alert" className="mt-3 text-sm text-red-600">
+            {error}
+          </p>
+        )}
+        <button
+          type="submit"
+          disabled={busy}
+          className="mt-5 block w-full text-center bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-bold rounded-full shadow-lg transition-colors text-lg px-6 py-4"
+        >
+          {busy ? '送信中…' : 'メールアドレスを登録する →'}
+        </button>
+      </form>
+    </div>,
+    document.body,
+  )
+}
