@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { FreeSignupCTA, FreeSignupPopup } from '../../components/lp/FreeSignup'
@@ -111,7 +112,7 @@ export default function RetirementSimulationLPPage() {
             <p className="leading-loose">そのとき、自分は耐えられるのか。</p>
 
             <p className="leading-loose">
-              「耐えられる」というのは、精神論ではない。下落を見て狼狽売りせずに、そのまま運用を続けられるか、という具体的な行動の話。
+              「耐えられる」というのは、精神論ではない。下落を見て狼狽売りせずに、そのまま運用を続けられるか、という具体的な行動の話。過去のデータでは、<Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">暴落で積立をやめた人と続けた人</Link>で、結果が大きく分かれています。
             </p>
 
             <p className="leading-loose">

@@ -269,7 +269,7 @@ export default function RiskToleranceLPPage() {
             </p>
 
             <p>
-              だからといって、逃げればいいわけでもありません。S&P500の過去30年のデータがあります。<span className="bg-yellow-200 px-1 rounded">最良の10日間を逃し続けると、リターンは半減します</span>。そしてその最良の日は、最悪の日の直後に来ることがほとんどです。下落が怖くて市場から出た瞬間に、急回復の日も一緒に逃してしまう。
+              だからといって、逃げればいいわけでもありません。S&P500の過去30年のデータがあります。<span className="bg-yellow-200 px-1 rounded">最良の10日間を逃し続けると、リターンは半減します</span>。そしてその最良の日は、最悪の日の直後に来ることがほとんどです。下落が怖くて市場から出た瞬間に、急回復の日も一緒に逃してしまう。リーマンなど過去4回の結果は、<Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">暴落で積立をやめた人と続けた人</Link>に計算してあります。
             </p>
 
             <p>

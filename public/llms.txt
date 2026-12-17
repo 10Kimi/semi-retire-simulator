@@ -15,6 +15,10 @@
 - [50代の資産運用](https://fire.largogk.jp/tools/age50s): 50代の運用期間と資産設計の考え方
 - [老後の資産運用](https://fire.largogk.jp/tools/retirement): 資産寿命を伸ばすための設計の考え方
 
+## データのページ
+
+- [暴落で積立をやめた人と続けた人](https://fire.largogk.jp/data/bouraku-yameta-tsuzuketa): S&P500の過去4回の暴落で、底で売った人と積み立てを続けた人の倍率を、ドル建て・円建てで比べたデータ
+
 ## 有料のプログラム
 
 - [お金の仕組み化プログラム](https://fire.largogk.jp/program): リスク許容度から配分・積み立て・リバランスまでを扱う、講義の動画とツール。49,800円（税込）、一回の支払い

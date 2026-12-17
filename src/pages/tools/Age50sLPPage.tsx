@@ -326,7 +326,7 @@ export default function Age50sLPPage() {
             </p>
 
             <p className="leading-loose">
-              インデックスで信託報酬を低く抑えていても、自分の許容度を超えた額をリスク資産に振り向けていたら、結局は同じこと。下落局面で耐えられなくなって、底値で売却してしまえば、低コストで運用していた意味も消えます。
+              インデックスで信託報酬を低く抑えていても、自分の許容度を超えた額をリスク資産に振り向けていたら、結局は同じこと。下落局面で耐えられなくなって、底値で売却してしまえば、低コストで運用していた意味も消えます。リーマンの底で売った人の結果は、<Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">暴落で積立をやめた人と続けた人</Link>に数字でまとめています。
             </p>
 
             <p className="leading-loose">

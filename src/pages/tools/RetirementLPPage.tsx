@@ -174,7 +174,7 @@ export default function RetirementLPPage() {
             </blockquote>
             <p className="leading-loose">
               たとえば、リーマンショックでは S&amp;P500 が 2008年10月〜2009年3月の半年で 31% 下落した。
-              オルカンも同様に半分以下まで落ちた局面がある。1億円持っていた人が、4,000万円台まで減った計算になる。
+              オルカンも同様に半分以下まで落ちた局面がある。1億円持っていた人が、4,000万円台まで減った計算になる。その後、<Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">暴落で積立をやめた人と続けた人</Link>がどうなったかは、過去4回の暴落で計算した。
             </p>
             <p className="leading-loose">
               そして、米国 Fidelity の調査によれば、その時期の行動の差は、その後 2年間で歴然となった。
