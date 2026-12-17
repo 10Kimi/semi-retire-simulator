@@ -59,6 +59,7 @@ const PRERENDER_ROUTES: string[] = [
   '/tools/retirement',
   '/data/bouraku-yameta-tsuzuketa',
   '/data/hoyuu-nensuu-genponware',
+  '/data/bouraku-kaifuku-nannen',
 ]
 
 type PrerenderResult =

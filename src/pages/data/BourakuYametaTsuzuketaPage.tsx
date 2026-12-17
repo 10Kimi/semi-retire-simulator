@@ -251,6 +251,10 @@ export default function BourakuYametaTsuzuketaPage() {
               <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
                 何年持てば元本割れしなかったか
               </Link>
+              ／
+              <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
+                暴落から元に戻るまで何年
+              </Link>
             </p>
 
             <section className="space-y-2 border-t border-gray-200 pt-6">

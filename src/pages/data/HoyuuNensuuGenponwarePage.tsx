@@ -251,6 +251,13 @@ export default function HoyuuNensuuGenponwarePage() {
               />
             </section>
 
+            <p>
+              関連：
+              <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
+                暴落から元に戻るまで何年
+              </Link>
+            </p>
+
             <section className="space-y-4">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
               {FAQ.map((f) => (
