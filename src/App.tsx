@@ -27,6 +27,7 @@ import Age50sLPPage from './pages/tools/Age50sLPPage';
 import RetirementLPPage from './pages/tools/RetirementLPPage';
 import ToolsHubPage from './pages/tools/ToolsHubPage';
 import BourakuYametaTsuzuketaPage from './pages/data/BourakuYametaTsuzuketaPage';
+import HoyuuNensuuGenponwarePage from './pages/data/HoyuuNensuuGenponwarePage';
 import PremiumGate from './components/PremiumGate';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 // 有料版で復活予定
@@ -62,6 +63,7 @@ function App() {
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
+          <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
@@ -90,6 +92,7 @@ function App() {
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
+          <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
@@ -122,6 +125,7 @@ function App() {
         <Route path="/tools/age50s" element={<Age50sLPPage />} />
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
         <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
+        <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
         <Route path="/free"element={<FreeSignupPage />} />
         <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />

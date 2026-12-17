@@ -246,6 +246,13 @@ export default function BourakuYametaTsuzuketaPage() {
               ))}
             </section>
 
+            <p>
+              関連：
+              <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
+                何年持てば元本割れしなかったか
+              </Link>
+            </p>
+
             <section className="space-y-2 border-t border-gray-200 pt-6">
               <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
               <p className="text-sm text-gray-600">

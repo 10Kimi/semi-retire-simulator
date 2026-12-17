@@ -166,7 +166,7 @@ export default function RetirementLPPage() {
             </p>
             <p className="leading-loose">
               「オルカンだから分散されている、だから大丈夫」<br />
-              「インデックスだから長期で持てば必ず戻る、だから大丈夫」<br />
+              「インデックスだから長期で持てば必ず戻る、だから大丈夫」（<Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">何年持てば元本割れしなかったか</Link>を、積立の場合も含めて計算した）<br />
               「全世界に投資しているから、最悪の事態でも耐えられる」
             </p>
             <blockquote className="bg-blue-50 border-l-4 border-blue-500 py-6 px-8 leading-loose text-gray-700">
