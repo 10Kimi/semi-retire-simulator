@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { trackLead } from '../../lib/metaPixel'
 import { FREE_SIGNUP_SUBMIT_URL } from '../../lib/freeSignup'
 import { ATTRIBUTION_FIELDS, getAttribution } from '../../lib/attribution'
 
@@ -26,6 +27,7 @@ export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
       const json = (await res.json().catch(() => null)) as { success?: boolean } | null
       if (!res.ok || !json || json.success !== true) throw new Error('submit failed')
       track('free_signup_submitted')
+      trackLead()
       navigate('/free/thanks')
     } catch {
       setError('登録できませんでした。メールアドレスをご確認のうえ、もう一度お試しください。')
