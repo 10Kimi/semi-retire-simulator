@@ -30,6 +30,7 @@ dist-ssr
 *.txt
 !requirements.txt
 !public/llms.txt
+!public/7c1e4a9b2d5f48e3a6b0c9d8e1f27a35.txt
 !src/lib/rb/__fixtures__/*.txt
 test_sim.mjs
 excel_reference.py
