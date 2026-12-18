@@ -73,6 +73,12 @@ async function prerenderRoute(
   const page = await browser.newPage()
   try {
     const url = `http://localhost:${PORT}${route}`
+    // Meta ピクセル（FI #206）：ビルド中の閲覧を Meta に送らない
+    await page.setRequestInterception(true)
+    page.on('request', (req) => {
+      if (req.url().includes('facebook.net') || req.url().includes('facebook.com')) req.abort()
+      else req.continue()
+    })
     await page.goto(url, {
       waitUntil: 'networkidle0',
       timeout: TIMEOUT_MS,
@@ -83,6 +89,10 @@ async function prerenderRoute(
       // タイトル設定されなくても続行（static title が残る）
     })
 
+    // ピクセルの script タグを静的な HTML に残さない（実際の閲覧ではアプリが入れ直す）
+    await page.evaluate(() => {
+      document.querySelectorAll('script[src*="facebook.net"]').forEach((el) => el.remove())
+    })
     const html = await page.content()
 
     // ルート文字列からディレクトリ構造を作る: /tools/simulation → dist/tools/simulation/index.html
