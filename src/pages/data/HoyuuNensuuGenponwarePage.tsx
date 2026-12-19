@@ -260,6 +260,10 @@ export default function HoyuuNensuuGenponwarePage() {
               <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
                 上がった月を逃すとどうなるか
               </Link>
+              ／
+              <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
+                円高で米国株はどれだけ減ったか
+              </Link>
             </p>
 
             <section className="space-y-4">

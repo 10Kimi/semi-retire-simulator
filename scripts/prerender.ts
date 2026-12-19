@@ -61,6 +61,7 @@ const PRERENDER_ROUTES: string[] = [
   '/data/hoyuu-nensuu-genponware',
   '/data/saikou-no-tsuki-nogasu',
   '/data/bouraku-kaifuku-nannen',
+  '/data/endaka-beikokukabu',
 ]
 
 type PrerenderResult =

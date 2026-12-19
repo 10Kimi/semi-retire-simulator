@@ -264,7 +264,11 @@ export default function BourakuKaifukuNannenPage() {
                 <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
                   上がった月を逃すとどうなるか
                 </Link>
-                で計算しました。
+                で計算しました。円高が重なったときの円建ての下落は、
+                <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
+                  円高で米国株はどれだけ減ったか
+                </Link>
+                にあります。
               </p>
             </section>
 

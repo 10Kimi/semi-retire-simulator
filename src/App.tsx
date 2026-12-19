@@ -29,6 +29,7 @@ import ToolsHubPage from './pages/tools/ToolsHubPage';
 import BourakuYametaTsuzuketaPage from './pages/data/BourakuYametaTsuzuketaPage';
 import HoyuuNensuuGenponwarePage from './pages/data/HoyuuNensuuGenponwarePage';
 import SaikouNoTsukiNogasuPage from './pages/data/SaikouNoTsukiNogasuPage';
+import EndakaBeikokukabuPage from './pages/data/EndakaBeikokukabuPage';
 import BourakuKaifukuNannenPage from './pages/data/BourakuKaifukuNannenPage';
 import PremiumGate from './components/PremiumGate';
 import ResetPasswordPage from './pages/ResetPasswordPage';
@@ -68,6 +69,7 @@ function App() {
           <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
         <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
           <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
+          <Route path="/data/endaka-beikokukabu" element={<EndakaBeikokukabuPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
@@ -99,6 +101,7 @@ function App() {
           <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
         <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
           <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
+          <Route path="/data/endaka-beikokukabu" element={<EndakaBeikokukabuPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
@@ -134,6 +137,7 @@ function App() {
         <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
         <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
         <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
+          <Route path="/data/endaka-beikokukabu" element={<EndakaBeikokukabuPage />} />
         <Route path="/free"element={<FreeSignupPage />} />
         <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
