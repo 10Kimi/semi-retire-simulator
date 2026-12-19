@@ -260,7 +260,11 @@ export default function BourakuKaifukuNannenPage() {
                 <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
                   何年持てば元本割れしなかったか
                 </Link>
-                にあります。
+                にあります。売って待っているあいだに上がる月を逃すとどうなるかは、
+                <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
+                  上がった月を逃すとどうなるか
+                </Link>
+                で計算しました。
               </p>
             </section>
 

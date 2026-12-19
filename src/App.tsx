@@ -28,6 +28,7 @@ import RetirementLPPage from './pages/tools/RetirementLPPage';
 import ToolsHubPage from './pages/tools/ToolsHubPage';
 import BourakuYametaTsuzuketaPage from './pages/data/BourakuYametaTsuzuketaPage';
 import HoyuuNensuuGenponwarePage from './pages/data/HoyuuNensuuGenponwarePage';
+import SaikouNoTsukiNogasuPage from './pages/data/SaikouNoTsukiNogasuPage';
 import BourakuKaifukuNannenPage from './pages/data/BourakuKaifukuNannenPage';
 import PremiumGate from './components/PremiumGate';
 import ResetPasswordPage from './pages/ResetPasswordPage';
@@ -65,6 +66,7 @@ function App() {
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
           <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
+        <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
           <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
@@ -95,6 +97,7 @@ function App() {
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
           <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
           <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
+        <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
           <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
@@ -129,6 +132,7 @@ function App() {
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
         <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
         <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
+        <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
         <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
         <Route path="/free"element={<FreeSignupPage />} />
         <Route path="/free/thanks" element={<FreeThanksPage />} />

@@ -256,6 +256,10 @@ export default function HoyuuNensuuGenponwarePage() {
               <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
                 暴落から元に戻るまで何年
               </Link>
+              ／
+              <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
+                上がった月を逃すとどうなるか
+              </Link>
             </p>
 
             <section className="space-y-4">
