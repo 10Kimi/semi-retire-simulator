@@ -263,6 +263,10 @@ export default function BourakuYametaTsuzuketaPage() {
               <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
                 円高で米国株はどれだけ減ったか
               </Link>
+              ／
+              <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
+                株の割合ごとの過去最悪の下落
+              </Link>
             </p>
 
             <section className="space-y-2 border-t border-gray-200 pt-6">

@@ -246,7 +246,11 @@ export default function SaikouNoTsukiNogasuPage() {
                 <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
                   円高で米国株はどれだけ減ったか
                 </Link>
-                にあります。
+                にあります。株の割合ごとの下落の深さは
+                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
+                  株の割合ごとの過去最悪の下落
+                </Link>
+                にまとめました。
               </p>
               <CtaButton label="耐えられる下落の幅を3分で確かめる（無料・登録なし）→" />
             </section>

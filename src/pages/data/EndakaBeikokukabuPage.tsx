@@ -266,7 +266,11 @@ export default function EndakaBeikokukabuPage() {
                 <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
                   上がった月を逃すとどうなるか
                 </Link>
-                にまとめました。
+                にまとめました。株の割合ごとの下落は
+                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
+                  株の割合ごとの過去最悪の下落
+                </Link>
+                にあります。
               </p>
               <CtaButton label="まだ少ししか持っていない人も。耐えられる下落の幅を3分で確かめる（無料・登録なし）→" />
             </section>

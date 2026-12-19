@@ -268,6 +268,10 @@ export default function BourakuKaifukuNannenPage() {
                 <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
                   円高で米国株はどれだけ減ったか
                 </Link>
+                にあります。株の割合を下げたときの下落の深さと戻るまでの年数は、
+                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
+                  株の割合ごとの過去最悪の下落
+                </Link>
                 にあります。
               </p>
             </section>
