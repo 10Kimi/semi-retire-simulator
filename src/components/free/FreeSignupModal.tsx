@@ -65,6 +65,7 @@ export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
           type="email"
           required
           autoComplete="email"
+          data-clarity-mask="true"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-3 text-base"

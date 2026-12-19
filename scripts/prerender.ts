@@ -77,7 +77,9 @@ async function prerenderRoute(
     // Meta ピクセル（FI #206）：ビルド中の閲覧を Meta に送らない
     await page.setRequestInterception(true)
     page.on('request', (req) => {
-      if (req.url().includes('facebook.net') || req.url().includes('facebook.com')) req.abort()
+      const u = req.url()
+      // Clarity（FI #208）も同じ。ビルド中の閲覧を送らない
+      if (u.includes('facebook.net') || u.includes('facebook.com') || u.includes('clarity.ms')) req.abort()
       else req.continue()
     })
     await page.goto(url, {
@@ -92,7 +94,9 @@ async function prerenderRoute(
 
     // ピクセルの script タグを静的な HTML に残さない（実際の閲覧ではアプリが入れ直す）
     await page.evaluate(() => {
-      document.querySelectorAll('script[src*="facebook.net"]').forEach((el) => el.remove())
+      document
+        .querySelectorAll('script[src*="facebook.net"], script[src*="clarity.ms"]')
+        .forEach((el) => el.remove())
     })
     const html = await page.content()
 
