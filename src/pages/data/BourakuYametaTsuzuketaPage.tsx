@@ -267,6 +267,10 @@ export default function BourakuYametaTsuzuketaPage() {
               <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
                 株の割合ごとの過去最悪の下落
               </Link>
+              ／
+              <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
+                一括と積立、どっちが勝った？
+              </Link>
             </p>
 
             <section className="space-y-2 border-t border-gray-200 pt-6">

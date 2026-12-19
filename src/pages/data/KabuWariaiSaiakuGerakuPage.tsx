@@ -267,7 +267,11 @@ export default function KabuWariaiSaiakuGerakuPage() {
                 <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
                   円高で米国株はどれだけ減ったか
                 </Link>
-                にまとめました。
+                にまとめました。一括で入れるか分けて入れるかの勝ち負けは
+                <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
+                  一括と積立、どっちが勝った？
+                </Link>
+                で計算しています。
               </p>
               <CtaButton label="耐えられる下落の幅を3分で確かめる（無料・登録なし）→" />
             </section>

@@ -272,7 +272,11 @@ export default function BourakuKaifukuNannenPage() {
                 <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
                   株の割合ごとの過去最悪の下落
                 </Link>
-                にあります。
+                にあります。まとまったお金を一括で入れた人と分けて入れた人の勝ち負けは
+                <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
+                  一括と積立、どっちが勝った？
+                </Link>
+                で計算しました。
               </p>
             </section>
 

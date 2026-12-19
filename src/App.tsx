@@ -32,6 +32,7 @@ import SaikouNoTsukiNogasuPage from './pages/data/SaikouNoTsukiNogasuPage';
 import EndakaBeikokukabuPage from './pages/data/EndakaBeikokukabuPage';
 import BourakuKaifukuNannenPage from './pages/data/BourakuKaifukuNannenPage';
 import KabuWariaiSaiakuGerakuPage from './pages/data/KabuWariaiSaiakuGerakuPage';
+import IkkatsuTsumitateDotchiPage from './pages/data/IkkatsuTsumitateDotchiPage';
 import PremiumGate from './components/PremiumGate';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 // 有料版で復活予定
@@ -72,6 +73,7 @@ function App() {
           <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
           <Route path="/data/endaka-beikokukabu" element={<EndakaBeikokukabuPage />} />
           <Route path="/data/kabu-wariai-saiaku-geraku" element={<KabuWariaiSaiakuGerakuPage />} />
+          <Route path="/data/ikkatsu-tsumitate-dotchi" element={<IkkatsuTsumitateDotchiPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
@@ -105,6 +107,7 @@ function App() {
           <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
           <Route path="/data/endaka-beikokukabu" element={<EndakaBeikokukabuPage />} />
           <Route path="/data/kabu-wariai-saiaku-geraku" element={<KabuWariaiSaiakuGerakuPage />} />
+          <Route path="/data/ikkatsu-tsumitate-dotchi" element={<IkkatsuTsumitateDotchiPage />} />
           <Route path="/free" element={<FreeSignupPage />} />
           <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />
@@ -142,6 +145,7 @@ function App() {
         <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />
           <Route path="/data/endaka-beikokukabu" element={<EndakaBeikokukabuPage />} />
           <Route path="/data/kabu-wariai-saiaku-geraku" element={<KabuWariaiSaiakuGerakuPage />} />
+          <Route path="/data/ikkatsu-tsumitate-dotchi" element={<IkkatsuTsumitateDotchiPage />} />
         <Route path="/free"element={<FreeSignupPage />} />
         <Route path="/free/thanks" element={<FreeThanksPage />} />
           <Route path="/preorder" element={<PreorderPage />} />

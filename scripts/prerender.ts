@@ -63,6 +63,7 @@ const PRERENDER_ROUTES: string[] = [
   '/data/bouraku-kaifuku-nannen',
   '/data/endaka-beikokukabu',
   '/data/kabu-wariai-saiaku-geraku',
+  '/data/ikkatsu-tsumitate-dotchi',
 ]
 
 type PrerenderResult =
