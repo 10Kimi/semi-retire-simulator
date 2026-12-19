@@ -1,8 +1,16 @@
 // Microsoft Clarity（FI_project #208、goal #199）
 // /free と /program だけに入れる。金額が出る画面には入れない（D-065）。
 // メールアドレス・名前は identify などで渡さない。
-// ID が空のあいだは何も読み込まない（有効にするのは別の作業）。
-export const CLARITY_PROJECT_ID = ''
+// プロジェクト ID は公開される値（鍵ではない）。空にすると何も読み込まない。
+export const CLARITY_PROJECT_ID = 'zvap8eeecf'
+
+type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[][] }
+
+declare global {
+  interface Window {
+    clarity?: ClarityFn
+  }
+}
 
 const TARGET_PATHS = new Set(['/free', '/program'])
 
@@ -22,6 +30,13 @@ export function loadClarity(pathname: string, projectId: string = CLARITY_PROJEC
   if (!projectId || typeof window === 'undefined' || !isClarityPath(pathname)) return false
   if (loaded) return true
   loaded = true
+  // 公式のスニペットと同じ受け口。読み込んだ script が window.clarity を呼ぶので先に作る
+  if (!window.clarity) {
+    const c: ClarityFn = (...args: unknown[]) => {
+      ;(c.q = c.q || []).push(args)
+    }
+    window.clarity = c
+  }
   const s = document.createElement('script')
   s.async = true
   s.src = `https://www.clarity.ms/tag/${encodeURIComponent(projectId)}`

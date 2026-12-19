@@ -19,12 +19,12 @@ describe('clarity', () => {
       expect(isClarityPath(p)).toBe(false)
   })
 
-  it('ID が空のままコミットされている', () => {
-    expect(CLARITY_PROJECT_ID).toBe('')
+  it('ID が入っている', () => {
+    expect(CLARITY_PROJECT_ID).toMatch(/^[a-z0-9]+$/)
   })
 
   it('ID が空なら何も読み込まない', () => {
-    expect(loadClarity('/free')).toBe(false)
+    expect(loadClarity('/free', '')).toBe(false)
     expect(isClarityLoaded()).toBe(false)
     expect(appended.length).toBe(0)
   })
@@ -45,6 +45,7 @@ describe('clarity', () => {
     expect(loadClarity('/free', 'abc123')).toBe(true)
     expect(loadClarity('/program', 'abc123')).toBe(true)
     expect(appended.length).toBe(1)
+    expect(typeof window.clarity).toBe('function')
     expect(appended[0].src).toBe('https://www.clarity.ms/tag/abc123')
     expect(shouldReloadToStopClarity('/risk')).toBe(true)
   })
