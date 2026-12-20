@@ -66,7 +66,7 @@ export default function KeepAmountsControl({ kind, userId, keys, extraClearKeys,
           </button>
         ) : (
           <div className="bg-white border border-gray-200 rounded-lg p-3">
-            <p>この端末に残っている金額を消します。サーバーには何も送りません。{clearNote}</p>
+            <p>この端末に残っている金額（シミュレーションと PF診断の入力も含む）を消します。サーバーには何も送りません。{clearNote}</p>
             <div className="flex gap-2 mt-2">
               <button type="button" className="px-3 py-1 rounded bg-red-700 text-white" onClick={clear}>
                 消す

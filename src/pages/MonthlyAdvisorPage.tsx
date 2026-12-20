@@ -208,6 +208,7 @@ function MonthlyAdvisorPageContent() {
           onSetup={handleVaultSetup}
           onUnlock={handleVaultUnlock}
           onReset={handleVaultReset}
+          noKeep={isNoKeep(window.localStorage, 'ma', user.id)}
         />
       </>
     ) : null;
@@ -457,7 +458,9 @@ function MonthlyAdvisorPageContent() {
             <div className="mt-4 space-y-4">
               {user && !onServer && (
                 <p className="text-xs text-gray-500">
-                  {vault.vault_verifier
+                  {vault.vault_verifier && isNoKeep(window.localStorage, 'ma', user.id)
+                    ? '金額（月次予算・積立額・待機資金）は暗号化してサーバーに保存しています。この端末からは、タブを閉じると消えます（運営者にも中身は見えません）。'
+                    : vault.vault_verifier
                     ? '金額（月次予算・積立額・待機資金）はこのブラウザに保存し、パスフレーズを入れたときだけ暗号化してサーバーにも保存します（運営者にも中身は見えません）。'
                     : '金額（月次予算・積立額・待機資金）はこのブラウザにだけ保存し、サーバーには送りません。上の 🔒 でパスフレーズを設定すると、暗号化してサーバーにも保存し、別の端末でも戻せます。'}
                 </p>

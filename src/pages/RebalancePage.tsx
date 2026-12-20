@@ -7,9 +7,7 @@ import { calculateDeviation, calculateAddAdjustment, calculateSellAdjustment, es
 import { fetchTargetAllocation, saveTargetAllocation, fetchRbProfile, saveRbProfile, clearServerLivingCost, todayInJapan, fetchMaReserveRow } from '../lib/rb/db';
 import { pickMaReserve, type MaReserve, type MaReserveSource } from '../lib/rb/maReserve';
 import { browserAmountStorage } from '../lib/storage/keepSetting';
-import KeepAmountsControl from '../components/KeepAmountsControl';
-import { allInputStorageKeys } from '../lib/simulator/localInputs';
-import { allRbStorageKeys, browserStorage, loadRbAmounts,saveLocalHoldings, saveLocalLivingCost, planLivingCostMove } from '../lib/rb/localAmounts';
+import { browserStorage, cleanupLegacyRb, loadRbAmounts, loadSessionHoldings, saveLocalHoldings, saveLocalLivingCost, planLivingCostMove } from '../lib/rb/localAmounts';
 import { loadLatestRisk } from '../lib/riskDb';
 import MfImportFlow from '../components/rb/MfImportFlow';
 import AllocationDisclaimer from '../components/AllocationDisclaimer';
@@ -176,11 +174,13 @@ function RebalancePageContent() {
         loadLatestRisk(user.id),
         fetchMaReserveRow(user.id),
       ]);
-      // 残高と生活費はブラウザから（サーバーには置かない、D-065・#109）
-      const storage = browserStorage(user.id);
+      // 残高はタブの中、生活費はブラウザから（サーバーには置かない、D-065・#109・#214）
+      const storage = browserStorage();
+      cleanupLegacyRb(storage.local, storage.session, user.id);
       // /ma の値は /ma 側の「残さない」の設定に従った置き場から読む（#196）
       setMaReserve(pickMaReserve(maRow.row, browserAmountStorage('ma', user.id), user.id, maRow.failed));
-      const local = storage ? loadRbAmounts(storage, user.id) : null;
+      const local = storage.local ? loadRbAmounts(storage.local, user.id) : null;
+      const sessionHoldings = storage.session ? loadSessionHoldings(storage.session, user.id) : null;
       if (riskData?.final_level) setUserRiskLevel(riskData.final_level);
 
       if (savedTarget) {
@@ -197,12 +197,12 @@ function RebalancePageContent() {
           setShowTargetUpdateBanner(true);
         }
       }
-      if (local?.holdings) {
-        setHoldings(local.holdings);
+      if (sessionHoldings) {
+        setHoldings(sessionHoldings.holdings);
       }
       // #109 より前にサーバーに保存した生活費が残っていれば、ブラウザへ移してからサーバー側を消す（保存できなければ消さない）
       const move = planLivingCostMove(profile.legacy_monthly_living_cost,local?.monthlyLivingCost ?? null);
-      const movedOk = move.saveToLocal == null || (storage != null && saveLocalLivingCost(storage, user.id, move.saveToLocal));
+      const movedOk = move.saveToLocal == null || (storage.local != null && saveLocalLivingCost(storage.local, user.id, move.saveToLocal));
       if (move.clearServer && movedOk) await clearServerLivingCost(user.id);
       if (move.use != null) {
         setMonthlyLivingCost(String(move.use));
@@ -269,12 +269,12 @@ function RebalancePageContent() {
   // 指定した項目を保存し、失敗した項目を failedSaves に残す
   const runSaves = async (kinds: SaveKind[]) => {
     if (!user) return;
-    // 残高と生活費はブラウザだけに保存し、サーバーには送らない（D-065・#109）。サーバーに送るのは月数と目標配分（割合）だけ
-    const storage = browserStorage(user.id);
+    // 残高はタブの中、生活費はブラウザだけに保存し、サーバーには送らない（D-065・#109・#214）。サーバーに送るのは月数と目標配分（割合）だけ
+    const storage = browserStorage();
     const savers: Record<SaveKind, () => Promise<boolean>> = {
-      snapshot: async () => storage != null && saveLocalHoldings(storage, user.id, holdings, todayInJapan()),
+      snapshot: async () => storage.session != null && saveLocalHoldings(storage.session, user.id, holdings, todayInJapan()),
       profile: async () => {
-        const localOk = storage != null && saveLocalLivingCost(storage, user.id, livingCostNum || null);
+        const localOk = storage.local != null && saveLocalLivingCost(storage.local, user.id, livingCostNum || null);
         const serverOk = await saveRbProfile(user.id, emergencyMonths);
         return localOk && serverOk;
       },
@@ -318,8 +318,6 @@ function RebalancePageContent() {
           </div>
         </div>
 
-        {user && <KeepAmountsControl kind="rb" userId={user.id} keys={allRbStorageKeys(user.id)} extraClearKeys={allInputStorageKeys(user.id)} canChoose />}
-
         {/* ステップインジケーター */}
         <div className="flex items-center gap-2 mb-6">
           {[
@@ -351,7 +349,7 @@ function RebalancePageContent() {
         {failedSaves.length > 0 && (
           <div role="alert" className="mb-4 p-4 rounded-xl border border-red-300 bg-red-50 text-center space-y-2">
             <p className="text-sm text-red-700">
-              {failedSaves.map(k => SAVE_LABELS[k]).join('・')}を保存できませんでした。この画面の計算には反映されていますが、次に開いたときは前の内容に戻るか、入れ直しが要ります（保有残高と生活費はこのブラウザに保存します。プライベートブラウズなどでは保存できません）
+              {failedSaves.map(k => SAVE_LABELS[k]).join('・')}を保存できませんでした。この画面の計算には反映されていますが、次に開いたときは前の内容に戻るか、入れ直しが要ります（保有額はこのタブの中、月の生活費はこのブラウザに保存します。プライベートブラウズなどでは保存できないことがあります）
             </p>
             <button
               onClick={() => runSaves(failedSaves)}
@@ -400,7 +398,7 @@ function RebalancePageContent() {
             <div className="bg-gray-50 rounded-2xl p-4 mb-4">
               <h2 className="text-sm text-gray-600 mb-1">アセットクラス別 保有額（円）</h2>
               <p className="text-xs text-gray-500 mb-4">
-                保有額と生活費はこの端末のブラウザにだけ保存し、サーバーには送りません。別の端末やブラウザでは入れ直してください
+                保有額は保存しません。タブを閉じると消えます。月の生活費だけ、この端末のブラウザに残します。どちらもサーバーには送りません
               </p>
               <div className="space-y-3">
                 {ASSET_CLASSES.map(ac => (

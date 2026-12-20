@@ -10,9 +10,11 @@ interface Props {
   onSetup: (passphrase: string) => Promise<string[] | null>; // 足りない条件か、失敗の文言の一覧。成功は null
   onUnlock: (passphrase: string) => Promise<void>; // 失敗は例外（VaultError）
   onReset: () => Promise<boolean>;
+  /** 「この端末に金額を残さない」がオン（#214。文言だけ変わる） */
+  noKeep?: boolean;
 }
 
-export default function MaVaultPanel({ status, onSetup, onUnlock, onReset }: Props) {
+export default function MaVaultPanel({ status, onSetup, onUnlock, onReset, noKeep }: Props) {
   const [open, setOpen] = useState(status === 'restore-needed');
   const [pass, setPass] = useState('');
   const [pass2, setPass2] = useState('');
@@ -107,7 +109,7 @@ export default function MaVaultPanel({ status, onSetup, onUnlock, onReset }: Pro
 
   if (status === 'unlocked') {
     return (
-      <div className="text-xs text-gray-600 mb-4">🔒 金額はこの端末と、暗号化してサーバーにも保存しています（パスフレーズはこのページを閉じると忘れます）</div>
+      <div className="text-xs text-gray-600 mb-4">🔒 {noKeep ? '金額は暗号化してサーバーに保存しています。この端末からは、タブを閉じると消えます' : '金額はこの端末と、暗号化してサーバーにも保存しています'}（パスフレーズはこのページを閉じると忘れます）</div>
     );
   }
 

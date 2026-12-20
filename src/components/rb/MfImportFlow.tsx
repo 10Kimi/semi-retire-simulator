@@ -138,10 +138,10 @@ export default function MfImportFlow({ onImportComplete, onCancel }: Props) {
 
   const allUnclassifiedHandled = unclassified.every(a => a.manualClass);
 
-  // 取り込んだ残高はブラウザにだけ保存し、サーバーには送らない（D-065、FI_project #109）
+  // 取り込んだ残高は開いているタブの中にだけ置き、サーバーには送らない（D-065、FI_project #109・#214）
   const handleConfirm = () => {
-    const storage = browserStorage(user?.id);
-    const saved = user ? storage != null && saveLocalHoldings(storage, user.id, summary, todayInJapan()) : true;
+    const storage = browserStorage();
+    const saved = user ? storage.session != null && saveLocalHoldings(storage.session, user.id, summary, todayInJapan()) : true;
     onImportComplete(summary, saved);
   };
 
