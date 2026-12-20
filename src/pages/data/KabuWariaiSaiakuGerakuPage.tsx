@@ -148,7 +148,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
               <p>だから先に知っておきたいのは、「何%までなら下がっても売らずにいられるか」です。</p>
             </section>
 
-            <CtaButton label="あなたが耐えられる下落の幅は何%か。3分で診断する（無料・登録なし）→" />
+            <CtaButton label="あなたが耐えられる下落の幅は何%か。5分で診断する（無料・登録なし）→" />
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
               <h2 className="font-bold text-blue-900 mb-2">要点</h2>
@@ -273,7 +273,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
                 </Link>
                 で計算しています。
               </p>
-              <CtaButton label="耐えられる下落の幅を3分で確かめる（無料・登録なし）→" />
+              <CtaButton label="耐えられる下落の幅を5分で確かめる（無料・登録なし）→" />
             </section>
 
             <section className="space-y-4">

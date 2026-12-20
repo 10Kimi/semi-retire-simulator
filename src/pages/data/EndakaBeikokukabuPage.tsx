@@ -133,7 +133,7 @@ export default function EndakaBeikokukabuPage() {
               <p>為替が本当に効くのは、短く持つ人と、暴落の月です。</p>
             </section>
 
-            <CtaButton label="あなたの配分なら、リーマンのとき何%下がったか。3分で診断する（無料・登録なし）→" />
+            <CtaButton label="あなたの配分なら、リーマンのとき何%下がったか。5分で診断する（無料・登録なし）→" />
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
               <h2 className="font-bold text-blue-900 mb-2">要点</h2>
@@ -276,7 +276,7 @@ export default function EndakaBeikokukabuPage() {
                 </Link>
                 で計算しました。
               </p>
-              <CtaButton label="まだ少ししか持っていない人も。耐えられる下落の幅を3分で確かめる（無料・登録なし）→" />
+              <CtaButton label="まだ少ししか持っていない人も。耐えられる下落の幅を5分で確かめる（無料・登録なし）→" />
             </section>
 
             <section className="space-y-4">

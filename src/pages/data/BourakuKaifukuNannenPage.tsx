@@ -164,7 +164,7 @@ export default function BourakuKaifukuNannenPage() {
               <p>
                 下がっている最中は、それが半年で終わるのか、6年続くのかは分かりません。大事なのは、6年続いても売らずにいられる配分で持っているかどうかです。
               </p>
-              <RiskButton label="あなたの配分なら、リーマンのとき何%下がったか。3分で診断する（無料・登録なし）→" />
+              <RiskButton label="あなたの配分なら、リーマンのとき何%下がったか。5分で診断する（無料・登録なし）→" />
             </section>
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
@@ -287,7 +287,7 @@ export default function BourakuKaifukuNannenPage() {
               <p>
                 そのとおりです。日本株（日経平均）は、1989年末の高値を超えるまで約34年かかりました（2024年2月。配当を含まない株価）。これまで戻ってきたことは、次も戻ることの約束ではありません。だからこのプログラムでは、1つの国に頼らずに分けて持つことと、戻るまで売らずにいられる配分を自分で決めることを、セットで考えます。どこまで下がっても耐えられるかは、診断で確かめられます。
               </p>
-              <RiskButton label="耐えられる下落の幅を3分で確かめる（無料・登録なし）→" />
+              <RiskButton label="耐えられる下落の幅を5分で確かめる（無料・登録なし）→" />
             </section>
 
             <section className="space-y-4">

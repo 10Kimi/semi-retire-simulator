@@ -217,7 +217,7 @@ export default function HoyuuNensuuGenponwarePage() {
               <CtaButton
                 to={RISK_HREF}
                 event="data_to_risk"
-                label="あなたの残りの年数と耐えられる幅で、暴落が来たら何%下がるか。3分で診断する（無料・登録なし）→"
+                label="あなたの残りの年数と耐えられる幅で、暴落が来たら何%下がるか。5分で診断する（無料・登録なし）→"
               />
             </section>
 
