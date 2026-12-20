@@ -1,4 +1,13 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { track } from '@vercel/analytics';
+import FreeSignupModal from '../free/FreeSignupModal';
+import { isSignupFormReady } from '../../lib/freeSignup';
+import {
+  RISK_POPUP_DELAY_MS,
+  canAutoShowPopup,
+  markPopupClosed,
+  type SignupSource,
+} from '../../lib/riskPopup';
 import type { RiskResult } from '../../types/risk';
 import { RISK_LEVEL_DEFS, getRiskLevelDef } from '../../logic/riskScoring';
 import { MODEL_ALLOCATIONS, MODEL_META, ASSET_CLASSES } from '../../lib/rb/types';
@@ -49,8 +58,48 @@ export function FreeRiskResult({ result, onRetry }: Props) {
   const { capacityScore, toleranceScore, finalLevel, gapMessage } = result;
   const tier = levelToTier(finalLevel);
 
+  // メール登録のポップアップ（FI_project #215）。結果を先に見せ、5秒後に1回だけ出す。
+  // 閉じたらこのタブでは出さない。登録した端末には次から出さない
+  const formReady = isSignupFormReady();
+  const [popup, setPopup] = useState<{ source: SignupSource } | null>(null);
+  const openedRef = useRef(false); // 開いた（または開こうとした）ら自動では出さない
+  useEffect(() => {
+    if (!canAutoShowPopup(formReady)) return;
+    const t = setTimeout(() => {
+      if (openedRef.current) return;
+      openedRef.current = true;
+      track('risk_signup_popup_shown');
+      setPopup({ source: 'risk_popup' });
+    }, RISK_POPUP_DELAY_MS);
+    return () => clearTimeout(t);
+  }, [formReady]);
+  const openByButton = () => {
+    openedRef.current = true;
+    setPopup({ source: 'risk_button' });
+  };
+  const closePopup = () => {
+    markPopupClosed();
+    setPopup(null);
+  };
+
   return (
     <div className="animate-fade-in space-y-6">
+      {popup && (
+        <FreeSignupModal
+          onClose={closePopup}
+          source={popup.source}
+          heading={
+            <>
+              あなたは「{tier.name}」。
+              <br />
+              では、今の持ち方は、それに合っていますか？
+            </>
+          }
+          description="結果の見方と、ズレの確かめ方を、動画3本で無料でお届けします。1日1本ずつ、メールで届きます。"
+          buttonLabel="メールで受け取る →"
+          showPrivacyNote
+        />
+      )}
       {/* メインの段階表示 */}
       <div className="text-center">
         <p className="text-xs text-gray-500 mb-2">あなたのリスク許容度</p>
@@ -103,12 +152,22 @@ export function FreeRiskResult({ result, onRetry }: Props) {
         <p className="text-sm text-gray-700 leading-relaxed mb-4 text-left">
           診断の見方から、今の持ち方の確かめ方までを、動画3本で無料で解説しています。メールで1日1本ずつお届けします。
         </p>
-        <Link
-          to="/free"
-          className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
-        >
-          無料で受け取る →
-        </Link>
+        {formReady ? (
+          <button
+            type="button"
+            onClick={openByButton}
+            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+          >
+            無料で受け取る →
+          </button>
+        ) : (
+          <Link
+            to="/free"
+            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-colors"
+          >
+            無料で受け取る →
+          </Link>
+        )}
       </div>
 
       <div className="text-center">

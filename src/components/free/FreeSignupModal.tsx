@@ -1,13 +1,40 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import { trackLead } from '../../lib/metaPixel'
 import { FREE_SIGNUP_SUBMIT_URL } from '../../lib/freeSignup'
 import { ATTRIBUTION_FIELDS, getAttribution } from '../../lib/attribution'
+import { markSignedUp, type SignupSource } from '../../lib/riskPopup'
 
-/** /free の登録フォーム（MailerLite の埋め込みフォームと同じ送信先。FI_project #201）。出どころの5欄は隠しフィールドで送る */
-export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
+interface Props {
+  onClose: () => void
+  /** 登録の出どころ（計測用。既定は /free） */
+  source?: SignupSource
+  /** 見出し。既定は /free の文 */
+  heading?: ReactNode
+  /** 見出しの下の説明（無ければ出さない） */
+  description?: string
+  /** ボタンの文。既定は /free の文 */
+  buttonLabel?: string
+  /** 配信停止とプライバシーポリシーの小さい文字を出すか（/free では出さない＝今のまま） */
+  showPrivacyNote?: boolean
+}
+
+/** /free の登録フォーム（MailerLite の埋め込みフォームと同じ送信先。FI_project #201）。出どころの5欄は隠しフィールドで送る。/risk の結果のポップアップでも使い回す（#215） */
+export default function FreeSignupModal(props: Props) {
+  return createPortal(<FreeSignupDialog {...props} />, document.body)
+}
+
+/** 中身（portal なし。文言のテスト用に分けてある） */
+export function FreeSignupDialog({
+  onClose,
+  source = 'free',
+  heading = '診断2つと解説動画3本を無料で受け取る',
+  description,
+  buttonLabel = 'メールアドレスを登録する →',
+  showPrivacyNote = false,
+}: Props) {
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
@@ -26,7 +53,8 @@ export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
       const res = await fetch(FREE_SIGNUP_SUBMIT_URL, { method: 'POST', body: fd })
       const json = (await res.json().catch(() => null)) as { success?: boolean } | null
       if (!res.ok || !json || json.success !== true) throw new Error('submit failed')
-      track('free_signup_submitted')
+      track('free_signup_submitted', { source })
+      markSignedUp()
       trackLead()
       navigate('/free/thanks')
     } catch {
@@ -35,7 +63,7 @@ export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
     }
   }
 
-  return createPortal(
+  return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
       role="dialog"
@@ -55,7 +83,8 @@ export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
         >
           ✕
         </button>
-        <p className="font-bold text-gray-800 pr-6">診断2つと解説動画3本を無料で受け取る</p>
+        <p className="font-bold text-gray-800 pr-6">{heading}</p>
+        {description && <p className="mt-2 text-sm text-gray-600 leading-relaxed">{description}</p>}
         <label className="block mt-4 text-sm font-bold text-gray-700" htmlFor="free-signup-email">
           メールアドレス
         </label>
@@ -85,10 +114,17 @@ export default function FreeSignupModal({ onClose }: { onClose: () => void }) {
           disabled={busy}
           className="mt-5 block w-full text-center bg-orange-500 hover:bg-orange-600 disabled:opacity-60 text-white font-bold rounded-full shadow-lg transition-colors text-lg px-6 py-4"
         >
-          {busy ? '送信中…' : 'メールアドレスを登録する →'}
+          {busy ? '送信中…' : buttonLabel}
         </button>
+        {showPrivacyNote && (
+          <p className="mt-3 text-xs text-gray-500 leading-relaxed">
+            いつでも配信停止できます。
+            <Link to="/privacy" className="text-blue-600 underline mx-1">
+              プライバシーポリシー
+            </Link>
+          </p>
+        )}
       </form>
-    </div>,
-    document.body,
+    </div>
   )
 }

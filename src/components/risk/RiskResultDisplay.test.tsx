@@ -77,10 +77,24 @@ describe('RiskResultDisplay', () => {
     expect(render(result(7))).toContain('成長重視');
   });
 
-  it('/free（無料の解説動画の登録）への案内は、無料の結果にだけ出す', () => {
-    expect(render(result(5, 6, 5))).toContain('href="/free"');
+  it('無料の解説動画の案内の枠は無料の結果にだけ出す。ボタンは /free へ移らず同じポップアップを開く（#215）', () => {
+    const free = render(result(5, 6, 5));
+    expect(free).toContain('次は、今の持ち方が');
+    expect(free).toContain('無料で受け取る →');
+    expect(free).not.toContain('href="/free"');
     premium.value = true;
-    expect(render(result(5, 6, 5))).not.toContain('href="/free"');
+    const paid = render(result(5, 6, 5));
+    expect(paid).not.toContain('無料で受け取る →');
+    expect(paid).not.toContain('href="/free"');
+  });
+
+  it('ポップアップは結果を先に見せる：最初の描画では出ていない（5秒後に出る）', () => {
+    expect(render(result(5, 6, 5))).not.toContain('data-testid="free-signup-modal"');
+  });
+
+  it('ポップアップは有料の結果には出さない（コンポーネントごと別）', () => {
+    premium.value = true;
+    expect(render(result(5, 6, 5))).not.toContain('メールで受け取る');
   });
 
   it('有料：7段階・モデル配分・採用ボタンのまま', () => {

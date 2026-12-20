@@ -14,6 +14,7 @@ import { buildPfSaveInput, savePfWithSnapshot } from '../lib/diagnosisDb';
 import { useAuth } from '../contexts/AuthContext';
 import { browserInputStorage, loadPfHoldings, savePfHoldings } from '../lib/simulator/localInputs';
 import { useIsPremium } from '../hooks/useIsPremium';
+import { loadAnswersFromStorage, levelFromAnswers } from '../lib/riskAnswersStorage';
 import { tierView } from '../logic/riskTiers';
 import { PfAssessmentBadge, PfResultView } from '../components/pf/PfResultView';
 import { SEOHead } from '../components/seo/SEOHead';
@@ -67,8 +68,11 @@ export default function PfDiagnosisSimplePage() {
   // 初期読み込み: リスク診断スコア + 市場データ
   useEffect(() => {
     async function init() {
-      // リスク診断スコアを読み込み
-      if (user) {
+      // リスク診断スコアを読み込み。未ログインは、この端末に残した /risk の回答から出す（FI_project #215）
+      if (!user) {
+        const level = levelFromAnswers(loadAnswersFromStorage());
+        if (level !== null) setAssessmentLevel(level);
+      } else {
         const latest = await loadLatestRisk(user.id);
         if (latest) {
           setAssessmentLevel(latest.final_level);
@@ -193,7 +197,9 @@ export default function PfDiagnosisSimplePage() {
 
             {/* 資産入力フォーム */}
             <p className="text-xs text-gray-500 mb-3">
-              入力はこの端末のブラウザに保存されます（別の端末・ブラウザでは引き継がれません）。
+              {user
+                ? '入力はこの端末のブラウザに保存されます（別の端末・ブラウザでは引き継がれません）。'
+                : '入力した金額は、保存も送信もしません。'}
             </p>
             <div className="space-y-6">
               {CATEGORIES.map(cat => (

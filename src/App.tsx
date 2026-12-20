@@ -55,13 +55,14 @@ function App() {
     );
   }
 
-  // /risk は認証不要（ページ内にメアドゲートあり）
-  // /ma は開発環境では認証不要（本番ではStripe連携後にゲート追加予定）
+  // /risk・/pf は認証不要（結果はその場で出す。ログインのメールは挟まない、FI_project #215）
+  // ログイン中だけ、保存・7段階・モデル配分が加わる
   if (!user) {
     return (
       <>
         <Routes>
           <Route path="/risk" element={<RiskPage />} />
+          <Route path="/pf" element={<PfDiagnosisSimplePage />} />
           <Route path="/tools" element={<ToolsHubPage />} />
           <Route path="/tools/risk" element={<RiskToleranceLPPage />} />
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
@@ -90,12 +91,13 @@ function App() {
     );
   }
 
-  // メール確認がまだの場合 → 確認を促す画面（ただし /risk, /ma は許可）
+  // メール確認がまだの場合 → 確認を促す画面（ただし公開のページと /risk・/pf は許可）
   if (!user.email_confirmed_at) {
     return (
       <>
         <Routes>
           <Route path="/risk" element={<RiskPage />} />
+          <Route path="/pf" element={<PfDiagnosisSimplePage />} />
           <Route path="/tools" element={<ToolsHubPage />} />
           <Route path="/tools/risk" element={<RiskToleranceLPPage />} />
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />

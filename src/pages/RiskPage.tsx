@@ -4,11 +4,11 @@ import Layout from '../components/Layout';
 import RiskProgressBar from '../components/risk/RiskProgressBar';
 import RiskQuestionStep from '../components/risk/RiskQuestionStep';
 import RiskSectionTransition from '../components/risk/RiskSectionTransition';
-import RiskAuthGate from '../components/risk/RiskAuthGate';
 import {
   loadAnswersFromStorage,
   clearAnswersStorage,
-} from '../components/risk/RiskAuthGate';
+  saveAnswersToStorage,
+} from '../lib/riskAnswersStorage';
 import RiskResultDisplay from '../components/risk/RiskResultDisplay';
 import NicknameModal from '../components/NicknameModal';
 import {
@@ -29,7 +29,6 @@ type Phase =
   | 'simple_only_redirect'
   | 'questions'
   | 'section_transition'
-  | 'auth_gate'
   | 'result';
 
 type PendingSave = {
@@ -150,6 +149,9 @@ export default function RiskPage() {
 
       if (user) {
         await persistResult(user.id, { res, answers: validAnswers, fromStorage: false });
+      } else {
+        // 未ログイン：結果はその場で出す（FI_project #215）。回答はこの端末にだけ残し、/pf の段階の比較に使う
+        saveAnswersToStorage(validAnswers);
       }
     },
     [user, persistResult]
@@ -183,11 +185,7 @@ export default function RiskPage() {
 
     if (nextIndex >= TOTAL_QUESTIONS) {
       const validAnswers = answers.filter((a): a is RiskAnswer => a !== null);
-      if (user) {
-        showResult(validAnswers);
-      } else {
-        setPhase('auth_gate');
-      }
+      showResult(validAnswers);
       return;
     }
 
@@ -198,7 +196,7 @@ export default function RiskPage() {
     }
 
     setQuestionIndex(nextIndex);
-  }, [questionIndex, answers, user, showResult]);
+  }, [questionIndex, answers, showResult]);
 
   const handleBack = useCallback(() => {
     if (questionIndex > 0) {
@@ -210,11 +208,6 @@ export default function RiskPage() {
   const handleSectionContinue = useCallback(() => {
     setPhase('questions');
   }, []);
-
-  const handleAuthenticated = useCallback(() => {
-    const validAnswers = answers.filter((a): a is RiskAnswer => a !== null);
-    showResult(validAnswers);
-  }, [answers, showResult]);
 
   const handleRetry = useCallback(() => {
     setQuestionIndex(0);
@@ -335,13 +328,6 @@ export default function RiskPage() {
 
         {phase === 'section_transition' && (
           <RiskSectionTransition onContinue={handleSectionContinue} />
-        )}
-
-        {phase === 'auth_gate' && (
-          <RiskAuthGate
-            answers={answers.filter((a): a is RiskAnswer => a !== null)}
-            onAuthenticated={handleAuthenticated}
-          />
         )}
 
         {phase === 'result' && result && (
