@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -14,7 +14,7 @@ import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 const PATH = '/data/endaka-beikokukabu'
 const PUBLISHED = '2026-12-19'
-const UPDATED = '2026-12-19'
+const UPDATED = '2026-12-22'
 const TITLE =
   '円高で米国株はどれだけ減った？ 1年なら為替だけで年−47〜+37ポイント。15年持つと、円建てでも元本割れは491回中0回だった（S&P500・配当込み・1971〜2026年）'
 const DESCRIPTION =
@@ -70,22 +70,6 @@ const FAQ = [
   },
 ]
 
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=endaka'
-
-function CtaButton({ label }: { label: string }) {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'endaka' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {label}
-      </Link>
-    </div>
-  )
-}
-
 const cell = 'border border-gray-300 px-3 py-2'
 
 export default function EndakaBeikokukabuPage() {
@@ -133,7 +117,10 @@ export default function EndakaBeikokukabuPage() {
               <p>為替が本当に効くのは、短く持つ人と、暴落の月です。</p>
             </section>
 
-            <CtaButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+            <p>
+              暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </p>
+            <DataRiskCta page="endaka" />
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
               <h2 className="font-bold text-blue-900 mb-2">要点</h2>
@@ -276,7 +263,7 @@ export default function EndakaBeikokukabuPage() {
                 </Link>
                 で計算しました。
               </p>
-              <CtaButton label="まだ少ししか持っていない人も。安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
+              <DataRiskCta page="endaka" />
             </section>
 
             <section className="space-y-4">

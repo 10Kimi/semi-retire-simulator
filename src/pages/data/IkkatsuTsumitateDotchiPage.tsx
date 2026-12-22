@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -15,7 +15,7 @@ import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 const PATH = '/data/ikkatsu-tsumitate-dotchi'
 const PUBLISHED = '2026-12-20'
-const UPDATED = '2026-12-20'
+const UPDATED = '2026-12-22'
 const TITLE =
   '一括と積立、どっちが勝った？ S&P500を1971年から551通りで計算：一括の勝ちは64%、でも4割は途中で2割以上目減りした（円建て・配当込み）'
 const DESCRIPTION =
@@ -72,22 +72,6 @@ const FAQ = [
     a: '円建てでは2007年6月に一括で入れた人。2009年3月に−58.4%、元本に戻ったのは2013年5月、10年後は1.80倍でした。',
   },
 ]
-
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=ikkatsu'
-
-function CtaButton({ label }: { label: string }) {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'ikkatsu' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {label}
-      </Link>
-    </div>
-  )
-}
 
 const th = 'border border-gray-300 px-3 py-2'
 const td = 'border border-gray-300 px-3 py-2'
@@ -207,7 +191,10 @@ export default function IkkatsuTsumitateDotchiPage() {
               <p>
                 分けるかどうかで、下がる怖さはあまり変わらなかった。だから先に知っておきたいのは、どこまで下がっても売らずにいられるかです。
               </p>
-              <CtaButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+              <p>
+                暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+              </p>
+              <DataRiskCta page="ikkatsu" />
             </section>
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
@@ -240,7 +227,7 @@ export default function IkkatsuTsumitateDotchiPage() {
               <p>
                 一括か分けるかより先に知っておきたいのは、自分が何%まで下がっても売らずにいられるかです。預金のままでいるかどうかも、この幅で決まります。
               </p>
-              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
+              <DataRiskCta page="ikkatsu" />
             </section>
 
             <section className="space-y-4">
@@ -306,7 +293,7 @@ export default function IkkatsuTsumitateDotchiPage() {
                 </Link>
                 にあります。
               </p>
-              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
+              <DataRiskCta page="ikkatsu" />
             </section>
 
             <section className="space-y-4">

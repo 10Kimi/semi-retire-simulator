@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -15,7 +15,7 @@ import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 const PATH = '/data/saikou-no-tsuki-nogasu'
 const PUBLISHED = '2026-12-19'
-const UPDATED = '2026-12-19'
+const UPDATED = '2026-12-22'
 const TITLE =
   '上がった月を逃すとどうなる？ 670か月のうち10か月を逃しただけで、資産は3分の1になった（S&P500・1971〜2026年・円建て・配当込み）'
 const DESCRIPTION =
@@ -75,22 +75,6 @@ const FAQ = [
     a: '長い期間を配当込み・円建てでそろえられるデータが月次のため。日次で見るとふれ幅はもっと大きく出る。',
   },
 ]
-
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=nogasu'
-
-function CtaButton({ label }: { label: string }) {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'nogasu' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {label}
-      </Link>
-    </div>
-  )
-}
 
 function DataTable({ rows, caption, head }: { rows: Row[]; caption: string; head: string }) {
   const cell = 'border border-gray-300 px-3 py-2'
@@ -167,7 +151,10 @@ export default function SaikouNoTsukiNogasuPage() {
               </p>
             </section>
 
-            <CtaButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+            <p>
+              暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </p>
+            <DataRiskCta page="nogasu" />
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
               <h2 className="font-bold text-blue-900 mb-2">要点</h2>
@@ -256,7 +243,7 @@ export default function SaikouNoTsukiNogasuPage() {
                 </Link>
                 で計算しました。
               </p>
-              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
+              <DataRiskCta page="nogasu" />
             </section>
 
             <section className="space-y-4">

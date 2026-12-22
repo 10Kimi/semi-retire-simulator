@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -54,22 +55,6 @@ const FAQ = [
     a: 'リーマンの底でやめた人は0.68倍、2026年11月まで続けた人は4.41倍でした（ドル建て・配当込み、入れたお金に対して）。',
   },
 ]
-
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=bouraku'
-
-function RiskButton({ label }: { label: string }) {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'bouraku' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {label}
-      </Link>
-    </div>
-  )
-}
 
 function DataTable() {
   const th = 'border border-gray-300 px-2 md:px-3 py-2 whitespace-nowrap'
@@ -150,7 +135,10 @@ export default function BourakuYametaTsuzuketaPage() {
                 ただ、暴落を乗り越えること自体が目的ではありません。増えたお金の約8割は、最後の約7年で生まれました。
                 <strong>複利がいちばん効く「後半」まで居続けるために、暴落を越える必要がある</strong>のです。
               </p>
-              <RiskButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+              <p>
+                最後まで続けられるかは、配分が自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）に合っているかで、大きく変わります。
+              </p>
+              <DataRiskCta page="bouraku" />
               <LazyYouTube
                 videoId="nR6I8oV0Eow"
                 title="暴落で積立をやめた人と、続けた人｜複利が効く「後半」まで続けるために"
@@ -199,13 +187,13 @@ export default function BourakuYametaTsuzuketaPage() {
                 売った人が、弱かったのではない
               </h2>
               <p>
-                持っていた配分が、その人の耐えられる幅を超えていたのです。リーマンのとき、株100%の下落は −58.4%。株6割・現金4割なら −39.8% でした。後半まで居続けられるかは、始める前の配分でかなり決まります。くわしくは
+                暴落に耐えられなかったのは、持っていた配分が、その人の<strong>リスク許容度</strong>を超えていたからです。リーマンのとき、株100%の下落は −58.4%。株6割・現金4割なら −39.8% でした。後半まで居続けられるかは、始める前の配分でかなり決まります。くわしくは
                 <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
                   株の割合ごとの、過去最悪の下落
                 </Link>
                 へ。
               </p>
-              <RiskButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+              <DataRiskCta page="bouraku" />
             </section>
 
             <section className="space-y-3">

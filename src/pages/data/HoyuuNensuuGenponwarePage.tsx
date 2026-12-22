@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -36,23 +36,6 @@ const FAQ = [
     a: '10年ではほぼ同じ。15年では一括が0%、積立が5.5%でした。積立は、終わりのころの暴落に弱いためです。',
   },
 ]
-
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=hoyuu'
-const RISK_LABEL = 'あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→'
-
-function RiskButton() {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'hoyuu' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {RISK_LABEL}
-      </Link>
-    </div>
-  )
-}
 
 const h2 = 'text-2xl md:text-3xl font-bold text-gray-800'
 const link = 'text-blue-600 underline'
@@ -96,9 +79,9 @@ export default function HoyuuNensuuGenponwarePage() {
               </p>
               <HoldYearsChart />
               <p>
-                15年持てるかどうかは、途中の暴落で売らずにいられるかどうかで決まります。自分に合う持ち方を、先に確かめておきませんか。
+                15年持てるかどうかは、途中の暴落で売らずにいられるかどうかで決まります。暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
               </p>
-              <RiskButton />
+              <DataRiskCta page="hoyuu" />
             </section>
 
             <section className="space-y-3">
@@ -151,7 +134,7 @@ export default function HoyuuNensuuGenponwarePage() {
               <p>
                 そのとおりで、これは大きく伸びた市場の結果です。日本株（日経平均）は、1989年末の高値を超えるまで約34年かかりました（2024年2月。配当を含まない株価）。15年持てば必ず負けない、という約束ではありません。だから、1つの国に頼らずに分けて持ち、続けられる配分にしておくことが大事になります。
               </p>
-              <RiskButton />
+              <DataRiskCta page="hoyuu" />
             </section>
 
             <section className="space-y-4">

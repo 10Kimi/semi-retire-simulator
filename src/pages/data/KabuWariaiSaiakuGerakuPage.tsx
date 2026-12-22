@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -15,7 +15,7 @@ import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 const PATH = '/data/kabu-wariai-saiaku-geraku'
 const PUBLISHED = '2026-12-19'
-const UPDATED = '2026-12-19'
+const UPDATED = '2026-12-22'
 const TITLE =
   '株が何割なら、リーマンで何%下がった？ 株100%は−58%、半分なら−34%、2割なら−15%（S&P500・円建て・配当込み・1971〜2026年）'
 const DESCRIPTION =
@@ -76,22 +76,6 @@ const FAQ = [
   },
 ]
 
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=wariai'
-
-function CtaButton({ label }: { label: string }) {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'wariai' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {label}
-      </Link>
-    </div>
-  )
-}
-
 const cell = 'border border-gray-300 px-3 py-2'
 
 export default function KabuWariaiSaiakuGerakuPage() {
@@ -148,7 +132,10 @@ export default function KabuWariaiSaiakuGerakuPage() {
               <p>だから先に知っておきたいのは、「何%までなら下がっても売らずにいられるか」です。</p>
             </section>
 
-            <CtaButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+            <p>
+              暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </p>
+            <DataRiskCta page="wariai" />
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
               <h2 className="font-bold text-blue-900 mb-2">要点</h2>
@@ -277,7 +264,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
                 </Link>
                 にまとめました。
               </p>
-              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
+              <DataRiskCta page="wariai" />
             </section>
 
             <section className="space-y-4">

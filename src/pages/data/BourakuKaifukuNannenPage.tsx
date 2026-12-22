@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -91,23 +91,6 @@ const FAQ = [
   },
 ]
 
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=kaifuku'
-const RISK_LABEL = 'あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→'
-
-function RiskButton({ label }: { label: string }) {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'kaifuku' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {label}
-      </Link>
-    </div>
-  )
-}
-
 const h2 = 'text-2xl md:text-3xl font-bold text-gray-800'
 const link = 'text-blue-600 underline'
 
@@ -166,7 +149,10 @@ export default function BourakuKaifukuNannenPage() {
               <p className="sr-only">
                 図の読み方：1971年から2026年11月までに、最高値から15%以上下がった谷は12回あります。いちばん深いのはリーマン・ショックの−58.4%です。
               </p>
-              <RiskButton label={RISK_LABEL} />
+              <p>
+                暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+              </p>
+              <DataRiskCta page="kaifuku" />
             </section>
 
             <section className="space-y-4">
@@ -249,7 +235,7 @@ export default function BourakuKaifukuNannenPage() {
                 </Link>
                 で見られます。
               </p>
-              <RiskButton label={RISK_LABEL} />
+              <DataRiskCta page="kaifuku" />
             </section>
 
             <section className="space-y-4">

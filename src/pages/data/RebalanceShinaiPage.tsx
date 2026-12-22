@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { track } from '@vercel/analytics'
+import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -78,22 +78,6 @@ const FAQ = [
     a: '89.8%です（2016年11月〜2026年11月、円建て・配当込み、株以外は利息0の現金）。',
   },
 ]
-
-const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=rebalance'
-
-function CtaButton({ label }: { label: string }) {
-  return (
-    <div className="text-center py-6">
-      <Link
-        to={RISK_HREF}
-        onClick={() => track('data_to_risk', { page: 'rebalance' })}
-        className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
-      >
-        {label}
-      </Link>
-    </div>
-  )
-}
 
 const th = 'border border-gray-300 px-3 py-2'
 const td = 'border border-gray-300 px-3 py-2'
@@ -237,7 +221,10 @@ export default function RebalanceShinaiPage() {
               <p>
                 リバランスは、増やすための作業ではありませんでした。暴落の日に、自分で決めた割合のままでいるための作業でした。
               </p>
-              <CtaButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+              <p>
+                暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+              </p>
+              <DataRiskCta page="rebalance" />
             </section>
 
             <section className="space-y-4">
@@ -262,7 +249,7 @@ export default function RebalanceShinaiPage() {
               <p>
                 20年で930万円ほどついていた差が、21か月で逆転しました。そのあと持ち続けられた人は、放っておいたほうが大きく増えています。分かれ目は、約4,390万円が約2,060万円になる画面を見て、売らずにいられたかどうかです。
               </p>
-              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
+              <DataRiskCta page="rebalance" />
             </section>
 
             <section className="space-y-3">
@@ -334,7 +321,7 @@ export default function RebalanceShinaiPage() {
                 </Link>
                 にまとめました。
               </p>
-              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
+              <DataRiskCta page="rebalance" />
             </section>
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
