@@ -227,7 +227,7 @@ export default function SaikouNoTsukiNogasuPage() {
                 </Link>
                 、どれだけ持てば負けなかったかは
                 <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
-                  何年持てば元本割れしなかったか
+                  15年持てば、本当に負けない？
                 </Link>
                 にまとめました。円高が重なったときの円建ての下落は
                 <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">

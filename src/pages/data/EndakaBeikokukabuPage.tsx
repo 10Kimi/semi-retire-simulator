@@ -247,7 +247,7 @@ export default function EndakaBeikokukabuPage() {
                 </Link>
                 、保有年数と元本割れは
                 <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
-                  何年持てば元本割れしなかったか
+                  15年持てば、本当に負けない？
                 </Link>
                 、暴落の最中に売って待った人は
                 <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">

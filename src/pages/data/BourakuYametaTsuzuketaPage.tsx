@@ -216,7 +216,7 @@ export default function BourakuYametaTsuzuketaPage() {
             <p>
               関連：
               <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
-                何年持てば元本割れしなかったか
+                15年持てば、本当に負けない？
               </Link>
               ／
               <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">

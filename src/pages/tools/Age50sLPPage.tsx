@@ -138,7 +138,7 @@ export default function Age50sLPPage() {
               </p>
 
               <p className="leading-loose">
-                どちらにしても、複利の効果を享受するには十分な期間です。過去のデータでは、<Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">何年持てば元本割れしなかったか</Link>を見ると、一括で15年持った人は1971年以降どの月に始めても負けていません。
+                どちらにしても、複利の効果を享受するには十分な期間です。過去のデータでは、<Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">15年持てば、本当に負けない？</Link>を見ると、一括で15年持った人は1971年以降どの月に始めても負けていません。
               </p>
 
               <div className="pt-8">
