@@ -35,6 +35,7 @@ export function FreeSignupDialog({
   showPrivacyNote = false,
 }: Props) {
   const navigate = useNavigate()
+  const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -43,10 +44,15 @@ export function FreeSignupDialog({
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (busy) return
+    if (!name.trim()) {
+      setError('呼び名を入れてください。')
+      return
+    }
     setBusy(true)
     setError('')
     try {
       const fd = new FormData(e.currentTarget)
+      fd.set('fields[name]', name.trim())
       fd.set('ml-submit', '1')
       fd.set('anticsrf', 'true')
       const res = await fetch(FREE_SIGNUP_SUBMIT_URL, { method: 'POST', body: fd })
@@ -83,6 +89,22 @@ export function FreeSignupDialog({
         </button>
         <p className="font-bold text-gray-800 pr-6">{heading}</p>
         {description && <p className="mt-2 text-sm text-gray-600 leading-relaxed">{description}</p>}
+        <label className="block mt-4 text-sm font-bold text-gray-700" htmlFor="free-signup-name">
+          呼び名
+          <span className="ml-2 text-xs font-normal text-gray-500">本名でなくても大丈夫です</span>
+        </label>
+        <input
+          id="free-signup-name"
+          name="fields[name]"
+          type="text"
+          required
+          maxLength={30}
+          autoComplete="nickname"
+          data-clarity-mask="true"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
+        />
         <label className="block mt-4 text-sm font-bold text-gray-700" htmlFor="free-signup-email">
           メールアドレス
         </label>

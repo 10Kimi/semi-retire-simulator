@@ -44,10 +44,19 @@ describe('FreeSignupDialog', () => {
     expect(html).not.toContain('診断2つと解説動画3本');
   });
 
+  it('呼び名とメールアドレスはどちらも必須', () => {
+    const html = render();
+    expect(html).toContain('本名でなくても大丈夫です');
+    for (const n of ['name', 'email']) {
+      const tag = html.match(new RegExp(`<input[^>]*name="fields\\[${n}\\]"[^>]*>`))?.[0] ?? '';
+      expect(tag).toContain('required=""');
+    }
+  });
+
   it('段階・回答・金額は登録の送信欄に入らない（隠し欄は出どころの5つだけ）', () => {
     const html = render({ source: 'risk_popup' });
     const names = [...html.matchAll(/name="(fields\[[^"]+\])"/g)].map((m) => m[1]);
     expect(names).not.toContain('fields[level]');
-    expect(names.filter((n) => n !== 'fields[email]').length).toBe(5);
+    expect(names.filter((n) => n !== 'fields[email]' && n !== 'fields[name]').length).toBe(5);
   });
 });

@@ -502,9 +502,9 @@ export default function FreeSignupPage() {
 
           <section className="px-2 text-xs text-gray-500 leading-relaxed space-y-4">
             <div>
-              <h2 className="font-bold text-gray-600 mb-1">メールアドレスの扱い</h2>
+              <h2 className="font-bold text-gray-600 mb-1">呼び名とメールアドレスの扱い</h2>
               <p>
-                メールアドレスは、メルマガの配信に使います。配信には外部のサービスを使います。いつでも配信停止できます。詳しくは
+                呼び名とメールアドレスは、メルマガの配信に使います。配信には外部のサービスを使います。いつでも配信停止できます。詳しくは
                 <a href="/privacy" className="text-blue-600 underline mx-1">
                   プライバシーポリシー
                 </a>
