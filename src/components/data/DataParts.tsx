@@ -44,13 +44,17 @@ export function DataHero({
 }
 
 /** 「先に結論」の枠。薄い青で、番号つき */
-export function Conclusion({ items }: { items: ReactNode[] }) {
+export function Conclusion({ items, slim = false }: { items: ReactNode[]; slim?: boolean }) {
   return (
-    <div className="bg-[#eaf1ff] rounded-[10px] px-4 pt-4 pb-1 mb-5 text-slate-900">
+    <div
+      className={`bg-[#eaf1ff] rounded-[10px] text-slate-900 ${slim ? 'px-5 pt-[22px] pb-[10px] mb-8' : 'px-4 pt-4 pb-1 mb-5'}`}
+    >
       <b>先に結論</b>
-      <ol className="my-2 pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
+      <ol
+        className={`pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc] ${slim ? 'mt-[14px] mb-2' : 'my-2'}`}
+      >
         {items.map((it, i) => (
-          <li key={i} className="mb-[10px] leading-[1.7]">
+          <li key={i} className={`leading-[1.7] ${slim ? 'mb-[14px]' : 'mb-[10px]'}`}>
             {it}
           </li>
         ))}
@@ -60,9 +64,11 @@ export function Conclusion({ items }: { items: ReactNode[] }) {
 }
 
 /** 章の見出し（h2）。左に青い線 */
-export function DataH2({ children }: { children: ReactNode }) {
+export function DataH2({ children, slim = false }: { children: ReactNode; slim?: boolean }) {
   return (
-    <h2 className="border-l-[6px] border-[#155dfc] pl-3 text-2xl font-bold leading-[1.45] text-slate-900 mt-[52px] mb-3">
+    <h2
+      className={`border-l-[6px] border-[#155dfc] pl-3 text-2xl font-bold leading-[1.45] text-slate-900 ${slim ? 'mt-[88px] mb-6' : 'mt-[52px] mb-3'}`}
+    >
       {children}
     </h2>
   )
@@ -84,11 +90,19 @@ export function Mark({ children }: { children: ReactNode }) {
 }
 
 /** 青い丸の箇条書き */
-export function DotList({ items, className = '' }: { items: ReactNode[]; className?: string }) {
+export function DotList({
+  items,
+  className = '',
+  slim = false,
+}: {
+  items: ReactNode[]
+  className?: string
+  slim?: boolean
+}) {
   return (
     <ul className={`list-none p-0 mb-[18px] ${className}`}>
       {items.map((it, i) => (
-        <li key={i} className="relative pl-5 mb-2 leading-[1.7]">
+        <li key={i} className={`relative pl-5 leading-[1.7] ${slim ? 'mb-[14px]' : 'mb-2'}`}>
           <span aria-hidden="true" className="absolute left-1 top-[0.72em] w-[7px] h-[7px] rounded-full bg-[#155dfc]" />
           {it}
         </li>
