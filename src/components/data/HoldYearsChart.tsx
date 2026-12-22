@@ -80,6 +80,7 @@ export default function HoldYearsChart() {
   }, [play])
 
   const row = HOLD_YEARS[years - 1][mode]
+  const paid = investedAmount(mode, years)
   const k = losersOf100(row.lossPct)
   const text = lossText(row.lossPct, k)
 
@@ -109,7 +110,7 @@ export default function HoldYearsChart() {
       className="my-6 not-prose"
       aria-label="持った年数ごとに、100人のうち何人が負けたか"
     >
-      <p className="mb-2 font-bold text-gray-800">始めた月がちがう100人のうち、負けた人</p>
+      <p className="mb-2 font-bold text-gray-800">いろいろな月に買った人を100人とすると、負けたのは何人？</p>
       <div className="flex flex-wrap gap-2 mt-1 mb-2.5">
         {toggle('lump', '1,000万円を一括')}
         {toggle('dca', '毎月3万円の積立')}
@@ -158,24 +159,37 @@ export default function HoldYearsChart() {
         <span>20年</span>
         <span>30年</span>
       </div>
-      <div className="grid grid-cols-3 gap-2 mt-3 mb-1.5 text-sm leading-normal">
-        <div className="border-t-2 border-slate-900 pt-1.5">
-          入れたお金
-          <b className="block text-[19px] whitespace-nowrap tabular-nums">
-            {man(investedAmount(mode, years))}
-          </b>
+      <p className="mt-3 mb-1 font-bold text-gray-800">
+        {mode === 'dca'
+          ? `毎月3万円、${years}年で入れた${man(paid)}は、いくらになった？`
+          : `1,000万円は、${years}年後にいくらになった？`}
+      </p>
+      <dl className="mb-2.5">
+        <div className="flex justify-between items-baseline gap-3 border-t border-gray-200 py-2 leading-normal">
+          <dt className="text-[15px]">
+            {mode === 'dca' ? 'いちばん運の悪い月に始めた人' : 'いちばん運の悪い月に買った人'}
+          </dt>
+          <dd
+            className={`m-0 text-[21px] font-extrabold whitespace-nowrap tabular-nums ${
+              row.worst < paid ? 'text-red-700' : ''
+            }`}
+          >
+            {man(row.worst)}
+          </dd>
         </div>
-        <div className="border-t-2 border-slate-900 pt-1.5">
-          いちばん悪い
-          <b className="block text-[19px] whitespace-nowrap tabular-nums">{man(row.worst)}</b>
+        <div className="flex justify-between items-baseline gap-3 border-t border-gray-200 py-2 leading-normal">
+          <dt className="text-[15px]">成績がちょうど真ん中の人</dt>
+          <dd
+            className={`m-0 text-[21px] font-extrabold whitespace-nowrap tabular-nums ${
+              row.median < paid ? 'text-red-700' : ''
+            }`}
+          >
+            {man(row.median)}
+          </dd>
         </div>
-        <div className="border-t-2 border-slate-900 pt-1.5">
-          真ん中の人
-          <b className="block text-[19px] whitespace-nowrap tabular-nums">{man(row.median)}</b>
-        </div>
-      </div>
+      </dl>
       <p className="text-sm text-slate-600 leading-relaxed">
-        赤が、入れたお金より減っていた人。始める月を1か月ずつずらして全部計算し、その割合を100人に直しました。
+        赤い丸が、入れたお金より減っていた人です。「ちょうど真ん中の人」は、全員を成績のいい順に並べたとき、真ん中に来る人です。
       </p>
       <details className="mt-2">
         <summary className="min-h-[44px] flex items-center cursor-pointer text-[15px] font-bold text-blue-600">
@@ -184,7 +198,7 @@ export default function HoldYearsChart() {
         <div className="overflow-x-auto">
           <table className="w-full text-sm border-collapse">
             <caption className="sr-only">
-              持った年数ごとの、負けた割合・いちばん悪い金額・真ん中の金額（円建て）
+              持った年数ごとの、負けた割合・いちばん運の悪い月の金額・成績がちょうど真ん中の人の金額（円建て）
             </caption>
             <thead>
               <tr className="bg-gray-100 text-left">
@@ -195,19 +209,19 @@ export default function HoldYearsChart() {
                   一括：負けた割合
                 </th>
                 <th scope="col" className="border border-gray-300 px-2 py-1.5">
-                  一括：いちばん悪い（入れたお金 1,000万円）
+                  一括：いちばん運の悪い月に買った人（入れたお金 1,000万円）
                 </th>
                 <th scope="col" className="border border-gray-300 px-2 py-1.5">
-                  一括：真ん中
+                  一括：成績がちょうど真ん中の人
                 </th>
                 <th scope="col" className="border border-gray-300 px-2 py-1.5">
                   積立：負けた割合
                 </th>
                 <th scope="col" className="border border-gray-300 px-2 py-1.5">
-                  積立：いちばん悪い
+                  積立：いちばん運の悪い月に始めた人
                 </th>
                 <th scope="col" className="border border-gray-300 px-2 py-1.5">
-                  積立：真ん中
+                  積立：成績がちょうど真ん中の人
                 </th>
               </tr>
             </thead>
