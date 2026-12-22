@@ -1,15 +1,18 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import WariaiSlider from '../../components/data/WariaiSlider'
+import EmotionWave from '../../components/data/EmotionWave'
+import ValleyMountains from '../../components/data/ValleyMountains'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
+import { WARIAI } from './kabuWariai'
 
 /**
- * データのページ6本目（FI_project #211）。
- * 数字は集客/調査/2026-12-19_株の割合ごとの最悪の下落_計算.md の計算済みの値（検査役が別に計算し直して全項目一致）。
+ * データのページ6本目（FI_project #211、作り直し #229）。
+ * 数字は集客/調査/2026-12-22_株の割合ごとのリーマンの谷_計算.md の計算済みの値（検査役が別に計算し直して全項目一致）。
  * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
  */
 
@@ -19,69 +22,31 @@ const UPDATED = '2026-12-22'
 const TITLE =
   '株が何割なら、リーマンで何%下がった？ 株100%は−58%、半分なら−34%、2割なら−15%（S&P500・円建て・配当込み・1971〜2026年）'
 const DESCRIPTION =
-  'S&P500（配当込み）と現金を使い、株の割合ごとに1971〜2026年のいちばん深い下落を円建てで計算。リーマンでは株100%が−58.4%、半分が−34.2%、2割が−15.1%。ただし前の高さに戻るまでは、どの割合でも5.8〜5.9年だった。'
-
-type Row = {
-  ratio: string
-  worst: string
-  recover: string
-  n15: string
-  n20: string
-  total: string
-}
-
-const JPY: Row[] = [
-  { ratio: '100%', worst: '−58.4%', recover: '5.9年', n15: '12回', n20: '8回', total: '157倍' },
-  { ratio: '80%', worst: '−49.8%', recover: '5.9年', n15: '8回', n20: '6回', total: '64倍' },
-  { ratio: '60%', worst: '−39.8%', recover: '5.9年', n15: '6回', n20: '5回', total: '25倍' },
-  { ratio: '50%', worst: '−34.2%', recover: '5.8年', n15: '5回', n20: '2回', total: '15倍' },
-  { ratio: '40%', worst: '−28.3%', recover: '5.8年', n15: '5回', n20: '1回', total: '8.9倍' },
-  { ratio: '20%', worst: '−15.1%', recover: '5.8年', n15: '1回', n20: '0回', total: '3.1倍' },
-]
-
-const USD: Row[] = [
-  { ratio: '100%', worst: '−49.0%', recover: '4.8年', n15: '6回', n20: '4回', total: '354倍' },
-  { ratio: '80%', worst: '−41.3%', recover: '4.4年', n15: '6回', n20: '4回', total: '118倍' },
-  { ratio: '60%', worst: '−32.6%', recover: '4.4年', n15: '4回', n20: '3回', total: '38倍' },
-  { ratio: '50%', worst: '−27.8%', recover: '4.3年', n15: '3回', n20: '3回', total: '21倍' },
-  { ratio: '40%', worst: '−22.8%', recover: '4.3年', n15: '3回', n20: '1回', total: '12倍' },
-  { ratio: '20%', worst: '−12.0%', recover: '4.3年', n15: '0回', n20: '0回', total: '3.5倍' },
-]
-
-const CRASH: { ratio: string; lehman: string; dotcom: string; corona: string }[] = [
-  { ratio: '100%', lehman: '−58.4%', dotcom: '−36.3%', corona: '−20.7%' },
-  { ratio: '80%', lehman: '−49.8%', dotcom: '−29.7%', corona: '−16.5%' },
-  { ratio: '60%', lehman: '−39.8%', dotcom: '−22.7%', corona: '−12.4%' },
-  { ratio: '50%', lehman: '−34.2%', dotcom: '−19.1%', corona: '−10.3%' },
-  { ratio: '40%', lehman: '−28.3%', dotcom: '−15.4%', corona: '−8.3%' },
-  { ratio: '20%', lehman: '−15.1%', dotcom: '−7.8%', corona: '−4.1%' },
-]
+  'S&P500（配当込み）と現金を使い、株の割合ごとに、リーマン直前の1,000万円がいくらまで減り、今いくらになったかを円建てで計算。株100%は416万円（−58.4%）、半分は658万円（−34.2%）、2割は849万円（−15.1%）まで減った。つまみで割合を動かして見られる。'
 
 const FAQ = [
   {
     q: '株の割合ごとに、リーマンで何%下がった？',
-    a: '円建ての S&P500（配当込み）と現金で、株100%は−58.4%、80%は−49.8%、60%は−39.8%、50%は−34.2%、40%は−28.3%、20%は−15.1%だった。',
+    a: '円建ての S&P500（配当込み）と現金で、株100%は−58.4%、80%は−49.8%、60%は−39.8%、50%は−34.2%、40%は−28.3%、20%は−15.1%でした。',
   },
   {
-    q: '株を減らせば、戻るのも早かった？',
-    a: 'ほとんど変わらなかった。リーマンの前の高さに戻るまで、どの割合でも5.8〜5.9年だった（円建て）。',
-  },
-  {
-    q: '株と現金が半分ずつなら、暴落は何回あった？',
-    a: '1971〜2026年で15%以上の下落は5回、20%以上は2回だった（株100%はそれぞれ12回・8回）。',
+    q: '株と現金が半分ずつなら、大きな下落は何回あった？',
+    a: '1971年からの約56年で、15%以上の下落は5回でした（株100%は12回）。',
   },
   {
     q: '債券は入れていないの？',
-    a: '入れていない。長い期間を同じ条件でそろえられる債券のデータが無いため、株以外は利息0の現金として計算した。',
+    a: '入れていません。長い期間を同じ条件でそろえられる債券のデータが無いため、株以外は利息0の現金として計算しました。',
   },
 ]
 
-const cell = 'border border-gray-300 px-3 py-2'
+const RATIOS = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0]
+const man = (n: number) => `${n.toLocaleString('ja-JP')}万円`
+
+const h2 = 'text-2xl md:text-3xl font-bold text-gray-800'
+const link = 'text-blue-600 underline'
+const cell = 'border-b border-gray-200 px-1 py-2 text-right leading-snug'
 
 export default function KabuWariaiSaiakuGerakuPage() {
-  const [currency, setCurrency] = useState<'jpy' | 'usd'>('jpy')
-  const rows = currency === 'jpy' ? JPY : USD
-
   return (
     <>
       <SEOHead title={TITLE} description={DESCRIPTION} canonical={PATH} />
@@ -106,160 +71,144 @@ export default function KabuWariaiSaiakuGerakuPage() {
           <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
             <header className="space-y-4">
               <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                株を2割に減らしても、待つ時間は100%の人と同じ5.8年だった
+                リーマン前の1,000万円。株100%で売った人は416万円、株5割で続けた人は3,237万円
               </h1>
+              <p className="text-sm text-gray-600">
+                株が何割なら、リーマンで何%下がった？ 株の割合ごとに計算（S&amp;P500と現金・円建て・配当込み）
+              </p>
               <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
             </header>
 
             <section className="space-y-4">
               <p>
-                1971年からの約56年で、いちばん深い下落はどの割合でもリーマン・ショックでした。円建ての S&amp;P500（配当込み）と現金で、株の割合ごとに見るとこうです。
+                リーマン・ショックの直前、2007年6月に<b>1,000万円</b>を持っていた人が、2人いたとします。株は、どちらも米国株（S&amp;P500）です。
               </p>
-              <ul className="list-disc pl-5 space-y-2">
-                <li>
-                  <strong>株100%</strong>：2007年6月に1,000万円だった資産が、2009年3月の底で約416万円に（<strong>−58.4%</strong>）。それでも約56年で157倍
-                </li>
-                <li>
-                  <strong>株半分</strong>：約658万円に（<strong>−34.2%</strong>）。約56年で15倍
-                </li>
-                <li>
-                  <strong>株2割</strong>：約849万円に（<strong>−15.1%</strong>）。15%以上の下落は約56年で1回だけ。それでも3.1倍
-                </li>
-              </ul>
               <p>
-                この約56年では、下落の深さは株の割合でほぼ決まっていました。ところが、リーマンの前の高さに戻るまでの年数は、株2割の人も100%の人も同じ<strong>5.8〜5.9年</strong>でした。割合が低い人ほど下がる幅は小さかった。でも、待つ時間は短くならなかったのです。
+                1人は、全部を株で持っていました。2009年3月に<b>416万円</b>まで減り、怖くなって売りました。もう1人は、株を半分、残りを現金で持っていました。658万円まで減りましたが、売らずに続け、2026年11月に<b>3,237万円</b>になっています。
               </p>
-              <p>だから先に知っておきたいのは、「何%までなら下がっても売らずにいられるか」です。</p>
-            </section>
-
-            <p>
-              暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
-            </p>
-            <DataRiskCta page="wariai" />
-
-            <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
-              <h2 className="font-bold text-blue-900 mb-2">要点</h2>
-              <ul className="list-disc pl-5 space-y-1 text-blue-900">
-                <li>リーマン（円建て）：株100% −58.4%／80% −49.8%／60% −39.8%／50% −34.2%／40% −28.3%／20% −15.1%</li>
-                <li>15%以上の下落は、株100%で12回、半分で5回、2割で1回</li>
-                <li>株以外は現金（利息0）、毎月元の割合に戻した場合。S&amp;P500・配当込み・月平均、1971年1月〜2026年11月</li>
-              </ul>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">今は株が少ない人へ</h2>
               <p>
-                現金だけなら、値下がりはしません。ただ、この計算では株2割の人でも約56年で3.1倍、半分の人で15倍になりました（円建て・配当込み、株以外は利息0の現金として）。そのあいだ、株2割の人が15%以上の下落を経験したのは1回です。
+                たくさん増える持ち方より、<b>途中で売らずにいられる持ち方</b>のほうが、多く残ることがあるのです。
               </p>
-              <p>少しでも株を持てば、下がる時期はあります。それに何%まで耐えられるかが分かれば、自分に合う割合の見当がつきます。</p>
+              <WariaiSlider />
+              <p>
+                暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+              </p>
+              <DataRiskCta page="wariai" />
             </section>
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">株の割合ごとの、過去最悪の下落</h2>
-              <div role="tablist" className="flex gap-2">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={currency === 'jpy'}
-                  onClick={() => setCurrency('jpy')}
-                  className={`px-4 py-2 rounded border text-sm font-bold ${currency === 'jpy' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300'}`}
-                >
-                  円建て
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={currency === 'usd'}
-                  onClick={() => setCurrency('usd')}
-                  className={`px-4 py-2 rounded border text-sm font-bold ${currency === 'usd' ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-gray-700 border-gray-300'}`}
-                >
-                  ドル建て
-                </button>
-              </div>
+            <section className="space-y-3">
+              <h2 className={h2}>株を減らすと、減る額は小さくなる。でも、増える額も減る</h2>
+              <p>リーマンの直前に1,000万円を持っていた場合の、全部の割合です。</p>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm md:text-base border-collapse">
-                  <caption className="sr-only">株の割合ごとの、いちばん深い下落と戻るまでの年数（{currency === 'jpy' ? '円建て' : 'ドル建て'}）</caption>
+                <table className="w-full text-sm md:text-base border-collapse tabular-nums">
+                  <caption className="sr-only">
+                    株の割合ごとの、リーマンの底（2009年3月）の金額、2026年11月の金額、15%以上の下落の回数（円建て）
+                  </caption>
                   <thead>
-                    <tr className="bg-gray-100 text-left">
-                      <th className={cell}>株の割合</th>
-                      <th className={cell}>いちばん深い下落（リーマン）</th>
-                      <th className={cell}>戻るまで</th>
-                      <th className={cell}>15%以上の下落</th>
-                      <th className={cell}>20%以上の下落</th>
-                      <th className={cell}>約56年で</th>
+                    <tr className="text-xs md:text-sm text-slate-600 align-bottom">
+                      <th scope="col" className={`${cell} text-left font-normal`}>
+                        株の
+                        <br />
+                        割合
+                      </th>
+                      <th scope="col" className={`${cell} font-normal`}>
+                        2009年3月
+                        <br />
+                        （底）
+                      </th>
+                      <th scope="col" className={`${cell} font-normal`}>
+                        2026年11月
+                        <br />
+                        （続けた人）
+                      </th>
+                      <th scope="col" className={`${cell} font-normal`}>
+                        15%以上の
+                        <br />
+                        下落の回数
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
-                    {rows.map((r) => (
-                      <tr key={r.ratio}>
-                        <td className={`${cell} font-bold`}>{r.ratio}</td>
-                        <td className={`${cell} font-bold`}>{r.worst}</td>
-                        <td className={cell}>{r.recover}</td>
-                        <td className={cell}>{r.n15}</td>
-                        <td className={cell}>{r.n20}</td>
-                        <td className={cell}>{r.total}</td>
-                      </tr>
-                    ))}
+                    {RATIOS.map((r) => {
+                      const d = WARIAI[r]
+                      return (
+                        <tr key={r} className={r === 50 ? 'bg-blue-50' : ''}>
+                          <th scope="row" className={`${cell} text-left font-bold`}>
+                            {r}%
+                          </th>
+                          <td className={cell}>{man(d.low)}</td>
+                          <td className={cell}>{man(d.now)}</td>
+                          <td className={cell}>{d.n15}回</td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
               <p className="text-sm text-gray-600">
-                S&amp;P500・{currency === 'jpy' ? '円建て' : 'ドル建て'}・配当込み・月平均、1971年1月〜2026年11月。株以外は現金（利息0）。毎月元の割合に戻した場合。
+                「回数」は、1971年1月〜2026年11月の約56年で、それまでの最高額から15%以上減った回数。
+              </p>
+              <p>
+                株2割なら、15%以上の下落は約56年で1回だけ。株100%では12回です。ただ、今の金額は1,627万円と9,054万円で、5倍以上の差がつきました。
+              </p>
+              <p>
+                416万円を見ても売らずにいられる人と、658万円が限界の人では、合う割合が違います。<b>先に決めるのは、株の割合ではなく、いくらまで減っても売らずにいられるか</b>です。
               </p>
             </section>
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">ほかの暴落では</h2>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm md:text-base border-collapse">
-                  <caption className="sr-only">株の割合ごとの、暴落ごとの下落（円建て）</caption>
-                  <thead>
-                    <tr className="bg-gray-100 text-left">
-                      <th className={cell}>株の割合</th>
-                      <th className={cell}>リーマン（2007〜2009年）</th>
-                      <th className={cell}>ドットコム（1999〜2003年）</th>
-                      <th className={cell}>コロナ（2020年）</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {CRASH.map((r) => (
-                      <tr key={r.ratio}>
-                        <td className={`${cell} font-bold`}>{r.ratio}</td>
-                        <td className={cell}>{r.lehman}</td>
-                        <td className={cell}>{r.dotcom}</td>
-                        <td className={cell}>{r.corona}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-gray-600">円建て。その期間に始まった下落のうち、いちばん深いもの。</p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">残高を何度も開いてしまうのは、ふつうの反応</h2>
+            <section className="space-y-3">
+              <h2 className={h2}>「15%以上の下落」は、感情のジェットコースター</h2>
+              <p>表のいちばん右の「回数」は、ただの数字ではありません。1回ごとに、気持ちはこう動きます。</p>
+              <EmotionWave />
               <p>
-                株100%で1,000万円が416万円になる画面を見たら、誰でも手が止まります。それは弱さではなく、割合が自分に合っていたかどうかの問題です。割合を下げるほど、約56年で増えた倍率も小さかった（円建て・配当込み、株100%で157倍、半分で15倍。現金に利息を入れていないので、割合が低いほうは実際より低く出ている）。この約56年では、伸びと下落の深さは一緒に動いていました。
+                上がると、もっと買いたくなる。下がると、もう売りたくなる。気持ちのとおりに動くと、<b>いちばん高い所で買って、いちばん安い所で売る</b>ことになります。
               </p>
               <p>
-                暴落から元に戻るまでの年数は
-                <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                  暴落から元に戻るまで何年
-                </Link>
-                、底で売った人と続けた人の差は
-                <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">
+                これは、意志が弱いからではありません。残高が大きく減れば、多くの人がこうなります。<b>長期投資をいちばん難しくしているのは、銘柄選びではなく、この感情の上下</b>です。
+              </p>
+              <h3 className="text-lg font-bold text-gray-800 pt-2">このジェットコースターに、何回乗るか</h3>
+              <p>
+                1971年からの約56年に、本当にあった上下です。線が下にあるほど、それまでの最高額から減っていた時期です。赤い点が、15%以上の下落の底です。
+              </p>
+              <ValleyMountains />
+              <p>
+                株100%の人は、4〜5年に1回、これに乗ってきました。相場の上下は、だれにも止められません。でも、<b>乗る回数と、落ちる高さは、株の割合で先に選べます</b>。それが、リスク許容度に合わせて持つ、ということです。
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className={h2}>株を減らしても、待つ時間は短くならない</h2>
+              <p>
+                意外だったのは、元の1,000万円に戻るまでの年数です。株1割の人も、株100%の人も、<b>5.8〜5.9年</b>でほとんど同じでした。
+              </p>
+              <p>
+                リーマンのときは、株を減らして小さくなったのは減る額だけで、待つ長さは変わりませんでした。だから、「6年近く、その金額を見続けても売らずにいられるか」で割合を決めておく必要があります。
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className={h2}>「じゃあ、現金を多めにしておけば安心？」</h2>
+              <p>株と現金だけでも、減る額は小さくできます。いちばん簡単な守り方です。</p>
+              <p>
+                では、全部を現金で持っていれば無傷だったのでしょうか。残高は減りません。でも、買える物は減っていました。2020年からの5年で物価は約12%上がり、<b>現金の値打ちは約11%減りました</b>。残高は変わらないので気づきにくい損です。
+              </p>
+              <p>
+                守りを厚くするほど、この「増えないお金」が大きくなります。だから、守りを現金だけに任せず、債券や金なども使って配分を作る、という考え方があります。
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className={h2}>後半まで続けられる割合を選ぶ</h2>
+              <p>
+                暴落を乗り越えること自体が、目的ではありません。増えたお金がさらに増える「複利」は、10年、20年と続けた<b>後半</b>にいちばん効きます。そこまで居続けることが目的です。416万円で売った人には、そのあとの伸びは来ませんでした。
+              </p>
+              <p>
+                積立で同じことが起きた例は
+                <Link to="/data/bouraku-yameta-tsuzuketa" className={link}>
                   暴落で積立をやめた人と続けた人
                 </Link>
-                、円高のときの見え方は
-                <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
-                  円高で米国株はどれだけ減ったか
-                </Link>
-                にまとめました。一括で入れるか分けて入れるかの勝ち負けは
-                <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
-                  一括と積立、どっちが勝った？
-                </Link>
-                で計算しています。決めた割合を一度も戻さなかった場合は
-                <Link to="/data/rebalance-shinai" className="text-blue-600 underline">
+                、決めた割合を放っておくとどうなるかは
+                <Link to="/data/rebalance-shinai" className={link}>
                   リバランスしないとどうなる？
                 </Link>
                 にまとめました。
@@ -268,7 +217,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
+              <h2 className={h2}>よくある質問</h2>
               {FAQ.map((f) => (
                 <div key={f.q}>
                   <h3 className="font-bold text-gray-800">{f.q}</h3>
@@ -280,10 +229,20 @@ export default function KabuWariaiSaiakuGerakuPage() {
             <section className="space-y-2 border-t border-gray-200 pt-6">
               <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
               <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。株以外は現金（利息0）とし、毎月の終わりに元の割合に戻した。債券・預金の利息、税・手数料は含まない。月平均なので、日々の値で見るより下落が浅く出る。期間は1971年1月〜2026年11月。過去の結果であり、将来の成績を約束するものではありません。
+                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。株以外は現金（利息0）で、毎月の終わりに元の割合に戻した。月平均なので、日々の値で見るより下落が浅く出る。預金の利息、税・手数料は含まない。2026年10・11月の配当は直前の値で延長。最近の金額は、米国株の好調と円安で大きく出ている。物価は世界銀行の消費者物価指数（年平均、2020年と2025年）。416万円の人は、売ったあと現金のままの場合。過去の結果であり、将来の成績を約束するものではありません。
               </p>
-              <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
             </section>
+
+            <p>
+              関連：
+              <Link to="/data/bouraku-kaifuku-nannen" className={link}>
+                暴落から元に戻るまで何年
+              </Link>
+              ／
+              <Link to="/data/hoyuu-nensuu-genponware" className={link}>
+                何年持てば元本割れしなかったか
+              </Link>
+            </p>
           </div>
         </article>
       </Layout>
