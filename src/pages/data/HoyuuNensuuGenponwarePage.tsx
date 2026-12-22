@@ -1,133 +1,63 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import HoldYearsChart from '../../components/data/HoldYearsChart'
+import GrowthBars from '../../components/data/GrowthBars'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 /**
- * データのページ2本目（FI_project #203）。
- * 数字は集客/調査/2026-12-17_何年持てば元本割れしなかったか_計算.md の計算済みの値。
+ * データのページ2本目（FI_project #203、作り直し #226）。
+ * 数字は集客/調査/2026-12-22_保有年数ごとの負けた割合_計算.md（検算一致）。
  * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
  */
 
 const PATH = '/data/hoyuu-nensuu-genponware'
 const PUBLISHED = '2026-12-17'
-const UPDATED = '2026-12-17'
+const UPDATED = '2026-12-22'
 const TITLE =
   '何年持てば元本割れしなかった？ S&P500 を1971年から全部の月で計算（一括・積立、円建て・ドル建て）'
 const DESCRIPTION =
-  '1971年以降、S&P500 を一括で15年持った人は、どの月に始めても元本割れしていない。ただし毎月積み立てた人は、15年でも円建てで5.5%の始め方が元本割れ（最悪0.83倍）。1〜20年の保有年数ごとに、円建て・ドル建てで計算した。'
-
-type Row = {
-  years: string
-  count: string
-  lumpLoss: string
-  lumpWorst: string
-  lumpBest: string
-  dcaLoss: string
-  dcaWorst: string
-}
-
-const JPY_ROWS: Row[] = [
-  { years: '1年', count: '659', lumpLoss: '29.7%', lumpWorst: '−50.7%（2007-12）', lumpBest: '67.0%', dcaLoss: '29.7%', dcaWorst: '0.67倍（2007-12）' },
-  { years: '3年', count: '635', lumpLoss: '24.4%', lumpWorst: '−19.6%（2006-03）', lumpBest: '54.1%', dcaLoss: '21.4%', dcaWorst: '0.56倍（2006-03）' },
-  { years: '5年', count: '611', lumpLoss: '19.0%', lumpWorst: '−8.8%（2007-06）', lumpBest: '32.5%', dcaLoss: '18.7%', dcaWorst: '0.58倍（2004-03）' },
-  { years: '10年', count: '551', lumpLoss: '8.2%', lumpWorst: '−5.4%（1999-03）', lumpBest: '21.1%', dcaLoss: '7.4%', dcaWorst: '0.61倍（1999-04）' },
-  { years: '15年', count: '491', lumpLoss: '0.0%', lumpWorst: '+1.5%（1997-12）', lumpBest: '21.0%', dcaLoss: '5.5%', dcaWorst: '0.83倍（1994-04）' },
-  { years: '20年', count: '431', lumpLoss: '0.0%', lumpWorst: '+4.8%（1991-08）', lumpBest: '15.3%', dcaLoss: '0.0%', dcaWorst: '1.15倍（1989-04）' },
-]
-
-const USD_ROWS: Row[] = [
-  { years: '1年', count: '659', lumpLoss: '20.3%', lumpWorst: '−40.9%（2008-03）', lumpBest: '60.2%', dcaLoss: '22.0%', dcaWorst: '0.72倍（2007-12）' },
-  { years: '3年', count: '635', lumpLoss: '13.4%', lumpWorst: '−15.1%（2000-03）', lumpBest: '32.5%', dcaLoss: '11.2%', dcaWorst: '0.63倍（2006-04）' },
-  { years: '5年', count: '611', lumpLoss: '9.5%', lumpWorst: '−5.8%（2004-03）', lumpBest: '29.7%', dcaLoss: '7.4%', dcaWorst: '0.65倍（2004-04）' },
-  { years: '10年', count: '551', lumpLoss: '4.2%', lumpWorst: '−3.5%（1999-03）', lumpBest: '19.3%', dcaLoss: '2.2%', dcaWorst: '0.71倍（1999-04）' },
-  { years: '15年', count: '491', lumpLoss: '0.0%', lumpWorst: '+3.8%（2000-09）', lumpBest: '19.3%', dcaLoss: '0.4%', dcaWorst: '0.93倍（1994-04）' },
-  { years: '20年', count: '431', lumpLoss: '0.0%', lumpWorst: '+5.1%（2000-03）', lumpBest: '17.9%', dcaLoss: '0.0%', dcaWorst: '1.40倍（1989-04）' },
-]
+  '1971年以降の S&P500（円建て・配当込み）を、全部の月から始めて計算。1,000万円を一括で15年持つと、100人のうち負けた人は0人。毎月3万円の積立は15年でも5〜6人が負け、0人になるのは18年から。持つ年数を動かして見られる。'
 
 const FAQ = [
   {
-    q: '何年持てば元本割れしない？',
-    a: '1971年以降の S&P500 では、一括で15年持った人は全員が元本割れしていません。次も同じになるとは限りません。',
+    q: 'S&P500 は何年持てば元本割れしない？',
+    a: '1971年以降の円建て・配当込みでは、一括は15年以上、毎月の積立は18年以上で、元本割れした始め方が0でした。これからもそうなるとは限りません。',
   },
   {
-    q: '積立と一括、どちらが元本割れしにくい？',
-    a: '15年では一括が 0%、積立は円建てで 5.5% が元本割れでした。20年ではどちらも 0% です。',
+    q: '10年持って負けた割合は？',
+    a: '一括で8.2%、積立で7.4%でした（551通り）。',
   },
   {
-    q: '円建てとドル建てで違う？',
-    a: '円建ての方が元本割れの割合が高く出ます（為替の動きが加わるため）。15年以上では、どちらも一括は 0% です。',
+    q: '積立と一括、どちらが負けにくい？',
+    a: '10年ではほぼ同じ。15年では一括が0%、積立が5.5%でした。積立は、終わりのころの暴落に弱いためです。',
   },
 ]
 
 const RISK_HREF = '/risk?utm_source=data&utm_medium=page&utm_content=hoyuu'
-const FREE_HREF = '/free?utm_source=data&utm_medium=page&utm_content=hoyuu'
+const RISK_LABEL = 'あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→'
 
-function CtaButton({
-  to,
-  event,
-  label,
-}: {
-  to: string
-  event: 'data_to_risk' | 'data_to_free'
-  label: string
-}) {
+function RiskButton() {
   return (
     <div className="text-center py-6">
       <Link
-        to={to}
-        onClick={() => track(event, { page: 'hoyuu' })}
+        to={RISK_HREF}
+        onClick={() => track('data_to_risk', { page: 'hoyuu' })}
         className="inline-block bg-blue-600 hover:bg-blue-700 text-white text-base md:text-lg font-bold px-8 py-4 rounded-lg transition-colors"
       >
-        {label}
+        {RISK_LABEL}
       </Link>
     </div>
   )
 }
 
-function DataTable({ rows, caption }: { rows: Row[]; caption: string }) {
-  const th = 'border border-gray-300 px-3 py-2'
-  const td = 'border border-gray-300 px-3 py-2'
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={th}>持った年数</th>
-            <th className={th}>始めた月の数</th>
-            <th className={th}>一括：元本割れした割合</th>
-            <th className={th}>一括：いちばん悪かった年率（始めた月）</th>
-            <th className={th}>一括：いちばん良かった年率</th>
-            <th className={th}>積立：元本割れした割合</th>
-            <th className={th}>積立：いちばん悪かった倍率（始めた月）</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.years}>
-              <td className={td}>{r.years}</td>
-              <td className={td}>{r.count}</td>
-              <td className={`${td} font-bold`}>{r.lumpLoss}</td>
-              <td className={td}>{r.lumpWorst}</td>
-              <td className={td}>{r.lumpBest}</td>
-              <td className={`${td} font-bold`}>{r.dcaLoss}</td>
-              <td className={td}>{r.dcaWorst}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
+const h2 = 'text-2xl md:text-3xl font-bold text-gray-800'
+const link = 'text-blue-600 underline'
 
 export default function HoyuuNensuuGenponwarePage() {
-  const [tab, setTab] = useState<'jpy' | 'usd'>('jpy')
-
   return (
     <>
       <SEOHead title={TITLE} description={DESCRIPTION} canonical={PATH} />
@@ -154,128 +84,78 @@ export default function HoyuuNensuuGenponwarePage() {
               <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
                 15年持った人は、どの月に始めても負けていない
               </h1>
+              <p className="text-sm text-gray-600">
+                何年持てば元本割れしなかった？ S&amp;P500 を1971年から全部の月で計算（円建て・配当込み）
+              </p>
               <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
             </header>
 
             <section className="space-y-4">
               <p>
-                1971年以降、S&amp;P500 を一括で買って<strong> 15年 </strong>
-                持った人は、どの月に始めても元本割れしていません（配当込み、円建て・ドル建てとも）。いちばん運が悪い月に始めた人でも、年率
-                +1.5%（円建て）でした。
+                1,000万円をまとめて買った場合、1年後には<b>100人のうち30人</b>が負けていました。10年では8人。そして15年持つと、<b>0人</b>になりました。いつ始めたかの運は、持つ年数が長いほど小さくなっていたのです。
               </p>
+              <HoldYearsChart />
               <p>
-                ところが、<strong>毎月積み立てた人の中には、15年続けても負けた人がいます</strong>
-                。1994年に始めて2009年に15年を迎えた人は、入れたお金の
-                <strong> 0.83倍 </strong>
-                でした。負けたのは、積立の終わりのころにリーマン・ショックが来た人です。
+                15年持てるかどうかは、途中の暴落で売らずにいられるかどうかで決まります。自分に合う持ち方を、先に確かめておきませんか。
               </p>
-              <p>
-                1年だけで見ると、円建てでは10回に3回は元本割れしています。残高を何度も開いてしまうのは、あなたが弱いからではありません。短い期間で見れば、負けるのがふつうなのです。
-              </p>
-            </section>
-
-            <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
-              <h2 className="font-bold text-blue-900 mb-2">要点</h2>
-              <ul className="list-disc pl-5 space-y-1 text-blue-900">
-                <li>一括で15年・20年持った人：元本割れ 0%（491通り・431通りの始め方すべて）</li>
-                <li>積立は15年でも円建てで 5.5% の始め方が元本割れ。20年では 0%</li>
-                <li>同じ期間を預金（利息0）で積み立てた人は、ずっと 1.00倍</li>
-                <li>46歳なら15年後は61歳、51歳なら66歳。15年は、今からでも取れる人が多い長さです</li>
-              </ul>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                保有年数ごとの元本割れ
-              </h2>
-              <div role="tablist" className="flex gap-2">
-                <button
-                  role="tab"
-                  aria-selected={tab === 'jpy'}
-                  onClick={() => setTab('jpy')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'jpy' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  円建て
-                </button>
-                <button
-                  role="tab"
-                  aria-selected={tab === 'usd'}
-                  onClick={() => setTab('usd')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'usd' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  ドル建て
-                </button>
-              </div>
-              {tab === 'jpy' ? (
-                <DataTable rows={JPY_ROWS} caption="保有年数ごとの元本割れ（円建て）" />
-              ) : (
-                <DataTable rows={USD_ROWS} caption="保有年数ごとの元本割れ（ドル建て）" />
-              )}
-              <p className="text-sm text-gray-600">
-                1971年1月〜2026年11月の毎月を始めの月にして計算（1年なら659通り、20年なら431通り）。積立は毎月同じ額を積み立てた場合の、入れたお金の合計に対する残高。
-              </p>
-              <CtaButton
-                to={RISK_HREF}
-                event="data_to_risk"
-                label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→"
-              />
+              <RiskButton />
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                15年持てなかった人に何があったか
-              </h2>
+              <h2 className={h2}>積立は、15年でもまだ負けた人がいた</h2>
               <p>
-                15年のあいだに、ほぼ必ず大きな暴落が1回は来ます。持ち続けられなかった理由は、たいてい暴落の日に売ったことです。過去4回の暴落でやめた人と続けた人の差は、
-                <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">
+                1,000万円をまとめて買った人は、15年で負けが0になりました。ところが<b>毎月の積立では、15年でも100人のうち5〜6人が負けています</b>。0になったのは18年からです。
+              </p>
+              <p>
+                いちばん悪かったのは、1994年4月に始めた人。15年で入れた540万円が、<b>449万円</b>になりました。終わりのころに、リーマン・ショックが来たからです。積立は、終わりに近いほど入れたお金が多くなるので、そこで暴落が来ると大きく減ります。
+              </p>
+              <p>だから、使う時期が近づいたら配分をどう変えるかを、先に決めておく必要があります。</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className={h2}>増えるのは、後半だった</h2>
+              <p>毎月3万円を積み立てた人の、真ん中の金額です。</p>
+              <GrowthBars />
+              <p>
+                最初の10年で増えたのは281万円。ところが30年では4,237万円です。<b>負けなくなるのが15年から18年。大きく増えるのは、その先</b>でした。複利がいちばん効く「後半」まで居続けることに、意味があります。
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className={h2}>どの15年にも、暴落は来ていた</h2>
+              <p>
+                1971年からの約56年で、15%以上の下落は12回。およそ4〜5年に1回です。暴落に一度もあわずに済んだ15年は、<b>1つもありません</b>。負けが0人になった「15年持った人」も、全員が暴落の中を通っています。
+              </p>
+              <p>
+                続けるのがいちばん難しくなるのは、その暴落の最中です。やめた人と続けた人の差は
+                <Link to="/data/bouraku-yameta-tsuzuketa" className={link}>
                   暴落で積立をやめた人と続けた人
+                </Link>
+                、戻るまでの年数は
+                <Link to="/data/bouraku-kaifuku-nannen" className={link}>
+                  暴落から元に戻るまで何年
                 </Link>
                 にまとめました。
               </p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">「積立なら安全」ではない</h2>
+              <h2 className={h2}>「50代からでは遅い？」</h2>
               <p>
-                積立は買う時期を分けるぶん、高値で全部を買うことは避けられます。ただ、積み立てた最後のころに暴落が来ると、入れたお金がいちばん多い時期に下がります。円建てで15年の積立がいちばん悪かったのは、1994年に始めて2009年に終わった人で、0.83倍でした。同じことは『JUST
-                KEEP
-                BUYING』（ニック・マジューリ）も、分けて入れる方法は一括より7割ほどの期間で劣ると書いています。
+                51歳なら、15年後は66歳、20年後は71歳です。遅いかどうかを決めるのは、年齢ではありません。<b>15年使わないお金が、いくらあるか</b>です。だから、すぐ使うお金と、15年以上使わないお金を先に分けておきます。
               </p>
-              <p>
-                だから積立の人ほど、「終わりが近づいたころに暴落が来たらどうするか」を先に決めておく必要があります。使う時期が近づいたら配分をどう変えるか、暴落の日に何をするか。それを決めておくのが、続けられる設計です。
-              </p>
-              <CtaButton
-                to={FREE_HREF}
-                event="data_to_free"
-                label="暴落でも売らずに済む配分と、暴落の日のルールの決め方を、無料の解説動画3本で（売り込み・電話はありません）→"
-              />
             </section>
 
-            <p>
-              関連：
-              <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                暴落から元に戻るまで何年
-              </Link>
-              ／
-              <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
-                上がった月を逃すとどうなるか
-              </Link>
-              ／
-              <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
-                円高で米国株はどれだけ減ったか
-              </Link>
-              ／
-              <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                株の割合ごとの過去最悪の下落
-              </Link>
-              ／
-              <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
-                一括と積立、どっちが勝った？
-              </Link>
-            </p>
+            <section className="space-y-3">
+              <h2 className={h2}>「アメリカ株だからでは？」</h2>
+              <p>
+                そのとおりで、これは大きく伸びた市場の結果です。日本株（日経平均）は、1989年末の高値を超えるまで約34年かかりました（2024年2月。配当を含まない株価）。15年持てば必ず負けない、という約束ではありません。だから、1つの国に頼らずに分けて持ち、続けられる配分にしておくことが大事になります。
+              </p>
+              <RiskButton />
+            </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
+              <h2 className={h2}>よくある質問</h2>
               {FAQ.map((f) => (
                 <div key={f.q}>
                   <h3 className="font-bold text-gray-800">{f.q}</h3>
@@ -287,10 +167,20 @@ export default function HoyuuNensuuGenponwarePage() {
             <section className="space-y-2 border-t border-gray-200 pt-6">
               <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
               <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績を約束するものではありません。
+                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。1971年1月〜2026年11月で、始める月を1か月ずつずらした（1年なら659通り、15年なら491通り、30年なら311通り）。期間が重なっているので、別々の結果がこの数だけあるわけではない。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績を約束するものではありません。
               </p>
-              <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
             </section>
+
+            <p>
+              関連：
+              <Link to="/data/kabu-wariai-saiaku-geraku" className={link}>
+                株の割合ごとの過去最悪の下落
+              </Link>
+              ／
+              <Link to="/data/ikkatsu-tsumitate-dotchi" className={link}>
+                一括と積立、どっちが勝った？
+              </Link>
+            </p>
           </div>
         </article>
       </Layout>
