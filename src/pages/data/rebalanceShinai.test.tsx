@@ -65,6 +65,12 @@ describe('8本目のページの HTML（prerender に入るもの）', () => {
     }
     for (const s of ['95%', '88%', '83%', '68%', '56%']) expect(html).toContain(`>${s}<`)
   })
+  it('取り崩しの話を外し、資産形成中の話と明記', () => {
+    expect(html.split('下がったところで売ることにもなる').length - 1).toBe(0)
+    expect(
+      html.split('このページは、働きながら増やしている間（資産形成中）の話です。退職後に取り崩していく時期は、考え方が別なので、ここでは扱いません。').length - 1,
+    ).toBe(1)
+  })
   it('前の版の表・節（タブ・ドル建て・倍率の表）が無い', () => {
     expect(html).not.toContain('role="tablist"')
     expect(html).not.toContain('ドル建て')
