@@ -6,7 +6,7 @@ vi.mock('../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }))
 
-import { DataRiskCta, RISK_CTA_LINE1, RISK_CTA_LINE2, RISK_CTA_NOTE } from './DataRiskCta'
+import { DataRiskCta, RISK_CTA_QUESTION, RISK_CTA_LINE1, RISK_CTA_LINE2, RISK_CTA_NOTE } from './DataRiskCta'
 import BourakuYametaTsuzuketa from './BourakuYametaTsuzuketaPage'
 import HoyuuNensuuGenponware from './HoyuuNensuuGenponwarePage'
 import BourakuKaifukuNannen from './BourakuKaifukuNannenPage'
@@ -33,23 +33,25 @@ function render(el: React.ReactElement) {
 }
 
 describe('診断ボタン（DataRiskCta）', () => {
-  it('文は2行と「無料・登録なし」。行き先と utm はページごと', () => {
+  it('問いの文はボタンの外、ボタンの中は2行。行き先と utm はページごと', () => {
     const html = render(<DataRiskCta page="wariai" />)
-    expect(html).toContain(RISK_CTA_LINE1)
-    expect(html).toContain(RISK_CTA_LINE2)
+    expect(html).toContain(RISK_CTA_QUESTION)
+    expect(RISK_CTA_QUESTION).toBe('あなたの配分は、暴落に耐えられますか？')
+    expect(RISK_CTA_LINE1).toBe('あなたのリスク許容度を')
+    expect(RISK_CTA_LINE2).toBe('診断してみる（5分）→')
+    expect(RISK_CTA_NOTE).toBe('無料・登録なし')
+    const a = html.slice(html.indexOf('<a '), html.indexOf('</a>'))
+    expect(a).toContain(RISK_CTA_LINE1)
+    expect(a).toContain(RISK_CTA_LINE2)
+    expect(a).not.toContain(RISK_CTA_QUESTION)
+    expect(a.split('whitespace-nowrap').length - 1).toBe(2)
     expect(html).toContain(RISK_CTA_NOTE)
-    expect(RISK_CTA_LINE1).toBe('あなたの配分は、暴落に耐えられますか？')
-    expect(RISK_CTA_LINE2).toBe('まず、あなたのリスク許容度を5分で診断 →')
     expect(html).toContain('href="/risk?utm_source=data&amp;utm_medium=page&amp;utm_content=wariai"')
   })
 
-  it('375px で3行以内：各行が全角20字以内（本文の幅 343px − 横の余白 40px ≒ 303px、1行は16px で18字）', () => {
-    // ボタンは px-5（20px×2）。1行目は text-sm(14px)、2行目は text-base(16px)。
-    // 303px ÷ 16px ≒ 18字。2行目は 22字なので折り返して2行、1行目は19字で14px なら 21字に入る。
-    // 合計は最大 1 + 2 = 3行。
-    const inner = 375 - 16 * 2 - 20 * 2
-    expect(RISK_CTA_LINE1.length * 14).toBeLessThanOrEqual(inner)
-    expect(Math.ceil((RISK_CTA_LINE2.length * 16) / inner)).toBeLessThanOrEqual(2)
+  it('320px でもはみ出さない：長い方の行を 16px で並べても、ボタンの内側（320 − 本文の余白32 − ボタンの余白40）に収まる', () => {
+    const inner = 320 - 16 * 2 - 20 * 2
+    expect(Math.max(RISK_CTA_LINE1.length, RISK_CTA_LINE2.length) * 16).toBeLessThanOrEqual(inner)
   })
 })
 
@@ -57,15 +59,16 @@ describe.each(PAGES)('データのページ %s', (page, make) => {
   const html = render(make())
 
   it('最初のボタンより前に「リスク許容度」がある', () => {
-    const first = html.indexOf(RISK_CTA_LINE1)
+    const first = html.indexOf(RISK_CTA_QUESTION)
     expect(first).toBeGreaterThan(0)
     expect(html.slice(0, first)).toContain('リスク許容度')
   })
 
   it('ボタンはページの utm と同じ page で、全部同じ文', () => {
     expect(html).toContain(`utm_content=${page}`)
-    const n = html.split(RISK_CTA_LINE1).length - 1
+    const n = html.split(RISK_CTA_QUESTION).length - 1
     expect(n).toBeGreaterThanOrEqual(2)
+    expect(html.split(RISK_CTA_LINE1).length - 1).toBe(n)
     expect(html.split(RISK_CTA_LINE2).length - 1).toBe(n)
     expect(html.split(RISK_CTA_NOTE).length - 1).toBe(n)
   })
@@ -74,5 +77,6 @@ describe.each(PAGES)('データのページ %s', (page, make) => {
     expect(html).not.toContain('安定・バランス・成長のどれか')
     expect(html).not.toContain('自分はどれかを5分で')
     expect(html).not.toContain('耐えられる幅')
+    expect(html).not.toContain('まず、あなたのリスク許容度を5分で診断')
   })
 })
