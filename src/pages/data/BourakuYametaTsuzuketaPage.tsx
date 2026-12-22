@@ -3,6 +3,7 @@ import { track } from '@vercel/analytics'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import LazyYouTube from '../../components/seo/LazyYouTube'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
@@ -150,6 +151,13 @@ export default function BourakuYametaTsuzuketaPage() {
                 <strong>複利がいちばん効く「後半」まで居続けるために、暴落を越える必要がある</strong>のです。
               </p>
               <RiskButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
+              <LazyYouTube
+                videoId="nR6I8oV0Eow"
+                title="暴落で積立をやめた人と、続けた人｜複利が効く「後半」まで続けるために"
+                durationLabel="2分"
+                posterText="暴落を乗り越えるのは、複利が効く「後半」まで、続けるため"
+                onPlay={() => track('data_video_play', { page: 'bouraku' })}
+              />
             </section>
 
             <section className="space-y-4">
