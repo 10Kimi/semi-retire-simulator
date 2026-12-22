@@ -276,7 +276,11 @@ export default function BourakuKaifukuNannenPage() {
                 <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
                   一括と積立、どっちが勝った？
                 </Link>
-                で計算しました。
+                で計算しました。割合を一度も戻さなかった人の下落は
+                <Link to="/data/rebalance-shinai" className="text-blue-600 underline">
+                  リバランスしないとどうなる？
+                </Link>
+                にあります。
               </p>
             </section>
 

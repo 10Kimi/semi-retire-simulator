@@ -300,7 +300,11 @@ export default function IkkatsuTsumitateDotchiPage() {
                 <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">
                   暴落で積立をやめた人と続けた人
                 </Link>
-                にまとめました。
+                にまとめました。入れたあと、株の割合を一度も戻さなかった人の結果は
+                <Link to="/data/rebalance-shinai" className="text-blue-600 underline">
+                  リバランスしないとどうなる？
+                </Link>
+                にあります。
               </p>
               <CtaButton label="耐えられる下落の幅を5分で確かめる（無料・登録なし）→" />
             </section>

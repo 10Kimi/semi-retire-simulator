@@ -271,7 +271,11 @@ export default function KabuWariaiSaiakuGerakuPage() {
                 <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
                   一括と積立、どっちが勝った？
                 </Link>
-                で計算しています。
+                で計算しています。決めた割合を一度も戻さなかった場合は
+                <Link to="/data/rebalance-shinai" className="text-blue-600 underline">
+                  リバランスしないとどうなる？
+                </Link>
+                にまとめました。
               </p>
               <CtaButton label="耐えられる下落の幅を5分で確かめる（無料・登録なし）→" />
             </section>
