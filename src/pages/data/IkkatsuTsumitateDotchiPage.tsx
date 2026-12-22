@@ -207,7 +207,7 @@ export default function IkkatsuTsumitateDotchiPage() {
               <p>
                 分けるかどうかで、下がる怖さはあまり変わらなかった。だから先に知っておきたいのは、どこまで下がっても売らずにいられるかです。
               </p>
-              <CtaButton label="あなたが耐えられる下落の幅は何%か。5分で診断する（無料・登録なし）→" />
+              <CtaButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
             </section>
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
@@ -240,7 +240,7 @@ export default function IkkatsuTsumitateDotchiPage() {
               <p>
                 一括か分けるかより先に知っておきたいのは、自分が何%まで下がっても売らずにいられるかです。預金のままでいるかどうかも、この幅で決まります。
               </p>
-              <CtaButton label="あなたが耐えられる下落の幅を5分で確かめる（無料・登録なし）→" />
+              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
             </section>
 
             <section className="space-y-4">
@@ -306,7 +306,7 @@ export default function IkkatsuTsumitateDotchiPage() {
                 </Link>
                 にあります。
               </p>
-              <CtaButton label="耐えられる下落の幅を5分で確かめる（無料・登録なし）→" />
+              <CtaButton label="安定・バランス・成長、自分はどれかを5分で確かめる（無料・登録なし）→" />
             </section>
 
             <section className="space-y-4">
