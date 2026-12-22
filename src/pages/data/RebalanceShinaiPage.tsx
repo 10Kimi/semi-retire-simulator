@@ -1,15 +1,20 @@
-import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
+import TwoBars from '../../components/data/TwoBars'
+import { useMovie } from '../../components/data/useMovie'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
+import { HOLD, YEARLY, LAST, crashAt, man, monthLabel } from './rebalanceShinai'
 
 /**
- * データのページ8本目（FI_project #221）。
- * 数字は集客/調査/2026-12-22_リバランスをしなかったら_計算.md の計算済みの値。
+ * データのページ8本目（FI_project #221 → 作り直し #230）。ほかのデータのページの見た目と書き方のモデル。
+ * 見本は 集客/下書き/データのページ8_見本.html（文・数字・色・図の動きは見本のとおり）。
+ * 数字は 集客/調査/2026-12-22_10年前に株6割で始めた人_計算.md と 2026-12-22_リバランスをしなかったら_計算.md の計算済みの値。
  * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
  */
 
@@ -17,160 +22,132 @@ const PATH = '/data/rebalance-shinai'
 const PUBLISHED = '2026-12-22'
 const UPDATED = '2026-12-22'
 const TITLE =
-  'リバランスしないとどうなる？ 株6割で始めて20年放置すると株は88%に。リーマンの下落は−37.5%が−53.1%になった（S&P500・円建て・1971〜2026年）'
+  'リバランスって本当に必要？しないとどうなるかを計算：放置は約900万円多く増えたが、暴落で減る額は2倍近く（S&P500・円建て・配当込み・1971〜2026年）'
 const DESCRIPTION =
-  '株6割で始めて一度も戻さなかった場合を、1971年から始める月をずらして全部計算した。株の割合は10年で79.4%、20年で88.3%（真ん中の値）。20年の間の最悪の下落は、放置−53.4%、年1回戻すと−38.5%。円建て・ドル建て。'
-
-type NowRow = { start: string; share: string; hold: string; yearly: string }
-
-const NOW_ROWS: NowRow[] = [
-  { start: '2023年11月（3年前）', share: '73.3%', hold: '1.50倍', yearly: '1.46倍' },
-  { start: '2021年11月（5年前）', share: '78.0%', hold: '1.82倍', yearly: '1.71倍' },
-  { start: '2016年11月（10年前）', share: '89.8%', hold: '3.92倍', yearly: '3.04倍' },
-  { start: '2011年11月（15年前）', share: '96.0%', hold: '10.02倍', yearly: '5.79倍' },
-]
-
-type LehmanRow = { item: string; hold: string; yearly: string }
-
-const LEHMAN_ROWS: LehmanRow[] = [
-  { item: 'リーマン直前（2007年6月）の資産', hold: '約4,390万円', yearly: '約3,460万円' },
-  { item: 'そのときの株の割合', hold: '90.9%', yearly: '60%' },
-  { item: '底（2009年3月）の資産', hold: '約2,060万円', yearly: '約2,160万円' },
-  { item: '下落', hold: '−53.1%', yearly: '−37.5%' },
-  { item: '10年後（2017年6月）の資産', hold: '約7,570万円', yearly: '約5,330万円' },
-]
-
-type Row = { start: string; way: string; share: string; medFinal: string; medDraw: string; worstDraw: string }
-
-const JPY_ROWS: Row[] = [
-  { start: '80%', way: '放置', share: '95.3%', medFinal: '4.24倍', medDraw: '−48.1%', worstDraw: '−56.5%' },
-  { start: '80%', way: '年1回戻す', share: '—', medFinal: '3.92倍', medDraw: '−45.2%', worstDraw: '−49.0%' },
-  { start: '60%', way: '放置', share: '88.3%', medFinal: '3.43倍', medDraw: '−37.8%', worstDraw: '−53.4%' },
-  { start: '60%', way: '年1回戻す', share: '—', medFinal: '2.95倍', medDraw: '−34.6%', worstDraw: '−38.5%' },
-  { start: '50%', way: '放置', share: '83.5%', medFinal: '3.02倍', medDraw: '−32.2%', worstDraw: '−51.3%' },
-  { start: '50%', way: '年1回戻す', share: '—', medFinal: '2.52倍', medDraw: '−29.2%', worstDraw: '−32.8%' },
-]
-
-const USD_ROWS: Row[] = [
-  { start: '80%', way: '放置', share: '96.9%', medFinal: '6.46倍', medDraw: '−40.8%', worstDraw: '−47.5%' },
-  { start: '80%', way: '年1回戻す', share: '—', medFinal: '5.44倍', medDraw: '−34.5%', worstDraw: '−40.6%' },
-  { start: '60%', way: '放置', share: '92.2%', medFinal: '5.10倍', medDraw: '−34.4%', worstDraw: '−45.2%' },
-  { start: '60%', way: '年1回戻す', share: '—', medFinal: '3.73倍', medDraw: '−26.9%', worstDraw: '−31.6%' },
-  { start: '50%', way: '放置', share: '88.7%', medFinal: '4.42倍', medDraw: '−29.9%', worstDraw: '−43.5%' },
-  { start: '50%', way: '年1回戻す', share: '—', medFinal: '3.04倍', medDraw: '−22.8%', worstDraw: '−26.8%' },
-]
+  '10年前に株6割で始めた2人の比較。リバランスしないAさんは3,920万円、年1回のBさんは3,035万円。でも、リーマン級の暴落で減る額はAさん約2,060万円、Bさん約1,060万円。20年431通りの計算とあわせて、株と現金だけの場合の結果を示す。'
 
 const FAQ = [
   {
     q: 'リバランスしないとどうなる？',
-    a: '株6割で始めて放置すると、株の割合は10年後に79.4%、20年後に88.3%になりました（真ん中の値、S&P500・円建て・配当込み、1971〜2026年）。いちばん深い下落も、戻した場合より深くなりました。',
+    a: '株6割で始めて何もしないと、株の割合は10年後に79.4%、20年後に88.3%になりました（始める月をずらして全部計算した真ん中の値。10年は551通り、20年は431通り）。2016年11月に始めた場合は、株が大きく伸びたので、10年で89.8%です。',
   },
   {
-    q: 'リバランスをすると、お金は増えた？',
-    a: '増えなかったことが多いです。20年後の倍率は、95.4%の始め方で放置のほうが上でした。下落は、99.1%の始め方で年1回戻したほうが浅く済みました。',
+    q: 'リバランスをすると、お金は増える？',
+    a: '増えないことが多いです。20年後の金額は、95.4%の始め方で、何もしないほうが上でした。そのかわり、99.1%の始め方で、年1回戻したほうが、いちばん減ったときの下落は浅くなりました。',
   },
   {
-    q: '年1回と半年に1回、どちらが下落が浅かった？',
-    a: 'ほとんど同じでした。いちばん深い下落の真ん中の値は、年1回−34.6%、半年に1回−35.7%（株6割・20年・円建て）。',
-  },
-  {
-    q: '10年前に株6割で始めて放っておいたら、今は何割？',
-    a: '89.8%です（2016年11月〜2026年11月、円建て・配当込み、株以外は利息0の現金）。',
+    q: '年1回と半年に1回、どちらがいい？',
+    a: '株と現金だけの場合は、ほとんど同じでした。それまでの最高額からいちばん減ったときの下落は、真ん中の値で年1回が−34.6%、半年に1回が−35.7%です（株6割・20年）。債券や金なども持っている場合は、ポートフォリオの構成によって変わります。',
   },
 ]
 
-const th = 'border border-gray-300 px-3 py-2'
-const td = 'border border-gray-300 px-3 py-2'
+/** 1万円あたりの高さ（px）。Aさんの10年後 3,920万円が棒の枠（270px）に収まる */
+const SCALE = 226 / 3920
 
-function NowTable() {
+/** 20年放置したあとの株の割合（始めの割合ごと、真ん中の値、431通り）。棒の長さは見本の幅（%） */
+const SHARE_ROWS = [
+  { label: '株8割で始めた人', pct: 95, width: 79.8 },
+  { label: '株6割で始めた人', pct: 88, width: 73.9 },
+  { label: '株5割で始めた人', pct: 83, width: 69.7 },
+  { label: '株3割で始めた人', pct: 68, width: 57.1 },
+  { label: '株2割で始めた人', pct: 56, width: 47.0 },
+]
+
+const link = 'text-[#155dfc] underline'
+const P = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
+  <p className={`mb-4 ${className}`}>{children}</p>
+)
+const S = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
+  <p className={`mb-4 text-sm leading-[1.7] text-[#5b6675] ${className}`}>{children}</p>
+)
+
+const replayButton =
+  'w-full min-h-12 px-[18px] rounded-3xl border border-slate-400 bg-white text-base font-bold leading-[1.3] text-slate-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-slate-900'
+
+function Legend({ left }: { left: string }) {
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">株6割で始めて2026年11月まで一度も戻さなかった人の、今の株の割合（円建て）</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={th}>始めた月</th>
-            <th className={th}>今の株の割合（一度も戻していない）</th>
-            <th className={th}>倍率（放置）</th>
-            <th className={th}>倍率（年1回戻す）</th>
-          </tr>
-        </thead>
-        <tbody>
-          {NOW_ROWS.map((r) => (
-            <tr key={r.start}>
-              <td className={td}>{r.start}</td>
-              <td className={`${td} font-bold`}>{r.share}</td>
-              <td className={td}>{r.hold}</td>
-              <td className={td}>{r.yearly}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="flex justify-between items-baseline font-extrabold text-[22px]">
+      <span>{left}</span>
+      <small className="text-sm font-bold text-[#5b6675]">青＝株　灰色＝現金</small>
     </div>
   )
 }
 
-function LehmanTable() {
+/** 図1：2016年11月〜2026年11月の121か月を約8秒で */
+function GrowthFigure() {
+  const { p, play, ref } = useMovie<HTMLDivElement>(8000)
+  const n = Math.floor(p * LAST)
+  const a = HOLD[n]
+  const b = YEARLY[n]
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">1987年6月に1,000万円で始めた人の、リーマンの前後（円建て）</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={th}></th>
-            <th className={th}>一度も戻さなかった人</th>
-            <th className={th}>年に1回6割に戻した人</th>
-          </tr>
-        </thead>
-        <tbody>
-          {LEHMAN_ROWS.map((r) => (
-            <tr key={r.item}>
-              <td className={td}>{r.item}</td>
-              <td className={`${td} font-bold`}>{r.hold}</td>
-              <td className={td}>{r.yearly}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <figure className="mt-7 mb-2" aria-label="2016年11月から2026年11月までの、2人の株と現金の金額">
+      <Legend left={monthLabel(n)} />
+      <div ref={ref}>
+        <TwoBars
+          scale={SCALE}
+          people={[
+            { name: 'Aさん', how: 'リバランスなし', stock: a[0], cash: a[1] },
+            { name: 'Bさん', how: '年1回リバランス', stock: b[0], cash: b[1] },
+          ]}
+        />
+      </div>
+      <button type="button" className={replayButton} onClick={play}>
+        10年前から、もう一度見る
+      </button>
+      <p className="sr-only">
+        図の代わりの文：2016年11月に株600万円・現金400万円（株6割）で始めた2人の、10年間の資産。リバランスをしなかったAさんは、2026年11月に株3,520万円・現金400万円で合計3,920万円（株90%）。年1回6割に戻したBさんは、株1,821万円・現金1,214万円で合計3,035万円（株60%）。
+      </p>
+    </figure>
   )
 }
 
-function DataTable({ rows, caption }: { rows: Row[]; caption: string }) {
+/** 図2：暴落の前で少し止まってから、株だけが58.42%下がる。減った額が赤で増える */
+function CrashFigure() {
+  const { p, play, ref } = useMovie<HTMLDivElement>(3400)
+  const c = crashAt(p)
+  const loss = (x: (typeof c.people)[number]): [string, string] | undefined =>
+    x.loss > 0 ? [`−${man(x.loss)}`, `（−${x.lossPct}%）`] : undefined
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={th}>始めの株の割合</th>
-            <th className={th}>やり方</th>
-            <th className={th}>20年後の株の割合</th>
-            <th className={th}>20年後の倍率（真ん中）</th>
-            <th className={th}>いちばん深い下落（真ん中）</th>
-            <th className={th}>いちばん深い下落（最悪）</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={`${r.start}${r.way}`}>
-              <td className={td}>{r.start}</td>
-              <td className={`${td} whitespace-nowrap`}>{r.way}</td>
-              <td className={`${td} font-bold`}>{r.share}</td>
-              <td className={td}>{r.medFinal}</td>
-              <td className={td}>{r.medDraw}</td>
-              <td className={`${td} font-bold`}>{r.worstDraw}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <figure className="mt-7 mb-2" aria-label="リーマン・ショック級の暴落が来たときの、2人の株と現金の金額">
+      <Legend left={c.phase} />
+      <div ref={ref}>
+        <TwoBars
+          scale={SCALE}
+          showLoss
+          people={[
+            {
+              name: 'Aさん',
+              how: 'リバランスなし',
+              stock: c.people[0].stock,
+              cash: c.people[0].cash,
+              total: c.people[0].total,
+              loss: loss(c.people[0]),
+            },
+            {
+              name: 'Bさん',
+              how: '年1回リバランス',
+              stock: c.people[1].stock,
+              cash: c.people[1].cash,
+              total: c.people[1].total,
+              loss: loss(c.people[1]),
+            },
+          ]}
+        />
+      </div>
+      <button type="button" className={replayButton} onClick={play}>
+        暴落を、もう一度見る
+      </button>
+      <p className="sr-only">
+        図の代わりの文：リーマン・ショックと同じ暴落（株だけが58.42%下落、現金は減らない）が来ると、Aさんは3,920万円が1,864万円になり、約2,060万円（−52%）減る。Bさんは3,035万円が1,971万円になり、約1,060万円（−35%）減る。
+      </p>
+    </figure>
   )
 }
+
+const th = 'py-[10px] px-1 border-b border-slate-200 text-right leading-[1.5] align-top'
+const td = `${th} font-bold`
 
 export default function RebalanceShinaiPage() {
-  const [tab, setTab] = useState<'jpy' | 'usd'>('jpy')
-
   return (
     <>
       <SEOHead title={TITLE} description={DESCRIPTION} canonical={PATH} />
@@ -187,174 +164,308 @@ export default function RebalanceShinaiPage() {
       <JsonLd
         data={breadcrumbListSchema([
           { name: 'ツール', path: '/tools' },
-          { name: 'リバランスしないとどうなる？' },
+          { name: 'リバランスって本当に必要？' },
         ])}
       />
       <Layout>
-        <article className="bg-white pt-12 md:pt-20 pb-12 md:pb-20">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
-            <header className="space-y-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                株6割のつもりが、20年で9割近くになっていた
-              </h1>
-              <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
-            </header>
+        <article className="bg-white pb-12 md:pb-20 overflow-x-clip text-slate-900 text-[17px] leading-[1.8]">
+          <DataHero
+            lead="リバランスって、"
+            question="本当に必要？"
+            sub="増えた株を、そのまま放っておくとどうなるか"
+            note="S&P500と現金・円建て・配当込みで計算"
+          />
+          <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-7">
+            <P>
+              増えた株を売って、元の割合に戻す。それがリバランスです。でも、<b>増えているものを、わざわざ売る必要があるのか</b>
+              。売ったあとに、もっと上がることもあります。
+            </P>
+            <P>株が増えてきた人にも、これから増やしていく人にも関わる質問です。</P>
+            <Conclusion
+              items={[
+                <>
+                  資産額だけを見るなら、リバランスを一切しないで、<b>放っておいたほうが増えることが多い</b>
+                </>,
+                <>
+                  ただし、リーマン・ショック級の暴落が来たときに減る額は、リバランスする場合と比べて<b>2倍近く</b>
+                  になった（10年前に始めた人の計算）
+                </>,
+                <>
+                  狼狽売り（怖くなって、あわてて売ること）を避けるには、暴落のたびに<b>相当な精神的なタフさ</b>が求められる
+                </>,
+                <>
+                  <Mark>あなたが、その落ち方に耐えられるか</Mark>が一番のポイント。特に、退職が近い人ほど、ここが大事
+                </>,
+              ]}
+            />
 
-            <section className="space-y-4">
-              <p>
-                自分では「株は6割」のつもり。でも、それは始めた日の数字ではありませんか。1971年からの
-                S&amp;P500（配当込み・円建て）と現金で、株6割で始めて一度も戻さなかった場合を、始める月をずらして全部計算しました。
-              </p>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>
-                  <strong>10年放っておくと、株は79%に</strong>（551通りの真ん中の値）。20年で88%、30年で95%
-                </li>
-                <li>
-                  <strong>1987年6月に1,000万円で始めて一度も戻さなかった人は、リーマンの直前に株が9割</strong>
-                  。約4,390万円が約2,060万円になりました（−53.1%）。年に1回6割に戻した人は、約3,460万円が約2,160万円（−37.5%）
-                </li>
-                <li>
-                  <strong>ただし、増えた額は放っておいた人のほうが多かった</strong>
-                  。20年後の倍率は、95.4%の始め方で放置が上でした
-                </li>
-              </ul>
-              <p>
-                リバランスは、増やすための作業ではありませんでした。暴落の日に、自分で決めた割合のままでいるための作業でした。
-              </p>
-              <p>
-                暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
-              </p>
-              <DataRiskCta page="rebalance" />
-            </section>
+            <DataH2>1. 資産額だけを見るなら、放っておいたほうが増えることが多い</DataH2>
+            <P>
+              10年前の2016年11月に、同じ<b>1,000万円</b>で始めた、AさんとBさんで比べます。2人とも、米国株（S&amp;P500）に600万円、現金に400万円。株は<b>6割</b>です。
+            </P>
+            <DotList
+              items={[
+                <>
+                  <b>Aさん</b>：リバランスを<b>一切しない</b>
+                </>,
+                <>
+                  <b>Bさん</b>：<b>年に1回</b>リバランスして、株を6割に戻す
+                </>,
+              ]}
+            />
+            <GrowthFigure />
+            <P>10年後の資産額は、こうなりました。</P>
+            <DotList
+              items={[
+                <>
+                  Aさん（リバランスなし）：<b>3,920万円</b>
+                </>,
+                <>
+                  Bさん（年1回）：<b>3,035万円</b>
+                </>,
+              ]}
+            />
+            <P>リバランスをしなかったAさんのほうが、約900万円多く増えています。</P>
+            <P>
+              この10年だけの話ではありません。20年続けた場合を、始める月を変えて431通り計算すると、
+              <Mark>95.4%で、リバランスをしないほうが増えていました</Mark>。
+            </P>
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                10年前に株6割で始めた人は、今、株が約9割
-              </h2>
-              <p>
-                割合のずれは、続けてきた人にだけ起きることです。過去の真ん中の値では、10年で79%でした。2016年11月からの10年は株が大きく伸びたので、89.8%まで動いています。
-              </p>
-              <NowTable />
-              <p className="text-sm text-gray-600">
-                円建て・配当込み、2026年11月まで。割合が大きく動いた人ほど、資産も増えていました。
-              </p>
-            </section>
+            <DataH2>2. ただし、暴落が来たときに減る額は2倍近くになった</DataH2>
+            <P>
+              Aさんは、10年で株の割合が<b>60%から90%</b>に上がっています。株だけが増えたからです。Bさんは、60%のままです。
+            </P>
+            <P>もしこの状態で、リーマン・ショックと同じ暴落（株が58.4%下落）が来たら、どうなるでしょうか。</P>
+            <CrashFigure />
+            <S>株だけが58.4%下がり、現金は減らないとした仮の計算です。次の暴落の予想ではありません。</S>
+            <DotList
+              items={[
+                <>
+                  Aさん：<b>約2,060万円</b>減る
+                </>,
+                <>
+                  Bさん：<b>約1,060万円</b>減る
+                </>,
+              ]}
+            />
+            <P>
+              残った額は、あまり変わりません。違うのは、<Mark>落ちた大きさ</Mark>です。
+            </P>
+            <P>理由は、暴落の日に持っていた株の額が違うからです。</P>
+            <DotList
+              items={[
+                <>
+                  Aさん：3,920万円のうち、株が<b>3,520万円</b>
+                </>,
+                <>
+                  Bさん：3,035万円のうち、株は<b>1,821万円</b>。残りの1,214万円は現金なので、減らない
+                </>,
+              ]}
+            />
+            <S>
+              いつもここまで差がつくわけではありません。この10年は株が大きく伸びたので、割合のずれも大きくなりました。20年続けた431通りでは、いちばん減ったときの下落は、真ん中の値でリバランスなし−37.8%、年1回−34.6%です。
+            </S>
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                リーマンの直前に、割合はどうなっていたか（1,000万円で始めた場合）
-              </h2>
-              <p>1987年6月に、株600万円・現金400万円で始めた人です（円建て・配当込み）。</p>
-              <LehmanTable />
-              <p>
-                20年で930万円ほどついていた差が、21か月で逆転しました。そのあと持ち続けられた人は、放っておいたほうが大きく増えています。分かれ目は、約4,390万円が約2,060万円になる画面を見て、売らずにいられたかどうかです。
-              </p>
-              <DataRiskCta page="rebalance" />
-            </section>
+            <DataH2>3. 売らずに耐えるには、相当なタフさがいる</DataH2>
+            <P>
+              Aさんは、10年かけて増えた2,920万円のうち、<b>約7割</b>を失います。リーマン・ショックと同じ速さなら、2年足らずの出来事です。
+            </P>
+            <P>そのとき、「これ以上減る前に売ってしまおう」と思わずにいられるでしょうか。</P>
+            <P>
+              実際のリーマン・ショックで見てみます。AさんとBさんが、その20年前の1987年6月に、同じ1,000万円（株6割）で始めていたら、こうなりました。
+            </P>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-[15px] tabular-nums">
+                <caption className="sr-only">1987年6月に1,000万円（株6割）で始めた2人の、リーマンの前後（円建て）</caption>
+                <thead>
+                  <tr>
+                    <th className={`${th} !text-left`} scope="col"></th>
+                    <th className={th} scope="col">
+                      Aさん
+                      <br />
+                      リバランスなし
+                    </th>
+                    <th className={th} scope="col">
+                      Bさん
+                      <br />
+                      年1回
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th className={`${th} !text-left`} scope="row">
+                      2007年6月
+                      <br />
+                      （下落の前）
+                    </th>
+                    <td className={td}>
+                      4,392万円
+                      <br />
+                      株91%
+                    </td>
+                    <td className={td}>
+                      3,460万円
+                      <br />
+                      株60%
+                    </td>
+                  </tr>
+                  <tr className="bg-[#eaf1ff]">
+                    <th className={`${th} !text-left`} scope="row">
+                      2009年3月
+                      <br />
+                      （底）
+                    </th>
+                    <td className={td}>
+                      2,060万円
+                      <br />
+                      −53.1%
+                    </td>
+                    <td className={td}>
+                      2,164万円
+                      <br />
+                      −37.5%
+                    </td>
+                  </tr>
+                  <tr>
+                    <th className={`${th} !text-left`} scope="row">
+                      2017年6月
+                      <br />
+                      （10年後）
+                    </th>
+                    <td className={td}>7,566万円</td>
+                    <td className={td}>5,326万円</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <DotList
+              className="mt-4"
+              items={[
+                'Aさんが売らずに耐えたら：10年後には、またBさんを上回った',
+                'Aさんが途中で怖くなって売ったら：そのあとの回復を受け取れない',
+              ]}
+            />
+            <P>
+              つまり、「放っておいたほうが増える」というのは、<Mark>暴落のたびに売らずにいられた人だけの話</Mark>です。
+            </P>
 
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                株は半分だけ、と決めた人にも起きていた
-              </h2>
-              <p>
-                株を半分にして始め、一度も戻さなかった人の、20年の間のいちばん深い下落は、最悪の始め方で−51.3%でした。8割で始めて年に1回戻した人の最悪（−49.0%）より、深い下落です（円建て・配当込み、431通り）。
-              </p>
-              <p>
-                今は現金が多く、株が2割、3割という人でも、過去には同じことが起きていました。20年放置したあとの株の割合は、2割で始めて56%、3割で始めて68%（真ん中の値）。慎重に始めた人の割合も、決めた日のままではありませんでした。
-              </p>
-              <p>
-                先に「何%の下落までなら売らずにいられるか」が分かっていれば、始める割合にも、あとで戻す割合にも、自分の基準ができます。
-              </p>
-            </section>
+            <DataH2>4. 退職が近い人ほど、立ち直る時間が足りない</DataH2>
+            <P>同じ落ち方でも、50代で受けるのと30代で受けるのとでは、重さが違います。</P>
+            <DotList
+              items={[
+                <>
+                  <b>待つ時間</b>：リーマン・ショックのときは、元の額に戻るまで約6年かかった。55歳で受けたら、戻るのは61歳
+                </>,
+                <>
+                  <b>働いて埋める時間</b>：年100万円ずつ積み立てて埋めるなら、Aさんの2,060万円は約21年分、Bさんの1,060万円は約11年分
+                </>,
+                <>
+                  <b>退職したあと</b>：生活費のために、下がったところで売ることにもなる
+                </>,
+              ]}
+            />
+            <P>
+              残りの時間が短い人は、大きく落ちてから取り返すより、<Mark>落ちる前に、落ち方を小さくしておく</Mark>
+              ほうが大事になります。年1回のリバランスは、そのための方法の1つです。
+            </P>
+            <S>
+              「約6年」は、2007年6月の額に戻るまで（円建て・配当込み、株だけの人も株6割の人もほぼ同じ）。「何年分」は、そのあとの値上がりを入れない単純な割り算。
+            </S>
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                始めの割合ごとの、放置と戻した場合（20年）
-              </h2>
-              <div role="tablist" className="flex gap-2">
-                <button
-                  role="tab"
-                  aria-selected={tab === 'jpy'}
-                  onClick={() => setTab('jpy')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'jpy' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  円建て
-                </button>
-                <button
-                  role="tab"
-                  aria-selected={tab === 'usd'}
-                  onClick={() => setTab('usd')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'usd' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  ドル建て
-                </button>
-              </div>
-              {tab === 'jpy' ? (
-                <DataTable rows={JPY_ROWS} caption="始めの株の割合ごとの、放置と年1回戻した場合（円建て・20年）" />
-              ) : (
-                <DataTable rows={USD_ROWS} caption="始めの株の割合ごとの、放置と年1回戻した場合（ドル建て・20年）" />
-              )}
-              <p className="text-sm text-gray-600">
-                S&amp;P500・配当込み・月平均、株以外は利息0の現金。始めの月 1971年1月〜2006年11月の431通り。
-              </p>
-            </section>
+            <DataH2>あなたは、その落ち方に耐えられるか</DataH2>
+            <P>
+              暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<b>リスク許容度</b>
+              （どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </P>
+            <P>
+              最初は合っていた配分でも、<Mark>放っておくと、知らないうちに超えてしまう</Mark>ことがあります。
+            </P>
+            <DataRiskCta page="rebalance" />
 
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                年1回と半年に1回では、ほとんど変わらなかった
-              </h2>
-              <p>
-                株6割で始めた20年では、いちばん深い下落の真ん中の値が年1回−34.6%、半年に1回−35.7%。20年後の倍率はどちらも2.95倍でした（円建て）。差がついたのは、回数ではなく、戻したか一度も戻さなかったかです。
-              </p>
-              <p>
-                株の割合ごとの過去最悪の下落は
-                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株の割合ごとの過去最悪の下落
-                </Link>
-                、底でやめた人と続けた人の差は
-                <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">
-                  暴落で積立をやめた人と続けた人
-                </Link>
-                、入れ方の違いは
-                <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
-                  一括と積立、どっちが勝った？
-                </Link>
-                にまとめました。
-              </p>
-              <DataRiskCta page="rebalance" />
-            </section>
-
-            <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
-              <h2 className="font-bold text-blue-900 mb-2">要点</h2>
-              <ul className="list-disc pl-5 space-y-1 text-blue-900">
-                <li>株6割で始めて放置した人の株の割合（真ん中の値）：10年後79.4%、20年後88.3%、30年後95.0%</li>
-                <li>20年の間のいちばん深い下落（最悪の始め方）：放置−53.4%、年1回戻す−38.5%、半年に1回戻す−39.2%</li>
-                <li>20年後の倍率（真ん中の値）：放置3.43倍、年1回2.95倍、半年に1回2.95倍</li>
-                <li>S&amp;P500・円建て・配当込み・月平均、株以外は利息0の現金、1971年1月〜2026年11月</li>
-              </ul>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <h3 className="font-bold text-gray-800">{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
+            <DataH2>株が少ない人も、放っておくと増えていく</DataH2>
+            <P>
+              「自分は株が少ないから関係ない」とは言えません。20年間リバランスを一切しなかったとき、株の割合はここまで上がりました。
+            </P>
+            <div className="mb-3">
+              {SHARE_ROWS.map((r) => (
+                <p key={r.label} className="mb-3 leading-[1.5]">
+                  <b>{r.label}</b>
+                  <span className="flex items-center gap-2 mt-[2px]">
+                    <i
+                      aria-hidden="true"
+                      className="flex-none h-5 rounded-r bg-[#155dfc]"
+                      style={{ width: `${r.width}%` }}
+                    />
+                    <em className="not-italic font-extrabold">{r.pct}%</em>
+                  </span>
+                </p>
               ))}
-            </section>
+            </div>
+            <S>1971年1月から2006年11月まで、始める月を1か月ずつずらして全部計算した（431通り）、真ん中の値。</S>
 
-            <section className="space-y-2 border-t border-gray-200 pt-6">
-              <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
-              <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。株以外は利息0の現金とした。利息があれば、放置したときの株の割合はこれより低くなる。税・手数料は含まない（課税の口座で売って戻すと税がかかる）。月平均なので、日々の値で見るより下落が浅く出る。
-                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
+            <DataH2>リバランスは、増やすためではなく、続けるためにする</DataH2>
+            <P>
+              増えたお金がさらに増える「複利」は、10年、20年と続けた後半にいちばん効きます。だから、長く続けるなら、順番はこうなります。
+            </P>
+            <ol className="mb-[18px] pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
+              <li className="mb-2 leading-[1.7]">
+                リバランスで、<b>落ち方を小さくしておく</b>
+              </li>
+              <li className="mb-2 leading-[1.7]">
+                感情のダメージが小さくなり、<b>暴落でも売らずにいやすくなる</b>
+              </li>
+              <li className="mb-2 leading-[1.7]">
+                <b>複利がいちばん効く後半まで</b>、続けやすくなる
+              </li>
+            </ol>
+            <P>
+              そのかわり、増える額は減ります。それは、<Mark>途中で降りないための費用</Mark>だと考えると、分かりやすいと思います。
+            </P>
+
+            <DataH2>株と現金だけなら、年に1回で足りた</DataH2>
+            <P>「年1回」と「半年に1回」を比べても、結果はほとんど同じでした。頻繁にやる必要はありません。</P>
+            <P>
+              ただし、これは<b>株と現金だけで持っている場合</b>の結果です。債券や金なども持っているなら、値動きの組み合わせが変わるので、
+              <Mark>ちょうどいい間隔はポートフォリオの構成によって変わります</Mark>。
+            </P>
+            <P>戻し方は2つです。</P>
+            <DotList
+              items={[
+                '増えた株を売って、現金に移す（課税される口座では、利益に税金がかかる）',
+                '売らずに、毎月の積立を減った側に寄せる',
+              ]}
+            />
+            <P>あわせて読む</P>
+            <DotList
+              items={[
+                <Link key="a" to="/data/kabu-wariai-saiaku-geraku" className={link}>
                   株の割合ごとの過去最悪の下落
-                </Link>
-                のページは毎月戻した場合なので、数字が少し違う。期間は1971年1月〜2026年11月。過去の結果であり、将来の成績を約束するものではありません。特定の割合や商品を勧めるものではありません。
-              </p>
-              <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
-            </section>
+                </Link>,
+                <Link key="b" to="/data/bouraku-yameta-tsuzuketa" className={link}>
+                  暴落で積立をやめた人と続けた人
+                </Link>,
+              ]}
+            />
+            <DataRiskCta page="rebalance" />
+
+            <h2 className="border-l-[6px] border-[#155dfc] pl-3 text-2xl font-bold leading-[1.45] mt-[52px] mb-3">
+              よくある質問
+            </h2>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-[17px] font-bold mt-[22px] mb-1">{f.q}</h3>
+                <P>{f.a}</P>
+              </div>
+            ))}
+
+            <h2 className="border-l-[6px] border-[#155dfc] pl-3 text-2xl font-bold leading-[1.45] mt-[52px] mb-3">
+              計算の前提
+            </h2>
+            <S>
+              S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。株以外は利息0の現金。利息があれば、株の割合はこれより低くなる。税・手数料は含まない。月平均なので、日々の値で見るより下落が浅く出る。「リーマン級」は2007年6月から2009年3月の円建ての下落（−58.4%）を、今の株の金額に掛けたもの。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績を約束するものではありません。特定の割合や商品を勧めるものではありません。
+            </S>
+            <S>更新日：{UPDATED}</S>
           </div>
         </article>
       </Layout>

@@ -289,7 +289,7 @@ export default function IkkatsuTsumitateDotchiPage() {
                 </Link>
                 にまとめました。入れたあと、株の割合を一度も戻さなかった人の結果は
                 <Link to="/data/rebalance-shinai" className="text-blue-600 underline">
-                  リバランスしないとどうなる？
+                  リバランスって本当に必要？
                 </Link>
                 にあります。
               </p>

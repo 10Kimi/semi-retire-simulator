@@ -209,7 +209,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
                 </Link>
                 、決めた割合を放っておくとどうなるかは
                 <Link to="/data/rebalance-shinai" className={link}>
-                  リバランスしないとどうなる？
+                  リバランスって本当に必要？
                 </Link>
                 にまとめました。
               </p>
