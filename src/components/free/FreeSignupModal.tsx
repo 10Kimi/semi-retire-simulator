@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import { trackLead } from '../../lib/metaPixel'
 import { FREE_SIGNUP_SUBMIT_URL } from '../../lib/freeSignup'
@@ -119,9 +119,9 @@ export function FreeSignupDialog({
         {showPrivacyNote && (
           <p className="mt-3 text-xs text-gray-500 leading-relaxed">
             いつでも配信停止できます。
-            <Link to="/privacy" className="text-blue-600 underline mx-1">
+            <a href="/privacy" className="text-blue-600 underline mx-1">
               プライバシーポリシー
-            </Link>
+            </a>
           </p>
         )}
       </form>

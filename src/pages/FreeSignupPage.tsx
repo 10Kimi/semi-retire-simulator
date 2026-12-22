@@ -1,5 +1,4 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
 import {
@@ -506,9 +505,9 @@ export default function FreeSignupPage() {
               <h2 className="font-bold text-gray-600 mb-1">メールアドレスの扱い</h2>
               <p>
                 メールアドレスは、メルマガの配信に使います。配信には外部のサービスを使います。いつでも配信停止できます。詳しくは
-                <Link to="/privacy" className="text-blue-600 underline mx-1">
+                <a href="/privacy" className="text-blue-600 underline mx-1">
                   プライバシーポリシー
-                </Link>
+                </a>
                 をご覧ください。
               </p>
             </div>

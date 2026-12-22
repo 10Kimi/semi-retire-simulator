@@ -17,9 +17,9 @@ export default function Footer() {
           <span className="text-gray-300" aria-hidden="true">
             ·
           </span>
-          <Link to="/privacy" className="hover:text-gray-900 hover:underline">
+          <a href="/privacy" className="hover:text-gray-900 hover:underline">
             プライバシーポリシー
-          </Link>
+          </a>
           <span className="text-gray-300" aria-hidden="true">
             ·
           </span>
