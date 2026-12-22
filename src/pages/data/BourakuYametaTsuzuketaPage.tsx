@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import Layout from '../../components/Layout'
@@ -8,52 +7,50 @@ import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 /**
- * データのページ1本目（FI_project #202）。
- * 数字は集客/調査/2026-12-16_暴落でやめた人と続けた人_計算.md の計算済みの値。
- * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
+ * データのページ1本目（FI_project #202、第2版 #223）。
+ * 数字は集客/調査/2026-12-22_同じ月に始めてやめた人と続けた人_計算.md（検算一致）。
+ * ブラウザでは計算しない。全員が2000年1月に始め、毎月3万円、円建て・配当込み。
  */
 
 const PATH = '/data/bouraku-yameta-tsuzuketa'
 const PUBLISHED = '2026-12-17'
-const UPDATED = '2026-12-17'
-const TITLE = '暴落で積立をやめた人と続けた人 ― リーマン・ショックで6.5倍の差（S&P500・過去4回）'
+const UPDATED = '2026-12-22'
+const TITLE = '暴落で積立をやめた人と続けた人 ― 27年で205万円と8,558万円の差（S&P500・円建て）'
 const DESCRIPTION =
-  '2007年10月の高値から毎月積み立てた人は、リーマンの底で売ると0.68倍、続けると4.41倍。ドットコム・リーマン・コロナ・2022年の過去4回を、ドル建て・円建てで計算した。'
+  '2000年1月から毎月3万円を S&P500 に積み立てた人。リーマンの底でやめると333万円が205万円、乗り越えて続けると969万円が8,558万円。ドットコム・リーマン・コロナの底でやめた人と比べた（円建て・配当込み）。'
 
 type Row = {
   name: string
-  drop: string
-  back: string
-  quit: string
-  keep: string
+  period: string
+  paid: string
+  result: string
+  ratio: string
+  bold?: boolean
 }
 
-const USD_ROWS: Row[] = [
-  { name: 'ドットコム（2000年）', drop: '−41.6%', back: '6.2年', quit: '0.77倍', keep: '5.85倍' },
-  { name: 'リーマン（2008年）', drop: '−49.0%', back: '4.8年', quit: '0.68倍', keep: '4.41倍' },
-  { name: 'コロナ（2020年）', drop: '−18.9%', back: '0.5年', quit: '0.91倍', keep: '1.68倍' },
-  { name: '2022年', drop: '−19.3%', back: '2.0年', quit: '0.90倍', keep: '1.49倍' },
-]
-
-const JPY_ROWS: Row[] = [
-  { name: 'ドットコム（2000年）', drop: '−36.3%', back: '6.6年', quit: '0.74倍', keep: '8.90倍' },
-  { name: 'リーマン（2008年）', drop: '−58.4%', back: '5.9年', quit: '0.61倍', keep: '7.10倍' },
-  { name: 'コロナ（2020年）', drop: '−20.7%', back: '0.5年', quit: '0.90倍', keep: '2.09倍' },
-  { name: '2022年', drop: '−7.5%', back: '0.8年', quit: '0.95倍', keep: '1.55倍' },
+const ROWS: Row[] = [
+  { name: 'ドットコムの底でやめた人', period: '約3年', paid: '114万円', result: '85万円', ratio: '0.75倍' },
+  { name: 'リーマンの底でやめた人', period: '約9年', paid: '333万円', result: '205万円', ratio: '0.61倍' },
+  { name: 'コロナの底でやめた人', period: '約20年', paid: '729万円', result: '1,783万円', ratio: '2.45倍' },
+  { name: '全部乗り越えた人', period: '約27年', paid: '969万円', result: '8,558万円', ratio: '8.83倍', bold: true },
 ]
 
 const FAQ = [
   {
+    q: '暴落のとき、積立をやめた人はどうなった？',
+    a: '2000年1月に始めた場合、ドットコムの底では0.75倍、リーマンの底では0.61倍で終わりました。コロナの底では2.45倍でしたが、続けた人は8.83倍です。',
+  },
+  {
     q: '暴落はあと何年で戻る？',
-    a: '過去4回では 0.5〜6.2年（ドル建て、月平均）でした。次がどうなるかは分かりません。',
+    a: '円建ての S&P500 では、ドットコム6.6年、リーマン5.9年、コロナ0.5年でした。次がどうなるかは分かりません。',
   },
   {
-    q: '暴落のとき積立はやめるべき？',
-    a: '過去4回では、高値の月から積み立てを続けた人は全員、入れたお金より増えました。底で売ってやめた人は全員、減って終わりました。',
+    q: '積立は何年くらいで増え始めた？',
+    a: '2000年1月に始めた場合、2012年7月までは入れたお金を下回る月がありました。',
   },
   {
-    q: '円建てだとどう違う？',
-    a: '円高の時期は下落が深く（リーマン −58.4%）、円安の時期は浅く（2022年 −7.5%）見えます。',
+    q: '2007年10月の高値から始めていたら？',
+    a: 'リーマンの底でやめた人は0.68倍、2026年11月まで続けた人は4.41倍でした（ドル建て・配当込み、入れたお金に対して）。',
   },
 ]
 
@@ -73,28 +70,32 @@ function RiskButton({ label }: { label: string }) {
   )
 }
 
-function DataTable({ rows, caption }: { rows: Row[]; caption: string }) {
+function DataTable() {
+  const th = 'border border-gray-300 px-2 md:px-3 py-2 whitespace-nowrap'
+  const td = 'border border-gray-300 px-2 md:px-3 py-2 whitespace-nowrap'
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">{caption}</caption>
+      <table className="w-full text-xs md:text-base border-collapse">
+        <caption className="sr-only">暴落の底でやめた人と、続けた人（2000年1月から毎月3万円、円建て）</caption>
         <thead>
           <tr className="bg-gray-100 text-left">
-            <th className="border border-gray-300 px-3 py-2">暴落</th>
-            <th className="border border-gray-300 px-3 py-2">下落</th>
-            <th className="border border-gray-300 px-3 py-2">戻るまで</th>
-            <th className="border border-gray-300 px-3 py-2">底でやめた人</th>
-            <th className="border border-gray-300 px-3 py-2">続けた人（2026年11月）</th>
+            <th className={th}></th>
+            <th className={th}>続けた期間</th>
+            <th className={th}>入れたお金</th>
+            <th className={th}>結果</th>
+            <th className={th}>倍率</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((r) => (
-            <tr key={r.name}>
-              <td className="border border-gray-300 px-3 py-2">{r.name}</td>
-              <td className="border border-gray-300 px-3 py-2">{r.drop}</td>
-              <td className="border border-gray-300 px-3 py-2">{r.back}</td>
-              <td className="border border-gray-300 px-3 py-2">{r.quit}</td>
-              <td className="border border-gray-300 px-3 py-2 font-bold">{r.keep}</td>
+          {ROWS.map((r) => (
+            <tr key={r.name} className={r.bold ? 'font-bold' : ''}>
+              <th scope="row" className="border border-gray-300 px-2 md:px-3 py-2 text-left font-[inherit]">
+                {r.name}
+              </th>
+              <td className={td}>{r.period}</td>
+              <td className={td}>{r.paid}</td>
+              <td className={td}>{r.result}</td>
+              <td className={td}>{r.ratio}</td>
             </tr>
           ))}
         </tbody>
@@ -104,8 +105,6 @@ function DataTable({ rows, caption }: { rows: Row[]; caption: string }) {
 }
 
 export default function BourakuYametaTsuzuketaPage() {
-  const [tab, setTab] = useState<'usd' | 'jpy'>('usd')
-
   return (
     <>
       <SEOHead title={TITLE} description={DESCRIPTION} canonical={PATH} />
@@ -133,111 +132,79 @@ export default function BourakuYametaTsuzuketaPage() {
                 長期投資の最大のリスクは、暴落時の自分
               </h1>
               <p className="text-lg text-gray-600">
-                売った人が弱かったのではなく、配分が耐えられる幅を超えていた。
+                暴落で積立をやめた人と続けた人 ― 27年で205万円と8,558万円の差（S&amp;P500・円建て）
               </p>
               <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
             </header>
 
             <section className="space-y-4">
               <p>
-                2007年10月、S&amp;P500 が高値をつけた月から毎月同じ額を積み立て始めた人がいたとします。リーマン・ショックの底（2009年3月）で怖くなって全部売った人は、入れたお金が
-                <strong> 0.68倍 </strong>
-                になって終わりました。売らずに積み立てを続けた人は、2026年11月に入れたお金の
-                <strong> 4.41倍 </strong>
-                になっています。
+                2000年1月から、毎月3万円ずつ S&amp;P500 を積み立てたとします。リーマン・ショックの底で怖くなってやめた人は、
+                <strong> 333万円が205万円 </strong>
+                になって終わりました。すべての暴落を乗り越えて続けた人は、
+                <strong> 969万円が8,558万円 </strong>
+                になっています（2026年11月、円建て・配当込み）。
               </p>
-              <p>同じ人、同じ市場。違ったのは、暴落のときに何をしたかだけです。</p>
               <p>
-                売った人が弱かったのではありません。持っていた配分が、その人の耐えられる幅を超えていたのです。株を6割・残りを預金で持っていた人なら、リーマンの下落は
-                −49% ではなく約 −29% で済みました（ドル建て、預金の利息は0として計算）。
+                ただ、暴落を乗り越えること自体が目的ではありません。増えたお金の約8割は、最後の約7年で生まれました。
+                <strong>複利がいちばん効く「後半」まで居続けるために、暴落を越える必要がある</strong>のです。
               </p>
-            </section>
-
-            <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
-              <h2 className="font-bold text-blue-900 mb-2">要点</h2>
-              <ul className="list-disc pl-5 space-y-1 text-blue-900">
-                <li>
-                  過去4回の暴落（ドットコム・リーマン・コロナ・2022年）で、高値の月から積み立てを続けた人は、どの回も入れたお金より増えている（1.49〜5.85倍、ドル建て）
-                </li>
-                <li>底で売ってやめた人は、どの回も入れたお金より減って終わった（0.68〜0.91倍）</li>
-                <li>円建てだとリーマンの下落は −58.4%。元に戻すには +141% の上昇が要った</li>
-              </ul>
+              <RiskButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                暴落ごとの、やめた人と続けた人
-              </h2>
-              <div role="tablist" className="flex gap-2">
-                <button
-                  role="tab"
-                  aria-selected={tab === 'usd'}
-                  onClick={() => setTab('usd')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'usd' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  ドル建て
-                </button>
-                <button
-                  role="tab"
-                  aria-selected={tab === 'jpy'}
-                  onClick={() => setTab('jpy')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'jpy' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  円建て
-                </button>
-              </div>
-              {tab === 'usd' ? (
-                <DataTable rows={USD_ROWS} caption="暴落ごとの、底でやめた人と続けた人（ドル建て）" />
-              ) : (
-                <DataTable rows={JPY_ROWS} caption="暴落ごとの、底でやめた人と続けた人（円建て）" />
-              )}
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">やめた人と、続けた人</h2>
+              <DataTable />
               <p className="text-sm text-gray-600">
-                倍率は、入れたお金の合計に対する残高。高値の月から毎月同じ額を積み立てた場合。同じ期間を預金で積み立てた人は
-                1.00倍（利息0として）。
+                全員が2000年1月に始め、毎月3万円。やめた人は底の月に全部売り、積立も止めて、あとは現金のまま。
+              </p>
+              <p>
+                コロナでやめた人も、2倍以上にはなりました。でも、続けた人との差は約6,800万円です。入れたお金の差は240万円しかありません。
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
+                13年たっても、ほとんど増えていなかった
+              </h2>
+              <p>
+                続けた人も、ずっと順調だったわけではありません。13年たった2012年12月の時点で、468万円が522万円。約27年（323か月）のうち89か月は、入れたお金を下回っていました。
+              </p>
+              <p>8,558万円は、その先まで続けた人の数字です。</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
+                増えたお金の約8割は、最後の約7年
+              </h2>
+              <ul className="list-disc pl-5 space-y-1">
+                <li>最初の20年（2000〜2019年）で増えた分：1,424万円</li>
+                <li>そのあとの約7年（2020〜2026年11月）で増えた分：6,165万円</li>
+              </ul>
+              <p>
+                複利は、最初は小さく、後半に大きくなります。この約7年は、米国株の好調と円安も重なりました。投資家のウォーレン・バフェットも、資産の9割以上は65歳を過ぎてから増えたものでした（Barron's の分析による推計）。
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
+                売った人が、弱かったのではない
+              </h2>
+              <p>
+                持っていた配分が、その人の耐えられる幅を超えていたのです。リーマンのとき、株100%の下落は −58.4%。株6割・現金4割なら −39.8% でした。後半まで居続けられるかは、始める前の配分でかなり決まります。くわしくは
+                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
+                  株の割合ごとの、過去最悪の下落
+                </Link>
+                へ。
               </p>
               <RiskButton label="あなたは安定・バランス・成長のどれか。5分で診断する（無料・登録なし）→" />
-              <p className="text-sm text-gray-600">
-                計算の前提：S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。日々の終値で見るより下落が浅く出る（リーマンの日次の下落は約
-                −57%、ドル建て）。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績を約束するものではありません。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                下がった分を戻すには、もっと上がらないといけない
-              </h2>
-              <p>
-                −20% なら +25%、−50% なら +100%。リーマンの円建ての −58.4% は、+141%
-                上がってやっと元の値に戻りました。底で売ると、この戻りを受け取れません。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">一括で持っていた人も同じ</h2>
-              <p>
-                高値の月にまとめて持っていた人は、リーマンの底で売ると 0.51倍。持ち続けた人は 6.83倍です。
-              </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-2xl md:text-3xl font-bold text-gray-800">「アメリカ株だからでは？」</h2>
               <p>
-                そのとおりで、後から見て伸びた市場だけを選ぶと都合のいい例になります。日本株（日経平均）は、1989年末の高値を超えるまで約34年かかりました（2024年2月。配当を含まない株価）。だから「何を持つか」の前に「暴落でも持ち続けられる配分か」が大事になります。
+                そのとおりで、後から見て伸びた市場だけを選ぶと、都合のいい例になります。日本株（日経平均）は、1989年末の高値を超えるまで約34年かかりました（2024年2月。配当を含まない株価）。だから「何を持つか」の前に「暴落でも持ち続けられる配分か」が大事になります。
               </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                あなたの配分だと、この暴落でどれだけ下がったか
-              </h2>
-              <p>
-                この表は、全部を株で持っていた場合です。株と現金を混ぜた場合の下落は
-                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株の割合ごとの過去最悪の下落
-                </Link>
-                に、自分に合うのが安定・バランス・成長のどれかは、診断で確かめられます。売らずにいられるかは、耐えられる幅と配分が合っているかで決まります。
-              </p>
-              <RiskButton label="5分でリスク許容度を診断する（無料・登録なし）→" />
             </section>
 
             <section className="space-y-4">
@@ -280,7 +247,7 @@ export default function BourakuYametaTsuzuketaPage() {
             <section className="space-y-2 border-t border-gray-200 pt-6">
               <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
               <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。高値・底は、暴落ごとの範囲の中で配当込みの値が最も深く下がった月（円建ては円建ての値で別に探したので、月がドル建てとずれる）。「底で売った人」は売ったあと現金のまま（利息0）。税・手数料は含まない。過去の結果であり、将来の成績を約束するものではありません。
+                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。日々の終値で見るより下落が浅く出る。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。株6割・現金4割は毎月元の割合に戻した場合（現金の利息0）。過去の結果であり、将来の成績を約束するものではありません。
               </p>
               <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
             </section>
