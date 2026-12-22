@@ -6,7 +6,6 @@ import App from './App.tsx'
 import { AuthProvider } from './contexts/AuthContext'
 import ErrorBoundary from './components/ErrorBoundary'
 import NoticeBanner from './components/NoticeBanner'
-import MetaPixel from './components/MetaPixel'
 import Clarity from './components/Clarity'
 import { installReloadOnPreloadError } from './lib/reloadOnPreloadError'
 
@@ -18,7 +17,6 @@ createRoot(document.getElementById('root')!).render(
       <NoticeBanner />
       <BrowserRouter>
         <AuthProvider>
-          <MetaPixel />
           <Clarity />
           <App />
         </AuthProvider>

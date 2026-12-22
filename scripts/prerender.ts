@@ -78,12 +78,11 @@ async function prerenderRoute(
   const page = await browser.newPage()
   try {
     const url = `http://localhost:${PORT}${route}`
-    // Meta ピクセル（FI #206）：ビルド中の閲覧を Meta に送らない
+    // Clarity（FI #208）：ビルド中の閲覧を送らない
     await page.setRequestInterception(true)
     page.on('request', (req) => {
       const u = req.url()
-      // Clarity（FI #208）も同じ。ビルド中の閲覧を送らない
-      if (u.includes('facebook.net') || u.includes('facebook.com') || u.includes('clarity.ms')) req.abort()
+      if (u.includes('clarity.ms')) req.abort()
       else req.continue()
     })
     await page.goto(url, {
@@ -96,10 +95,10 @@ async function prerenderRoute(
       // タイトル設定されなくても続行（static title が残る）
     })
 
-    // ピクセルの script タグを静的な HTML に残さない（実際の閲覧ではアプリが入れ直す）
+    // Clarity の script タグを静的な HTML に残さない（実際の閲覧ではアプリが入れ直す）
     await page.evaluate(() => {
       document
-        .querySelectorAll('script[src*="facebook.net"], script[src*="clarity.ms"]')
+        .querySelectorAll('script[src*="clarity.ms"]')
         .forEach((el) => el.remove())
     })
     const html = await page.content()
