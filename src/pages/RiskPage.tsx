@@ -122,7 +122,7 @@ export default function RiskPage() {
       const res = calculateDetailResult(saved);
       setResult(res);
       setPhase('result');
-      if (!user.user_metadata?.full_name && !user.user_metadata?.nickname_skipped) {
+      if (!user.user_metadata?.full_name) {
         setShowNicknameModal(true);
       }
 
@@ -143,7 +143,7 @@ export default function RiskPage() {
       const res = calculateDetailResult(validAnswers);
       setResult(res);
       setPhase('result');
-      if (user && !user.user_metadata?.full_name && !user.user_metadata?.nickname_skipped) {
+      if (user && !user.user_metadata?.full_name) {
         setShowNicknameModal(true);
       }
 
@@ -353,6 +353,7 @@ export default function RiskPage() {
             <RiskResultDisplay
               result={result}
               onRetry={handleRetry}
+              holdPopup={showNicknameModal}
             />
             {showNicknameModal && (
               <NicknameModal onDone={() => setShowNicknameModal(false)} />

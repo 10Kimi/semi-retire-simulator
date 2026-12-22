@@ -9,23 +9,19 @@ export default function NicknameModal({ onDone }: Props) {
   const [nickname, setNickname] = useState('');
   const [saving, setSaving] = useState(false);
 
-  const handleSave = async () => {
-    if (!nickname.trim()) return;
-    setSaving(true);
-    await supabase.auth.updateUser({
-      data: { full_name: nickname.trim() },
-    });
-    setSaving(false);
-    onDone();
-  };
+  const [failed, setFailed] = useState(false);
 
-  const handleSkip = async () => {
+  const handleSave = async () => {
+    if (!nickname.trim() || saving) return;
     setSaving(true);
-    await supabase.auth.updateUser({
-      data: { nickname_skipped: true },
-    });
+    setFailed(false);
+    const ok = await supabase.auth
+      .updateUser({ data: { full_name: nickname.trim() } })
+      .then(({ error }) => !error)
+      .catch(() => false);
     setSaving(false);
-    onDone();
+    if (ok) onDone();
+    else setFailed(true);
   };
 
   return (
@@ -34,7 +30,7 @@ export default function NicknameModal({ onDone }: Props) {
         <h2 className="text-lg font-bold text-gray-800 mb-2">
           どのようにお呼びすればいいですか？
         </h2>
-        <p className="text-xs text-gray-500 mb-4">任意です。スキップもできます。</p>
+        <p className="text-xs text-gray-500 mb-4">本名でなくても、呼び名で大丈夫です。</p>
 
         <input
           type="text"
@@ -46,22 +42,27 @@ export default function NicknameModal({ onDone }: Props) {
           autoFocus
         />
 
-        <div className="flex gap-3">
+        {failed && (
+          <p role="alert" className="text-sm text-red-600 mb-3">
+            保存できませんでした。もう一度お試しください。
+          </p>
+        )}
+        <button
+          onClick={handleSave}
+          disabled={saving || !nickname.trim()}
+          className="w-full py-3 md:py-2 text-sm font-semibold text-white bg-blue-600 rounded hover:bg-blue-700 disabled:opacity-50 min-h-[44px]"
+        >
+          {saving ? '保存中...' : '保存する'}
+        </button>
+        {/* スキップは無い（オーナー、2026-12-22）。保存に失敗したときだけ、結果を見られなくならないように閉じられる */}
+        {failed && (
           <button
-            onClick={handleSkip}
-            disabled={saving}
-            className="flex-1 py-3 md:py-2 text-sm text-gray-500 border border-gray-300 rounded hover:bg-gray-50 disabled:opacity-50 min-h-[44px]"
+            onClick={onDone}
+            className="w-full mt-2 py-2 text-xs text-gray-500 underline min-h-[44px]"
           >
-            スキップ
+            今は閉じて結果を見る
           </button>
-          <button
-            onClick={handleSave}
-            disabled={saving || !nickname.trim()}
-            className="flex-1 py-3 md:py-2 text-sm font-semibold text-white bg-blue-600 rounded hover:bg-blue-700 disabled:opacity-50 min-h-[44px]"
-          >
-            {saving ? '保存中...' : '保存する'}
-          </button>
-        </div>
+        )}
       </div>
     </div>
   );

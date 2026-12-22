@@ -21,6 +21,8 @@ import { RISK_TIER_DEFS, levelToTier, limitingAxisText, tierView } from '../../l
 interface Props {
   result: RiskResult;
   onRetry: () => void;
+  /** 名前を聞く画面を出している間は true。登録のポップアップを重ねず、閉じてから数え始める */
+  holdPopup?: boolean;
 }
 
 function LevelBar({ level, label }: { level: number; label: string }) {
@@ -43,7 +45,7 @@ function LevelBar({ level, label }: { level: number; label: string }) {
  * 計算・保存（final_level 1〜7）はどちらも同じ。
  * 有料かどうかを読み込んでいる間はどちらも出さない（有料の人に3段階が一瞬出ないように、/pf と同じ）。
  */
-export default function RiskResultDisplay({ result, onRetry }: Props) {
+export default function RiskResultDisplay({ result, onRetry, holdPopup }: Props) {
   const { isPremium, loading } = useIsPremium();
   const view = tierView(loading, isPremium);
   if (view === 'loading') {
@@ -51,10 +53,10 @@ export default function RiskResultDisplay({ result, onRetry }: Props) {
   }
   return view === 'levels7'
     ? <PremiumRiskResult result={result} onRetry={onRetry} />
-    : <FreeRiskResult result={result} onRetry={onRetry} />;
+    : <FreeRiskResult result={result} onRetry={onRetry} holdPopup={holdPopup} />;
 }
 
-export function FreeRiskResult({ result, onRetry }: Props) {
+export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
   const { capacityScore, toleranceScore, finalLevel, gapMessage } = result;
   const tier = levelToTier(finalLevel);
 
@@ -64,7 +66,7 @@ export function FreeRiskResult({ result, onRetry }: Props) {
   const [popup, setPopup] = useState<{ source: SignupSource } | null>(null);
   const openedRef = useRef(false); // 開いた（または開こうとした）ら自動では出さない
   useEffect(() => {
-    if (!canAutoShowPopup(formReady)) return;
+    if (holdPopup || !canAutoShowPopup(formReady)) return;
     const t = setTimeout(() => {
       if (openedRef.current) return;
       openedRef.current = true;
@@ -72,7 +74,7 @@ export function FreeRiskResult({ result, onRetry }: Props) {
       setPopup({ source: 'risk_popup' });
     }, RISK_POPUP_DELAY_MS);
     return () => clearTimeout(t);
-  }, [formReady]);
+  }, [formReady, holdPopup]);
   const openByButton = () => {
     openedRef.current = true;
     setPopup({ source: 'risk_button' });
