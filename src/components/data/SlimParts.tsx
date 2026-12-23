@@ -19,13 +19,13 @@ export function SS({ children, className = '' }: { children: ReactNode; classNam
 }
 
 /** 横の棒：名前・小さい説明・右に金額。width は最長を 100 とした % */
-export type HBarRow = { name: string; sub: string; value: string; width: number; tone?: 'bad' | 'gray' }
+export type HBarRow = { name: string; sub: string; value: string; width: number; tone?: 'bad' | 'gray' | 'green' }
 
 export function HBars({ rows }: { rows: HBarRow[] }) {
   return (
     <div className="grid gap-[26px] mt-7 mb-9">
       {rows.map((r) => {
-        const color = r.tone === 'bad' ? '#c81e1e' : r.tone === 'gray' ? '#cbd5e1' : ACCENT_BLUE
+        const color = r.tone === 'bad' ? '#c81e1e' : r.tone === 'gray' ? '#cbd5e1' : r.tone === 'green' ? '#0f7a5c' : ACCENT_BLUE
         return (
           <div key={r.name}>
             <p className="m-0 flex justify-between items-baseline gap-[10px] font-bold leading-[1.4]">

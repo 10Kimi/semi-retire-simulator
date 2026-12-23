@@ -46,7 +46,7 @@ export const DATA_ARTICLES: Record<DataSlug, DataArticle> = {
   'kabu-wariai-saiaku-geraku': a(
     'kabu-wariai-saiaku-geraku',
     '株は何割まで持っていい？',
-    'リーマンのとき、株100%は−58%、株5割は−34%',
+    '「何割」より先に、いくらまで減っても売らずにいられるかを決める',
   ),
   'rebalance-shinai': a(
     'rebalance-shinai',
@@ -91,7 +91,7 @@ export const NEXT_READS: Record<DataSlug, [DataSlug, DataSlug, DataSlug]> = {
   'bouraku-yameta-tsuzuketa': ['saikou-no-tsuki-nogasu', 'bouraku-kaifuku-nannen', 'kabu-wariai-saiaku-geraku'],
   'saikou-no-tsuki-nogasu': ['bouraku-yameta-tsuzuketa', 'bouraku-kaifuku-nannen', 'kabu-wariai-saiaku-geraku'],
   'bouraku-kaifuku-nannen': ['bouraku-yameta-tsuzuketa', 'saikou-no-tsuki-nogasu', 'hoyuu-nensuu-genponware'],
-  'kabu-wariai-saiaku-geraku': ['rebalance-shinai', 'bouraku-kaifuku-nannen', 'hoyuu-nensuu-genponware'],
+  'kabu-wariai-saiaku-geraku': ['rebalance-shinai', 'bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi'],
   'rebalance-shinai': ['kabu-wariai-saiaku-geraku', 'bouraku-yameta-tsuzuketa', 'ikkatsu-tsumitate-dotchi'],
   'hoyuu-nensuu-genponware': ['bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi', 'endaka-beikokukabu'],
   'ikkatsu-tsumitate-dotchi': ['hoyuu-nensuu-genponware', 'bouraku-yameta-tsuzuketa', 'rebalance-shinai'],
