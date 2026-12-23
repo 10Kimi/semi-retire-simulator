@@ -4,7 +4,7 @@ import { useMovie } from './useMovie'
 /**
  * 1本目の新しい2つの図（FI_project #234）。SVG だけで作る。見本は 集客/下書き/データのページ1_見本.html
  * - 続けた人と降りた人の線：約8秒、見えたら1回。降りた人はリーマン・コロナの底から横ばい
- * - 雪玉3つ：面積＝残高、中の灰色＝入れたお金。順番にふくらむ、見えたら1回
+ * - 雪玉3つ：面積＝資産額、中の灰色＝入れたお金。順番にふくらむ、見えたら1回
  * prefers-reduced-motion・prerender では、useMovie が最初から動き終わった形（p=1）にする。
  */
 
@@ -80,14 +80,14 @@ const BALLS = [
 const SNOW_MS = 3800
 const ease = (t: number) => (t <= 0 ? 0 : t >= 1 ? 1 : (1 - Math.cos(Math.PI * t)) / 2)
 
-/** 残高を雪玉の大きさで。順番にふくらむ（0.9秒おき） */
+/** 資産額を雪玉の大きさで。順番にふくらむ（0.9秒おき） */
 export function Snowballs() {
   const { p, ref } = useMovie<HTMLDivElement>(SNOW_MS, 0.6)
   const t = p * SNOW_MS
   return (
     <figure
       className="my-8"
-      aria-label="残高を雪だるまの大きさで表した図。増えた額は、13年後に54万円、20年後に1,424万円、約27年後に7,589万円"
+      aria-label="資産額を雪だるまの大きさで表した図。増えた額は、13年後に54万円、20年後に1,424万円、約27年後に7,589万円"
     >
       <div ref={ref}>
         <svg viewBox="0 0 340 226" className="block w-full h-auto">
@@ -112,7 +112,7 @@ export function Snowballs() {
         </svg>
       </div>
       <p className="sr-only">
-        図の代わりの文：残高を雪玉の大きさで表した図。始めてから増えた額は、13年後に54万円、20年後に1,424万円、約27年後に7,589万円。
+        図の代わりの文：資産額を雪玉の大きさで表した図。始めてから増えた額は、13年後に54万円、20年後に1,424万円、約27年後に7,589万円。
       </p>
     </figure>
   )

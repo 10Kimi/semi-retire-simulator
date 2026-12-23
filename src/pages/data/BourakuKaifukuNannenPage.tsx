@@ -5,7 +5,7 @@ import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
 import { Conclusion, DataH2, DataHero, Mark } from '../../components/data/DataParts'
-import { AgeBand, BigPair, Fold, HBars, SP, SS } from '../../components/data/SlimParts'
+import { BigPair, Fold, HBars, SP, SS } from '../../components/data/SlimParts'
 import DrawdownChart, { type DrawdownLabel } from '../../components/data/DrawdownChart'
 import RecoveryList, { type RecoveryItem } from '../../components/data/RecoveryList'
 import WriteGraph from '../../components/data/WriteGraph'
@@ -93,10 +93,13 @@ export default function BourakuKaifukuNannenPage() {
           <DataHero
             lead="暴落したら、"
             question="戻るまで何年？"
-            sub="退職までに間に合うのか"
+            sub="S&P500 の12回の下落を、全部調べました"
             note="S&P500・円建て・配当込み、1971〜2026年"
           />
           <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
+            <SP>
+              金融資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。上がり下がりの大きさを、ここでは「揺れ」と呼びます。
+            </SP>
             <SP>1971年からの、15%以上の下落を全部調べました。</SP>
             <Conclusion
               slim
@@ -158,35 +161,36 @@ export default function BourakuKaifukuNannenPage() {
             <SP>
               我慢の6年を越えた先に、<Mark>複利がいちばん効く「後半」</Mark>があります。
             </SP>
-
-            <DataH2 slim>4. 退職が近い人ほど、待てる時間が短い</DataH2>
-            <SP>リーマンのように、約6年かかる暴落が来たら。</SP>
-            <AgeBand
-              rows={[
-                { label: '35歳 → 41歳', startAge: 35, years: 6 },
-                { label: '55歳 → 61歳', startAge: 55, years: 6, bad: true, labelRight: 26.2 },
-              ]}
-            />
             <SP>
               いつ戻るかは、選べません。選べるのは、<Mark>どこまで減ってもよいか</Mark>です。
             </SP>
-            <SS>
-              働きながら増やしている間（資産形成中）の話です。退職後の取り崩しは考え方が別なので、ここでは扱いません。
-            </SS>
 
-            <DataH2 slim>あなたは、戻るまで待てるか</DataH2>
+            <DataH2 slim>結論：暴落で待てるか心配な人は、どうする？</DataH2>
+            <div className="bg-[#eaf1ff] rounded-[10px] text-slate-900 px-5 pt-[22px] pb-[10px] mb-8">
+              <b>この3つです</b>
+              <ol className="mt-[14px] mb-2 pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>いつ戻るかを、当てようとしない。</b>半分は1.8年以内でしたが、6.6年かかったこともあります
+                </li>
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>数年以内に使うお金は、入れない。</b>待てなくなる理由を、先になくしておく
+                </li>
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>待っていられる揺れにしておく。</b>値動きの違う資産を5つ以上に分け、ずれたらリバランスで戻す
+                </li>
+              </ol>
+            </div>
             <SP>途中で売ってしまうのは、気持ちが弱いからではありません。</SP>
             <SP>
               持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
             </SP>
-            <SP>金融資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ようなものです。</SP>
             <DataRiskCta page="kaifuku" />
 
-            <DataH2 slim>ふだんも、残高は減って見える</DataH2>
+            <DataH2 slim>ふだんも、資産額は減って見える</DataH2>
             <div
               className="flex h-11 rounded-lg overflow-hidden mt-7 mb-3 font-extrabold text-white"
               role="img"
-              aria-label="671か月のうち、最高額を更新した月は27%、残りの73%は前より減って見える月"
+              aria-label="671か月のうち、最高額を更新した月は27%、残りの73%は、いちばん多かったときより減っている月"
             >
               <i className="not-italic grid place-items-center text-[17px]" style={{ width: '27.3%', background: '#155dfc' }}>
                 27%
@@ -196,7 +200,7 @@ export default function BourakuKaifukuNannenPage() {
               </i>
             </div>
             <SP>
-              <b className="text-[#155dfc]">青</b>が、最高額を更新した月。残りの73%は、「前より減っている」と感じる月です。
+              <b className="text-[#155dfc]">青</b>が、最高額を更新した月。残りの73%は、「いちばん多かったときより、減っている」月です。
             </SP>
             <SP>
               <Mark>長く持つ人の、ふつうの景色</Mark>です。

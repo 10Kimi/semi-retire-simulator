@@ -16,7 +16,7 @@ import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 /**
  * データのページ1本目（FI_project #202、第2版 #223、共通メッセージの形に作り直し #234）。
  * 見本は 集客/下書き/データのページ1_見本.html（文・数字・色・余白・図の動きは見本のとおり）。
- * 数字は集客/調査/2026-12-22_同じ月に始めてやめた人と続けた人_計算.md（検算一致）。増えた額＝残高−入れたお金。
+ * 数字は集客/調査/2026-12-22_同じ月に始めてやめた人と続けた人_計算.md（検算一致）。増えた額＝資産額−入れたお金。
  * ブラウザでは計算しない。全員が2000年1月に始め、毎月3万円、円建て・配当込み。
  */
 
@@ -118,7 +118,7 @@ function EntryFeeTable() {
   )
 }
 
-/** 横の棒：入れたお金（灰色）と残高（青）。width は最長（約27年後の残高）を 100 とした % */
+/** 横の棒：入れたお金（灰色）と資産額（青）。width は最長（約27年後の資産額）を 100 とした % */
 type Pair = { title: string; date: string; paid: string; paidW: number; bal: string; balW: number }
 function PairBars({ item }: { item: Pair }) {
   return (
@@ -132,7 +132,7 @@ function PairBars({ item }: { item: Pair }) {
       </div>
       <div className="h-4 rounded-[3px] bg-slate-300" style={{ width: `${item.paidW}%` }} />
       <div className="flex justify-between text-[15px] mt-2">
-        <span>残高</span>
+        <span>資産額</span>
         <b className="text-[#155dfc] tabular-nums">{item.bal}</b>
       </div>
       <div className="h-4 rounded-[3px] bg-[#155dfc]" style={{ width: `${item.balW}%` }} />
@@ -215,7 +215,7 @@ export default function BourakuYametaTsuzuketaPage() {
 
             <DataH2 slim>2. 揺れは、罰金ではなく入場料</DataH2>
             <SP>
-              暴落で残高が減ると、失敗して罰を受けたように感じます。でも、増やすために、だれもが払っている<b>入場料</b>
+              暴落で資産額が減ると、失敗して罰を受けたように感じます。でも、増やすために、だれもが払っている<b>入場料</b>
               だと考えると、見え方が変わります。
             </SP>
             <EntryFeeTable />
@@ -230,7 +230,7 @@ export default function BourakuYametaTsuzuketaPage() {
             <SP>
               <b>2000年1月に積立を始めて、一度もやめずに、毎月3万円を続けた人</b>のその後です。
             </SP>
-            <SP>「入れたお金」は、自分で積み立てた合計。「残高」は、それが運用でいくらになったかです。</SP>
+            <SP>「入れたお金」は、自分で積み立てた合計。「資産額」は、それが運用でいくらになったかです。</SP>
             <div className="my-8">
               <PairBars item={{ title: '始めて13年後', date: '2012年12月', paid: '468万円', paidW: 5.5, bal: '522万円', balW: 6.1 }} />
               <SP>13年続けても、増えたのは54万円だけ。ここで「やっても意味がない」と降りたくなります。</SP>
@@ -252,7 +252,7 @@ export default function BourakuYametaTsuzuketaPage() {
             </SP>
             <Snowballs />
             <SS>
-              玉の大きさ＝残高。中の灰色＝自分で入れたお金。青い数字＝始めてから、そこまでに<b>増えた額</b>。
+              玉の大きさ＝資産額。中の灰色＝自分で入れたお金。青い数字＝始めてから、そこまでに<b>増えた額</b>。
             </SS>
             <SP>
               最初の20年で増えたのは、1,424万円。そのあとの<b>たった約7年で、6,165万円</b>
@@ -260,7 +260,7 @@ export default function BourakuYametaTsuzuketaPage() {
             </SP>
             <SP>なぜ、こんなに違うのか。理由は2つあります。</SP>
             <SP>
-              1つ目は、玉が大きくなっていたこと。同じ10%の値上がりでも、残高が522万円なら52万円、8,558万円なら<b>856万円</b>
+              1つ目は、玉が大きくなっていたこと。同じ10%の値上がりでも、資産額が522万円なら52万円、8,558万円なら<b>856万円</b>
               増えます。
             </SP>
             <SP>2つ目は、最後の約7年は、米国株の好調と円安が重なったことです。</SP>
@@ -272,7 +272,7 @@ export default function BourakuYametaTsuzuketaPage() {
               <Mark>途中で降りるのは、雪玉が大きくなる手前で、転がすのをやめること</Mark>です。
             </SP>
             <SS>
-              玉が大きいほど、下がるときの額も大きくなります（残高8,558万円で10%下がれば、856万円減る）。だから次の「揺れの選び方」が大事です。
+              玉が大きいほど、下がるときの額も大きくなります（資産額8,558万円で10%下がれば、856万円減る）。だから次の「揺れの選び方」が大事です。
             </SS>
 
             <DataH2 slim>5. どれくらい揺れるかは、選べる</DataH2>

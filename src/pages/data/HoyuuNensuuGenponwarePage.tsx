@@ -5,7 +5,7 @@ import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
 import { Conclusion, DataH2, DataHero, Mark } from '../../components/data/DataParts'
-import { AgeBand, HBars, SP, SS } from '../../components/data/SlimParts'
+import { HBars, SP, SS } from '../../components/data/SlimParts'
 import HoldDots from '../../components/data/HoldDots'
 import CrashWindow from '../../components/data/CrashWindow'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
@@ -74,6 +74,9 @@ export default function HoyuuNensuuGenponwarePage() {
             note="S&P500・円建て・配当込み、1971年から全部の月で計算"
           />
           <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
+            <SP>
+              金融資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。上がり下がりの大きさを、ここでは「揺れ」と呼びます。
+            </SP>
             <SP>買う月を1か月ずつずらして、全部計算しました。</SP>
             <Conclusion
               slim
@@ -111,28 +114,6 @@ export default function HoyuuNensuuGenponwarePage() {
               15年で負けなかったのは、<Mark>暴落の中でも、売らずに続けた場合</Mark>です。
             </SP>
 
-            <DataH2 slim>4. 退職が近い人ほど、待てる時間が短い</DataH2>
-            <AgeBand
-              rows={[
-                { label: '35歳で始めて15年', startAge: 35, years: 15 },
-                { label: '51歳で始めて15年', startAge: 51, years: 15, bad: true, labelRight: 18.7 },
-              ]}
-            />
-            <SP>50代からでは遅い、ということではありません。先にやることは2つです。</SP>
-            <ol className="mt-2 mb-6 pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
-              <li className="mb-[10px] leading-[1.7]">
-                <b>先に使うお金を別にする</b>
-                <br />
-                生活費の備えと、数年以内に使う教育費・車など
-              </li>
-              <li className="mb-[10px] leading-[1.7]">
-                投資は、<Mark>残ったお金だけで</Mark>
-              </li>
-            </ol>
-            <SS>
-              働きながら増やしている間（資産形成中）の話です。退職後の取り崩しは考え方が別なので、ここでは扱いません。
-            </SS>
-
             <DataH2 slim>大きく増えるのは、後半</DataH2>
             <SP>毎月3万円の積立を始めて、10年後・20年後・30年後にいくらになったか。</SP>
             <HBars
@@ -145,12 +126,25 @@ export default function HoyuuNensuuGenponwarePage() {
             />
             <SS>始める月をずらした全員の、真ん中の成績。</SS>
 
-            <DataH2 slim>あなたは、売らずに続けられるか</DataH2>
+            <DataH2 slim>結論：15年持てるか心配な人は、どうする？</DataH2>
+            <div className="bg-[#eaf1ff] rounded-[10px] text-slate-900 px-5 pt-[22px] pb-[10px] mb-8">
+              <b>この3つです</b>
+              <ol className="mt-[14px] mb-2 pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>15年は使わないお金で、始める。</b>数年以内に使うお金や、生活の備えは、先に別にしておく
+                </li>
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>途中で売らずにいられる揺れにする。</b>株・債券・金など、値動きの違う資産を、5つ以上に分ける
+                </li>
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>ずれたら、戻す。</b>半年〜1年に1回、元の割合に戻す（リバランス）
+                </li>
+              </ol>
+            </div>
             <SP>途中で売ってしまうのは、気持ちが弱いからではありません。</SP>
             <SP>
               持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
             </SP>
-            <SP>金融資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ようなものです。</SP>
             <DataRiskCta page="hoyuu" />
 
             <DataH2 slim>「アメリカ株だからでは？」</DataH2>

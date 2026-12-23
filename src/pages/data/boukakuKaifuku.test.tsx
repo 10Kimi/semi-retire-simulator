@@ -73,20 +73,32 @@ describe('3本目のページの HTML（prerender に入るもの）', () => {
       '1. 長いときは、戻るまで約6年',
       '2. それでも、12回とも戻った',
       '3. 途中で売ると、伸びを受け取れない',
-      '4. 退職が近い人ほど、待てる時間が短い',
-      'ふだんも、残高は減って見える',
+      'ふだんも、資産額は減って見える',
     ]) {
       expect(html).toContain(s)
     }
-    expect(html).toContain('35歳 → 41歳')
-    expect(html).toContain('55歳 → 61歳')
     expect(html).toContain('27%')
     expect(html).toContain('73%')
   })
-  it('「取り崩し」は注の1文だけ。見本です、の帯が無い。診断ボタンは2つ', () => {
-    expect(html.split('取り崩し').length - 1).toBe(1)
-    expect(html).toContain('退職後の取り崩しは考え方が別なので、ここでは扱いません')
-    expect(html).not.toContain('15年使わない')
+  it('結論（#241）：見出しと3つ、「5つ以上」。「退職が近い人ほど」「取り崩し」「残高」は0件', () => {
+    expect(html).toContain('結論：暴落で待てるか心配な人は、どうする？')
+    for (const s of [
+      'いつ戻るかを、当てようとしない。',
+      '数年以内に使うお金は、入れない。',
+      '待っていられる揺れにしておく。',
+      '5つ以上に分け',
+      'いつ戻るかは、選べません。選べるのは、',
+      'S&amp;P500 の12回の下落を、全部調べました',
+      '残りの73%は、「いちばん多かったときより、減っている」月です。',
+    ]) {
+      expect(html).toContain(s)
+    }
+    for (const s of ['退職が近い', '取り崩し', '残高', '退職までに間に合うのか', 'あなたは、戻るまで待てるか']) {
+      expect(html).not.toContain(s)
+    }
+    expect(html.split('波のあるジェットコースターに乗る').length - 1).toBe(1)
+  })
+  it('見本です、の帯が無い。診断ボタンは2つ', () => {
     expect(html).not.toContain('見本です')
     expect(html.split('utm_content=kaifuku').length - 1).toBe(2)
   })

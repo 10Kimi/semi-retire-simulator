@@ -72,10 +72,16 @@ describe('2本目のページの HTML（prerender に入るもの）', () => {
       expect(html).toContain(s)
     }
   })
-  it('「15年使わないお金」の勧めが0件、「取り崩し」は注の1文だけ', () => {
-    expect(html).not.toContain('15年使わない')
-    expect(html.split('取り崩し').length - 1).toBe(1)
-    expect(html).toContain('退職後の取り崩しは考え方が別なので、ここでは扱いません')
+  it('結論（#241）：見出しと3つ、「5つ以上」。「退職が近い人ほど」「取り崩し」は0件。ジェットコースターの1文は最初の1回だけ', () => {
+    expect(html).toContain('結論：15年持てるか心配な人は、どうする？')
+    for (const s of ['15年は使わないお金で、始める。', '途中で売らずにいられる揺れにする。', 'ずれたら、戻す。', '5つ以上に分ける']) {
+      expect(html).toContain(s)
+    }
+    expect(html).not.toContain('退職が近い')
+    expect(html).not.toContain('取り崩し')
+    expect(html.split('波のあるジェットコースターに乗る').length - 1).toBe(1)
+    expect(html).toContain('上がり下がりの大きさを、ここでは「揺れ」と呼びます')
+    expect(html).not.toContain('あなたは、売らずに続けられるか')
   })
   it('見本です、の帯が無い。診断ボタンは2つ。あわせて読むのリンクは新しい見出し', () => {
     expect(html).not.toContain('見本です')

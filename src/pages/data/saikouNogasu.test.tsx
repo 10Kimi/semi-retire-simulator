@@ -17,6 +17,17 @@ const html = renderToStaticMarkup(
 )
 const count = (s: string) => html.split(s).length - 1
 
+describe('4本目の言葉（#241）', () => {
+  it('「残高」「値段」は0件。「株の割合を下げて」は「資産の組み合わせを変えて」', () => {
+    expect(count('残高')).toBe(0)
+    expect(count('値段')).toBe(0)
+    expect(html).toContain('資産額')
+    expect(html).toContain('価格')
+    expect(html).toContain('資産の組み合わせを変えて、<b>揺れの小さい乗り物に乗り換える</b>')
+    expect(html).not.toContain('株の割合を下げて')
+  })
+})
+
 describe('4本目の数字（計算済みの値を固定）', () => {
   it('A 9,054・B 5,664・C 6,612万円、底 416・536万円', () => {
     for (const s of ['9,054万円', '5,664万円', '6,612万円', '416万円', '536万円']) expect(html).toContain(s)
