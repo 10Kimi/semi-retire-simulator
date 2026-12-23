@@ -40,11 +40,13 @@ export function HBars({ rows }: { rows: HBarRow[] }) {
                 {r.value}
               </b>
             </p>
-            <i
-              aria-hidden="true"
-              className="block h-[26px] rounded-r-[5px] mt-[10px]"
-              style={{ width: `${r.width.toFixed(1)}%`, background: color }}
-            />
+            {r.width > 0 && (
+              <i
+                aria-hidden="true"
+                className="block h-[26px] rounded-r-[5px] mt-[10px]"
+                style={{ width: `${r.width.toFixed(1)}%`, background: color }}
+              />
+            )}
           </div>
         )
       })}

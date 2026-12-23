@@ -65,8 +65,8 @@ export const DATA_ARTICLES: Record<DataSlug, DataArticle> = {
   ),
   'endaka-beikokukabu': a(
     'endaka-beikokukabu',
-    '円高になったら、結局損をする？',
-    '1年だと大きく動く。15年持つと、元本割れは0回',
+    '円高になったら、結局、損をする？',
+    '円高か円安かは、専門家でも当てられない。15年持つと、元本割れは0回',
   ),
 }
 

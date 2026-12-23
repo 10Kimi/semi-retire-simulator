@@ -4,74 +4,52 @@ import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import { Conclusion, DataH2, DataHero, Mark } from '../../components/data/DataParts'
+import { Fold, HBars, SP, SS } from '../../components/data/SlimParts'
+import {
+  AcLines,
+  BuyPairs,
+  Forecasts,
+  HundredDollars,
+  LongLines,
+  Oct2008,
+  WaitCases,
+  ZoomLines,
+} from '../../components/data/EndakaFigures'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 /**
- * データのページ5本目（FI_project #210）。
- * 数字は集客/調査/2026-12-19_円高でどれだけ変わったか_計算.md の計算済みの値（検査役が別に計算し直して全項目一致）。
+ * データのページ5本目（FI_project #210、「円高になったら、結局、損をする？」に作り直し #238）。
+ * 見本は 集客/下書き/データのページ5_見本.html（文・数字・色・余白・図の動きは見本のとおり）。
+ * 数字は 集客/調査/2026-12-23_円高で結局損をするか_計算.md（検査役が計算し直して一致）。
  * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
  */
 
 const PATH = '/data/endaka-beikokukabu'
 const PUBLISHED = '2026-12-19'
-const UPDATED = '2026-12-22'
+const UPDATED = '2026-12-23'
 const TITLE =
-  '円高で米国株はどれだけ減った？ 1年なら為替だけで年−47〜+37ポイント。15年持つと、円建てでも元本割れは491回中0回だった（S&P500・配当込み・1971〜2026年）'
+  '円高になったら、結局、損をする？ 15年持つと、2割以上の円高でも元本割れは0回（S&P500・円建て・配当込み・1971〜2026年）'
 const DESCRIPTION =
-  'S&P500（配当込み）は1971年から、ドル建てで354倍、円建てで157倍。為替が効いたのは短く持った人と暴落の月で、15年・20年・30年持った場合は円建てでも元本割れが0回だった。1ドル250円→84円になった15年も円建てで2.9倍。'
-
-type HoldRow = {
-  years: string
-  count: string
-  worse: string
-  median: string
-  worst: string
-  lossJpy: string
-  lossUsd: string
-}
-
-const HOLD: HoldRow[] = [
-  { years: '1年', count: '659', worse: '54%', median: '−1.2', worst: '−47.3', lossJpy: '29.7%', lossUsd: '20.3%' },
-  { years: '5年', count: '611', worse: '60%', median: '−1.6', worst: '−14.6', lossJpy: '19.0%', lossUsd: '9.5%' },
-  { years: '10年', count: '551', worse: '67%', median: '−1.5', worst: '−11.9', lossJpy: '8.2%', lossUsd: '4.2%' },
-  { years: '15年', count: '491', worse: '81%', median: '−1.5', worst: '−8.1', lossJpy: '0%', lossUsd: '0%' },
-  { years: '20年', count: '431', worse: '80%', median: '−2.4', worst: '−6.9', lossJpy: '0%', lossUsd: '0%' },
-  { years: '30年', count: '311', worse: '83%', median: '−2.9', worst: '−4.5', lossJpy: '0%', lossUsd: '0%' },
-]
-
-const WORST15: { label: string; start: string; end: string; result: string }[] = [
-  { label: 'ドル円', start: '250円', end: '84円', result: '円が約3倍に' },
-  { label: 'S&P500（ドル建て）', start: '—', end: '—', result: '8.66倍（年15.5%）' },
-  { label: 'S&P500（円建て）', start: '—', end: '—', result: '2.90倍（年7.3%）' },
-]
-
-const CRASH: { month: string; usd: string; fx: string; jpy: string }[] = [
-  { month: '2008年10月（リーマン）', usd: '−20.2%', fx: '−6.2%（円高）', jpy: '−25.1%' },
-  { month: '2020年3月（コロナ）', usd: '−18.9%', fx: '−2.1%（円高）', jpy: '−20.7%' },
-  { month: '1987年11月（ブラックマンデー後）', usd: '−12.3%', fx: '−5.5%（円高）', jpy: '−17.1%' },
-]
+  '2007年6月に1,000万円で買うと、円高だけで2012年3月は1,018万円が684万円に。でも1971年から全部の月で計算すると、円で元本割れしたのは、1年持って30%、10年で8%、15年は0%。2割以上円高になった15年241通りでも0回。円高か円安かは専門家でも当てられず、毎月同じ額で積み立てると円高の月に多く買える（S&P500・配当込み）。'
 
 const FAQ = [
   {
-    q: '円高になると米国株はどれだけ減る？',
-    a: '1971〜2026年では円が2.25倍に上がり、S&P500（配当込み）はドル建て354倍に対し円建て157倍だった。',
+    q: '円高になると、米国株はどれだけ減る？',
+    a: '株が動かなければ、円高になった分だけ減ります。1ドル150円が120円になると、20%減ります。株が25%上がれば、元に戻ります。',
   },
   {
-    q: '長く持てば為替の影響は小さくなる？',
-    a: '1年だと為替だけで年 −47〜+37ポイントの差がついた。15年では差の真ん中が年1.5ポイントで、円建てでも元本割れは491回中0回だった。',
+    q: '円安の今、始めても大丈夫？',
+    a: 'この先どちらに動くかは、だれにも分かりません。15年では、大きく円高になっても元本割れは0回でしたが、10年では、2割以上の円高になった216通りのうち28通りが元本割れでした。',
   },
   {
-    q: 'いちばん為替が効いた時期は？',
-    a: '1980〜1995年の15年（1ドル250円→84円）。ドル建て8.66倍に対し円建て2.90倍だった。',
-  },
-  {
-    q: '暴落と円高は同時に来る？',
-    a: 'ドル建てで大きく下がった上位10か月のうち7か月は円高で、円建ての下落のほうが深かった（2008年10月はドル建て −20.2%、円建て −25.1%）。',
+    q: '為替ヘッジありを選べばいい？',
+    a: '為替ヘッジは、為替の揺れをおさえる仕組みです。円高の影響は小さくなりますが、日米の金利の差などによる費用がかかり、円安になったときに増える分も受け取れません。',
   },
 ]
 
-const cell = 'border border-gray-300 px-3 py-2'
+const H3 = 'text-xl font-bold mt-12 mb-2'
 
 export default function EndakaBeikokukabuPage() {
   return (
@@ -90,179 +68,233 @@ export default function EndakaBeikokukabuPage() {
       <JsonLd
         data={breadcrumbListSchema([
           { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
-          { name: '円高で米国株はどれだけ減ったか' },
+          { name: '円高になったら、結局、損をする？' },
         ])}
       />
       <Layout>
-        <article className="bg-white pt-12 md:pt-20 pb-12 md:pb-20">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
-            <header className="space-y-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                為替が効くのは、短く持つ人と、暴落の月
-              </h1>
-              <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
-            </header>
+        <article className="bg-white pb-12 md:pb-20 overflow-x-clip text-slate-900 text-[17px] leading-[1.8]">
+          <DataHero
+            lead="円高になったら、"
+            question="結局、損をする？"
+            sub="価格と為替、2つの揺れの話"
+            note="S&P500・配当込みで計算"
+          />
+          <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
+            <SP>
+              <b>金融資産を運用するのは、波のあるジェットコースターに乗る</b>ことです。
+            </SP>
+            <SP>
+              NISAなどで外国の株や債券を持つと、揺れは2つになります。<b>価格の揺れ</b>と、<b>為替の揺れ</b>です。
+            </SP>
+            <SS>ここからは、アメリカ株（S&amp;P500）を例に計算します。</SS>
+            <Conclusion
+              slim
+              items={[
+                <>
+                  円高の間は、たしかに減る。円高だけで、<b>資産額が3割以上目減りした</b>時期がある
+                </>,
+                <>
+                  でも15年持てば、<b>大きく円高になっても、元本割れは0回</b>
+                </>,
+                <>
+                  円高か円安かは、<b>専門家でも当てられない</b>
+                </>,
+                <>
+                  だから、<b>毎月同じ額で、淡々と積み立てる</b>。<Mark>揺れは、自分に合う範囲</Mark>に収めておく
+                </>,
+              ]}
+            />
 
-            <section className="space-y-4">
-              <p>
-                リーマン・ショックの2008年10月、S&amp;P500 はドル建てで<strong> −20.2% </strong>でした。日本から円で見ると<strong> −25.1% </strong>
-                。同じ月に円高が重なったからです。
-              </p>
-              <p>
-                1971年から2026年までの約56年で、円は<strong> 2.25倍 </strong>に上がりました（1ドル358円→159円）。S&amp;P500（配当込み）はドル建てで354倍、円建てでは157倍。半分以下です。
-              </p>
-              <p>
-                それでも、<strong>15年・20年・30年持った場合は、どれも円建てでも元本割れが0回</strong>
-                でした（15年は毎月始めた<strong> 491通り </strong>）。1ドル250円のときに始めて、15年後に84円まで円高になった人（1980〜1995年、為替がいちばん効いた15年）でも、円建てで<strong> 2.9倍 </strong>、年7.3%です。
-              </p>
-              <p>為替が本当に効くのは、短く持つ人と、暴落の月です。</p>
-            </section>
+            <DataH2 slim>1. 円高になると、なぜ減る？</DataH2>
+            <SP>
+              100ドルの株を持っているとします。<b>株価は、100ドルのまま</b>。1ドルが150円から120円になると、どうなるでしょうか。
+            </SP>
+            <HundredDollars />
+            <SP>
+              株は1ドルも下がっていないのに、円で見ると<Mark>20%減ります</Mark>。これが為替の揺れです。
+            </SP>
+            <SP>逆に、円安になれば、株が動かなくても増えます。</SP>
 
-            <p>
-              暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
-            </p>
-            <p>金融資産を運用するのは、<strong>波のあるジェットコースターに乗る</strong>ようなものです。</p>
+            <DataH2 slim>2. Aさん：円高だけで、資産額が3割以上目減りした</DataH2>
+            <SP>
+              Aさんは、2007年6月に、アメリカ株を<b>1,000万円</b>分買いました。1ドルは123円でした。
+            </SP>
+            <SP>
+              そのあと、リーマン・ショックで株が下がり、同時に<b>円高</b>も進みます。
+            </SP>
+            <ZoomLines />
+            <SP>
+              2012年3月。もし為替が動いていなければ、Aさんの資産額は<b>1,018万円</b>。買ったときの額に戻っていました。
+            </SP>
+            <SP>
+              でも実際は、1ドル82円の円高です。資産額は、<Mark>684万円</Mark>。円高だけで、約330万円も少なくなりました。
+            </SP>
+            <div className="my-7 border-l-[3px] border-[#c81e1e] py-[2px] pl-4 leading-[1.8]">
+              <b className="block">「アメリカの株は戻ったって聞いたのに、なんで私のは減ったままなんだろう」</b>
+            </div>
+            <h3 className="text-xl font-bold mt-12 mb-2">そのあと、円安になると</h3>
+            <SP>同じ2本の線を、2026年11月まで伸ばします。</SP>
+            <LongLines />
+            <SP>2013年5月、1ドルが101円まで戻り、資産額も1,000万円に戻りました。</SP>
+            <SP>
+              2026年11月は、1ドル159円の<b>円安</b>。今度は逆に、実際の資産額のほうが、<b>約2,070万円</b>多くなりました。
+            </SP>
+            <SP>
+              <Mark>為替は、敵にも味方にもなります</Mark>。
+            </SP>
+            <SS>「かっこ」の中の気持ちは、想像して書いたものです。金額は、配当も入れて計算。</SS>
+
+            <DataH2 slim>3. では、結局、損をする？</DataH2>
+            <SP>
+              1971年から、始める月を1か月ずつずらして、全部計算しました。円で見て<b>元本割れした割合</b>です。
+            </SP>
+            <HBars
+              rows={[
+                { name: '1年持った', sub: '', value: '30%', width: 100 },
+                { name: '5年', sub: '', value: '19%', width: 63.3 },
+                { name: '10年', sub: '', value: '8%', width: 26.7 },
+                { name: '15年', sub: '', value: '0%', width: 0 },
+              ]}
+            />
+            <SP>
+              では、円高が大きく進んだときだけなら、どうでしょう。15年で<b>2割以上</b>の円高になったのは、241通り。それでも、
+              <b>元本割れは0回</b>でした。
+            </SP>
+            <SP>
+              <Mark>長く持つほど、株の伸びが、為替の揺れを上回った</Mark>からです。
+            </SP>
+            <SS>10年で2割以上の円高になった216通りでは、28通り（13%）が元本割れ。</SS>
+            <h3 className={H3}>いちばん円高が効いた15年</h3>
+            <SP>
+              1980年4月から1995年4月。1ドルは<b>250円から84円</b>になりました。今の159円でいえば、<b>53円</b>になるのと同じ割合です。
+            </SP>
+            <HBars
+              rows={[
+                { name: '為替が動かなかったら', sub: '', value: '8,660万円', width: 100, tone: 'gray' },
+                { name: '実際の資産額', sub: '1,000万円で始めた場合', value: '2,896万円', width: 33.4 },
+              ]}
+            />
+            <SP>
+              実際の資産額は、為替が動かなかったときの3分の1でした。それでも、<b>1,000万円は約2.9倍</b>です。
+            </SP>
+
+            <DataH2 slim>4. Bさん：円高になるまで、待つ人</DataH2>
+            <SP>「今は円安だから、円高になってから買おう」。そう考える人もいます。Bさんがすることは、これだけです。</SP>
+            <ol className="mt-2 mb-6 pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
+              <li className="mb-[10px] leading-[1.7]">
+                1,000万円を、<b>現金のまま</b>持っておく
+              </li>
+              <li className="mb-[10px] leading-[1.7]">
+                今より<b>10%円高</b>になったら、全部買う
+              </li>
+              <li className="mb-[10px] leading-[1.7]">
+                買ったあとは、<b>売らずに</b>ずっと持つ
+              </li>
+            </ol>
+            <SP>
+              うまくいったときと、いかなかったときを、1つずつ見てみます。くらべる相手は、<b>待たずに、すぐ買った人</b>です。
+            </SP>
+            <WaitCases />
+            <SP>
+              来れば、少し得をします。でも、来なければ、<Mark>株が上がっていくのを、10年間見ているだけ</Mark>になります。
+            </SP>
+            <Fold summary="全部の時期で計算すると？">
+              <SP>
+                1971年から551通りで、10年後をくらべました。円高が来たのは471回で、そのうち56%は、待ったBさんのほうが多くなりました。来なかった80回は、全部、すぐ買った人のほうが上でした。
+              </SP>
+              <SP>合わせると、ほぼ五分五分です（すぐ買った人の勝ち52%）。2000年以降に始めた203通りでは、Bさんの勝ちが53%でした。</SP>
+            </Fold>
+
+            <DataH2 slim>5. 専門家なら、当てられる？</DataH2>
+            <SP>
+              では、円高になる時期が分かればいいのでしょうか。<b>為替のプロの予想</b>と、実際をくらべました。大きく外れた年の例です。
+            </SP>
+            <Forecasts />
+            <SP>
+              専門家が、いいかげんなのではありません。金利、物価、景気、政治、戦争。<b>為替を動かすものが、多すぎる</b>のです。
+            </SP>
+            <SP>
+              経済学でも、有名な研究があります。1983年、2人の経済学者が、いろいろな予測モデルを試しました。結果は、「
+              <Mark>この先も、今と同じ</Mark>」と考えるだけの予想に、勝てませんでした。
+            </SP>
+            <SP>
+              円高になるか、円安になるか。<b>それは、だれにも分かりません。</b>
+            </SP>
+            <SS>
+              予想：QUICK月次調査（外為）2024年1月、「週刊東洋経済」2021年末の号の経済見通し（下値108.9円・上値120円の上値）。実際：2024年6月は月平均、2022年度は2022年10月につけた最も円安の値。研究：Meese・Rogoff（1983年）。その後、条件によっては少し予測できるという研究も出ているが、いつでも当たる方法は見つかっていない（Rossi、2013年）。
+            </SS>
+
+            <DataH2 slim>6. Cさん：分からないから、毎月同じ額で</DataH2>
+            <SP>
+              Cさんは、当てようとしませんでした。Aさんと同じ2007年6月から、<b>毎月3万円ずつ</b>、淡々と買いました。
+            </SP>
+            <BuyPairs />
+            <SP>
+              毎月同じ額なら、円安の月は少なく、<b>円高の月は多く</b>買うことになります。何も当てなくても、
+              <Mark>円高が、安く買える時期に変わる</Mark>のです。これを「ドルコスト平均法」と呼びます。
+            </SP>
+            <SP>
+              AさんとCさんの資産額を、<b>入れたお金を100</b>として並べます。<b>黒い点線</b>より上ならプラス、下ならマイナスです。
+            </SP>
+            <AcLines />
+            <SP>
+              いちばん下がった2009年3月、Aさんは<b>42</b>、Cさんは<b>61</b>。まだ少ししか買っていなかった分、Cさんの傷は浅くすみました。
+            </SP>
+            <SP>
+              円高がまだ続いていた2012年10月（1ドル79円）、Aさんはまだ<b>69</b>。Cさんは<Mark>112で、もうプラス</Mark>でした。安い時期に、たくさん買えていたからです。
+            </SP>
+            <SS>
+              株が安かったことも重なっている。このあと株が大きく上がり、2026年11月には、Aさんは入れたお金の9.1倍、Cさんは7.1倍。長く上がり続けると、先に全部入れたAさんのほうが増える。毎月同じ額で買うのは、いちばん増やす方法ではなく、買う時期で迷わず、続けやすくする方法。積み上がったあとは、揺れはAさんと同じくらい大きくなる。
+            </SS>
+
+            <DataH2 slim>結論：円高が心配な人は、どうする？</DataH2>
+            <div className="bg-[#eaf1ff] rounded-[10px] text-slate-900 px-5 pt-[22px] pb-[10px] mb-8">
+              <b>この3つです</b>
+              <ol className="mt-[14px] mb-2 pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>当てようとしない。</b>円高か円安かは、専門家でも分からない
+                </li>
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>毎月同じ額で、淡々と積み立てる。</b>円高の月に、自然と多く買える
+                </li>
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>揺れを、自分に合う範囲に収めておく。</b>円高と暴落が重なっても、降りずにいられるように
+                </li>
+              </ol>
+            </div>
+            <SP>3つ目が、いちばん大事です。リーマン・ショックの2008年10月は、株が下がり、円高も重なりました。</SP>
+            <Oct2008 />
+            <SP>
+              ニュースで見るドルの下落より、<Mark>円で見た下落のほうが、大きくなる</Mark>ことがあります。為替も入れた揺れに、耐えられるかどうかです。
+            </SP>
+            <Fold summary="暴落のときは、いつも円高になる？">
+              <SP>
+                いつもではありません。ドルで見た下落が大きかった順の10か月では、7か月が円高でした。5%以上下がった36か月まで広げると、円高は19か月で、ほぼ半々です。
+              </SP>
+            </Fold>
+            <SP>途中で売ってしまうのは、気持ちが弱いからではありません。</SP>
+            <SP>
+              持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </SP>
+            <SP>円で持つお金（現金など）を増やせば、価格の揺れも、為替の揺れも、小さくなります。</SP>
             <DataRiskCta page="endaka" />
 
-            <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
-              <h2 className="font-bold text-blue-900 mb-2">要点</h2>
-              <ul className="list-disc pl-5 space-y-1 text-blue-900">
-                <li>1年だけ持つと、為替だけで年 −47〜+37ポイントの差がついた。円建てで元本割れした1年は30%</li>
-                <li>15年持つと、為替で年率は真ん中で1.5ポイント下がったが、円建てでも元本割れは0回</li>
-                <li>為替がいちばん効いた15年（1980〜1995年、250円→84円）でも、円建てで2.9倍</li>
-                <li>ドル建てで大きく下がった上位10か月のうち7か月は円高で、円建ての下落のほうが深かった</li>
-                <li>1971年1月〜2026年11月、配当込み・月平均</li>
-              </ul>
-            </section>
+            <DataNextReads slug="endaka-beikokukabu" />
+            <DataRiskCta page="endaka" />
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">保有年数ごとに、為替でどれだけ変わったか</h2>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm md:text-base border-collapse">
-                  <caption className="sr-only">保有年数ごとの、円建てとドル建ての差</caption>
-                  <thead>
-                    <tr className="bg-gray-100 text-left">
-                      <th className={cell}>持った年数</th>
-                      <th className={cell}>比べた期間の数</th>
-                      <th className={cell}>円建てがドル建てより悪かった割合</th>
-                      <th className={cell}>為替の差（年率、真ん中）</th>
-                      <th className={cell}>いちばん悪かった差</th>
-                      <th className={cell}>円建てで元本割れ</th>
-                      <th className={cell}>ドル建てで元本割れ</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {HOLD.map((r) => (
-                      <tr key={r.years}>
-                        <td className={`${cell} font-bold`}>{r.years}</td>
-                        <td className={cell}>{r.count}</td>
-                        <td className={cell}>{r.worse}</td>
-                        <td className={cell}>{r.median}</td>
-                        <td className={cell}>{r.worst}</td>
-                        <td className={`${cell} font-bold`}>{r.lossJpy}</td>
-                        <td className={cell}>{r.lossUsd}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            <DataH2 slim>よくある質問</DataH2>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-[17px] font-bold mt-[22px] mb-1">{f.q}</h3>
+                <SP>{f.a}</SP>
               </div>
-              <p className="text-sm text-gray-600">
-                為替の差＝円建ての年率−ドル建ての年率（％ポイント）。毎月始めた場合をすべて数えた。S&amp;P500・配当込み・月平均、1971年1月〜2026年11月。
-              </p>
-              <p>
-                長く持つほど、為替の差の真ん中は年1.5〜2.9ポイント（15〜30年）と少し広がります。それでも株そのものの伸びがそれを上回り、15年以上では円建てでも元本割れはありませんでした。短く持つほど、為替の振れが結果を左右します。
-              </p>
-            </section>
+            ))}
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">1ドル250円で始めて、84円になった15年</h2>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm md:text-base border-collapse">
-                  <caption className="sr-only">1980年4月から1995年4月までの15年</caption>
-                  <thead>
-                    <tr className="bg-gray-100 text-left">
-                      <th className={cell}>1980年4月→1995年4月</th>
-                      <th className={cell}>始め</th>
-                      <th className={cell}>終わり</th>
-                      <th className={cell}>15年で</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {WORST15.map((r) => (
-                      <tr key={r.label}>
-                        <td className={cell}>{r.label}</td>
-                        <td className={cell}>{r.start}</td>
-                        <td className={cell}>{r.end}</td>
-                        <td className={`${cell} font-bold`}>{r.result}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p>
-                ドルで見た8.66倍に対して、円で見ると2.90倍。3分の1の倍率でした。それでも、円で見て減ってはいませんでした。今の1ドル159円から始めて、この先円高になったらと心配する人にとって、過去でいちばん為替が効いた15年がこの数字です。
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">暴落の月は、円高が重なりやすかった</h2>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm md:text-base border-collapse">
-                  <caption className="sr-only">暴落の月のドル建てと円建て</caption>
-                  <thead>
-                    <tr className="bg-gray-100 text-left">
-                      <th className={cell}>月</th>
-                      <th className={cell}>ドル建て</th>
-                      <th className={cell}>ドル円</th>
-                      <th className={cell}>円建て</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {CRASH.map((r) => (
-                      <tr key={r.month}>
-                        <td className={cell}>{r.month}</td>
-                        <td className={cell}>{r.usd}</td>
-                        <td className={cell}>{r.fx}</td>
-                        <td className={`${cell} font-bold`}>{r.jpy}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-gray-600">
-                月平均の価格どうしの変化、配当込み。1971〜2026年にドル建てで大きく下がった上位10か月のうち7か月は円高で、その7か月とも円建ての下落のほうが深かった。
-              </p>
-              <p>
-                だから、下がったときに耐えられるかは、ドル建てではなく<strong>円建ての下落</strong>で考える必要があります。
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">「これからは円安だから関係ない？」</h2>
-              <p>
-                1971年は1ドル360円の固定が終わる年で、1971〜2026年の約56年を通して見ると、円は2.25倍に上がった時期でした（1995年4月の84円から2026年11月の159円までで見れば円安）。この期間に円が上がっていなければ、円建ての数字はもっと良かったはずです。この先どちらに動くかは前もって分かりません。過去の数字で分かるのは、為替が効いたのは短く持ったときと暴落の月、ということです。
-              </p>
-              <DataNextReads slug="endaka-beikokukabu" />
-              <DataRiskCta page="endaka" />
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <h3 className="font-bold text-gray-800">{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
-
-            <section className="space-y-2 border-t border-gray-200 pt-6">
-              <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
-              <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。税・手数料、両替の手数料は含まない。期間は1971年1月〜2026年11月。過去の結果であり、将来の成績や為替の動きを約束するものではありません。
-              </p>
-              <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
-            </section>
+            <DataH2 slim>計算の前提</DataH2>
+            <SS>
+              S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB、月平均）から計算。1971年1月〜2026年11月。この約56年を通すと、1ドルは358円から159円へ、円高になった。税・手数料、両替の手数料は含まない。買う前のお金は利息0の現金。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績や為替の動きを約束するものではありません。
+            </SS>
+            <SS>更新日：{UPDATED}</SS>
           </div>
         </article>
       </Layout>
