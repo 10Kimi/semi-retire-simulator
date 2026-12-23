@@ -44,13 +44,32 @@ describe('6本目の数字（計算済みの値を固定）', () => {
 })
 
 describe('6本目のページの HTML（prerender に入るもの）', () => {
-  it('株の割合の表が11行、3つの回数、図の代わりの文が入る', () => {
-    const body = html.slice(html.indexOf('<tbody>'), html.indexOf('</tbody>'))
-    expect(body.split('<tr').length - 1).toBe(11)
+  it('株の割合の表は見える所に4行（100・80・50・20%）、折りたたみの中に11行。3つの回数、図の代わりの文が入る', () => {
+    const first = html.indexOf('<tbody>')
+    const short = html.slice(first, html.indexOf('</tbody>', first))
+    expect(short.split('<tr').length - 1).toBe(4)
+    for (const r of ['100%', '80%', '50%', '20%']) expect(short).toContain(`>${r}</th>`)
+    expect(short).not.toContain('>90%</th>')
+    const fold = html.slice(html.indexOf('<details'), html.indexOf('</details>'))
+    expect(fold).toContain('全部の割合を見る')
+    expect(fold.split('<tr').length - 1).toBe(12) // 見出し1行＋11行
+    for (const r of [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0]) expect(fold).toContain(`>${r}%</th>`)
     for (const s of ['416万円', '9,054万円', '658万円', '3,237万円', '849万円', '1,627万円', '12回', '5回', '1回']) {
       expect(html).toContain(s)
     }
     expect(html).toContain('図の代わりの文：')
+  })
+  it('Aさん416万円（株100%・底で売った）とBさん3,237万円（株5割・売らずに続けた）の棒。長さは 12.9% と 100%', () => {
+    expect(html).toContain('株100%・底で売った')
+    expect(html).toContain('株5割・売らずに続けた')
+    expect(html).toContain('width:12.9%')
+    expect(html).toContain('width:100.0%')
+  })
+  it('「取り崩し」は注の1文だけ。「15年使わない」は0件。見本です、の帯が無い', () => {
+    expect(html.split('取り崩し').length - 1).toBe(1)
+    expect(html).toContain('退職後の取り崩しは考え方が別なので、ここでは扱いません')
+    expect(html).not.toContain('15年使わない')
+    expect(html).not.toContain('見本です')
   })
   it('外した表・タブが無い（ドル建て・ドットコム・コロナの割合ごとの表）', () => {
     expect(html).not.toContain('ドル建て')
@@ -59,11 +78,24 @@ describe('6本目のページの HTML（prerender に入るもの）', () => {
     expect(html).not.toContain('コロナ')
     expect(html).not.toContain('−49.0%')
   })
-  it('本文のリンク：1本目・8本目、終わりの「関連」に3本目・2本目。診断ボタンは2つ', () => {
-    for (const p of ['bouraku-yameta-tsuzuketa', 'rebalance-shinai', 'bouraku-kaifuku-nannen', 'hoyuu-nensuu-genponware']) {
+  it('あわせて読む：8本目と3本目のリンクは新しい見出し。診断ボタンは2つ', () => {
+    for (const [p, t] of [
+      ['rebalance-shinai', 'リバランスって、本当に必要？'],
+      ['bouraku-kaifuku-nannen', '暴落したら、戻るまで何年？'],
+    ]) {
       expect(html).toContain(`href="/data/${p}"`)
+      expect(html).toContain(t)
     }
     expect(html.split('utm_content=wariai').length - 1).toBe(2)
+  })
+  it('h1 は質問「株は何割まで持っていい？」、先に結論は4つ', () => {
+    expect(html.split('<h1').length - 1).toBe(1)
+    expect(html).toContain('株は何割まで')
+    expect(html).toContain('持っていい？')
+    expect(html).toContain('先に結論')
+    for (const s of ['暴落で大きく減る', '売らなかった場合だけ', '怖い思いをする回数も多い', 'いくらまで減っても、売らずにいられるか']) {
+      expect(html).toContain(s)
+    }
   })
   it('つまみは0〜100・10刻みで、高さ44px（h-11）と aria-valuetext がある', () => {
     expect(html).toContain('min="0"')
@@ -76,7 +108,8 @@ describe('6本目のページの HTML（prerender に入るもの）', () => {
     expect(html.split('viewBox="0 0 360').length - 1).toBe(5)
     expect(html.split('w-full h-auto max-w-full').length - 1).toBe(5)
     expect(html).toContain('overflow-x-auto')
-    expect(html).not.toMatch(/(?:^|\s)w-\[\d+px\]/)
+    // 青い丸の箇条書きの飾り（w-[7px]、絶対配置で幅に影響しない）は除く
+    expect(html.replace(/w-\[7px\] h-\[7px\]/g, '')).not.toMatch(/(?:^|\s)w-\[\d+px\]/)
     expect(html).not.toMatch(/style="[^"]*width:\s*\d+px/)
   })
 })

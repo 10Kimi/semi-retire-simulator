@@ -100,7 +100,7 @@ export default function EmotionWave() {
   const color = cur.fear ? '#c81e1e' : '#0b4bd6'
 
   return (
-    <figure className="my-6 not-prose" ref={ref} aria-label="相場の上下と、気持ちの動き">
+    <figure className="my-8 not-prose" ref={ref} aria-label="相場の上下と、気持ちの動き">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         role="img"
@@ -126,7 +126,7 @@ export default function EmotionWave() {
         )}
       </svg>
       <figcaption className="flex justify-between items-center gap-3 mt-1">
-        <span className="text-sm text-slate-600">気持ちの動きを説明するための図です。</span>
+        <span className="text-sm text-slate-600">気持ちの動きのイメージ</span>
         <button
           type="button"
           onClick={play}

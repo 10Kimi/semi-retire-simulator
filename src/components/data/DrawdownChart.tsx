@@ -121,7 +121,7 @@ export default function DrawdownChart({
   const deep = dd <= -15
 
   return (
-    <figure className="my-6 not-prose" aria-label={ariaLabel}>
+    <figure className="my-8 not-prose" aria-label={ariaLabel}>
       <p className="font-bold text-gray-800">高値から、どれだけ下にいたか</p>
       <div className="flex justify-between items-baseline gap-2 whitespace-nowrap">
         <b className="text-lg text-gray-800">{monthName(startYear, c)}</b>

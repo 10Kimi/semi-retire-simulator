@@ -232,7 +232,7 @@ export default function BourakuYametaTsuzuketaPage() {
               </Link>
               ／
               <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                株の割合ごとの過去最悪の下落
+                株は何割まで持っていい？
               </Link>
               ／
               <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">

@@ -60,8 +60,7 @@ export default function WariaiSlider() {
   const label = weightLabel(w)
 
   return (
-    <figure ref={ref} className="my-6 not-prose" aria-label="株の割合ごとに、リーマンのとき1,000万円がどう動いたか">
-      <p className="m-0 font-bold text-gray-800">あなたなら、どこまで減っても売らずにいられますか？</p>
+    <figure ref={ref} className="my-8 not-prose" aria-label="株の割合ごとに、リーマンのとき1,000万円がどう動いたか">
       <p className="mt-1.5 mb-0 text-[26px] font-extrabold leading-snug text-gray-800">{label}</p>
       <label className="block text-sm text-slate-600" htmlFor="wariai-range">
         つまみを動かすと、株の割合が変わります
@@ -132,7 +131,7 @@ export default function WariaiSlider() {
           </>
         )}
       </svg>
-      <p className="mt-3.5 mb-1 font-bold text-gray-800">2007年6月の1,000万円は、いくらになった？</p>
+      <p className="mt-3.5 mb-1 font-bold text-gray-800">リーマンの直前に入れた1,000万円は？</p>
       <dl className="mb-2.5">
         <div className="flex justify-between items-baseline gap-3 border-t border-gray-200 py-2 leading-normal">
           <dt className="text-[15px]">
@@ -153,9 +152,6 @@ export default function WariaiSlider() {
           <dd className="m-0 text-[21px] font-extrabold whitespace-nowrap tabular-nums">{man(d.now)}</dd>
         </div>
       </dl>
-      <p className="text-sm text-slate-600 leading-relaxed">
-        青い線が、選んだ割合の1,000万円の動き。うすい線は、全部を株で持っていた場合。残りは利息0の現金で、毎月、元の割合に戻しています。
-      </p>
     </figure>
   )
 }

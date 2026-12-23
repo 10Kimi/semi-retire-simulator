@@ -235,7 +235,7 @@ export default function SaikouNoTsukiNogasuPage() {
                 </Link>
                 にあります。株の割合ごとの下落の深さは
                 <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株の割合ごとの過去最悪の下落
+                  株は何割まで持っていい？
                 </Link>
                 にまとめました。まとまったお金を一括で入れた人と分けて入れた人の勝ち負けは
                 <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">

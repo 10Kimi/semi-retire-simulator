@@ -281,7 +281,7 @@ export default function IkkatsuTsumitateDotchiPage() {
                 </Link>
                 、株の割合ごとの下落は
                 <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株の割合ごとの過去最悪の下落
+                  株は何割まで持っていい？
                 </Link>
                 、底でやめた人と続けた人の差は
                 <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">

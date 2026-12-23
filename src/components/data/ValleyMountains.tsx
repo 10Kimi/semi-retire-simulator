@@ -45,7 +45,7 @@ function Valley({ w, aria }: { w: number; aria: string }) {
 
 export default function ValleyMountains() {
   return (
-    <div className="my-4 not-prose">
+    <div className="my-8 not-prose">
       {ROWS.map((r) => (
         <div key={r.w}>
           <p className="mt-3.5 mb-0 flex justify-between items-baseline font-bold text-gray-800">

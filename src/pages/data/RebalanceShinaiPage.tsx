@@ -439,7 +439,7 @@ export default function RebalanceShinaiPage() {
             <DotList
               items={[
                 <Link key="a" to="/data/kabu-wariai-saiaku-geraku" className={link}>
-                  株の割合ごとの過去最悪の下落
+                  株は何割まで持っていい？
                 </Link>,
                 <Link key="b" to="/data/bouraku-yameta-tsuzuketa" className={link}>
                   暴落で積立をやめた人と続けた人
