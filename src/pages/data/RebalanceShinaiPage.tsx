@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -45,7 +46,6 @@ const FAQ = [
 /** 1万円あたりの高さ（px）。Aさんの10年後 3,920万円が棒の枠（270px）に収まる */
 const SCALE = 226 / 3920
 
-const link = 'text-[#155dfc] underline'
 
 const replayButton =
   'w-full min-h-12 px-[18px] rounded-3xl border border-slate-400 bg-white text-base font-bold leading-[1.3] text-slate-900 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-slate-900'
@@ -148,7 +148,7 @@ export default function RebalanceShinaiPage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: 'リバランスって本当に必要？' },
         ])}
       />
@@ -310,20 +310,7 @@ export default function RebalanceShinaiPage() {
               働きながら増やしている間（資産形成中）の話です。退職後の取り崩しは考え方が別なので、ここでは扱いません。
             </SS>
             <DataRiskCta page="rebalance" />
-            <SP>
-              <b>あわせて読む</b>
-            </SP>
-            <DotList
-              slim
-              items={[
-                <Link key="a" to="/data/kabu-wariai-saiaku-geraku" className={link}>
-                  株は何割まで持っていい？
-                </Link>,
-                <Link key="b" to="/data/bouraku-kaifuku-nannen" className={link}>
-                  暴落したら、戻るまで何年？
-                </Link>,
-              ]}
-            />
+            <DataNextReads slug="rebalance-shinai" />
 
             <DataH2 slim>よくある質問</DataH2>
             {FAQ.map((f) => (

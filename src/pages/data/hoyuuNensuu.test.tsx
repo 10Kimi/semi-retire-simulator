@@ -82,7 +82,9 @@ describe('2本目のページの HTML（prerender に入るもの）', () => {
     expect(html.split('utm_content=hoyuu').length - 1).toBe(2)
     expect(html).toContain('href="/data/bouraku-kaifuku-nannen"')
     expect(html).toContain('暴落したら、戻るまで何年？')
-    expect(html).toContain('href="/data/bouraku-yameta-tsuzuketa"')
+    // FI_project #236：「次に読む」3本（戻るまで何年・一括と積立・円高）
+    expect(html).toContain('href="/data/ikkatsu-tsumitate-dotchi"')
+    expect(html).toContain('href="/data/endaka-beikokukabu"')
   })
   it('横にはみ出しうる要素が無い：固定幅の指定が無く、図は viewBox で幅に合わせる', () => {
     // 青い丸の箇条書きの飾り（w-[7px]、絶対配置で幅に影響しない）は除く

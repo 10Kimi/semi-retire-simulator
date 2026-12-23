@@ -1,8 +1,10 @@
 import { describe, it, expect, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
-import { readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import appSrc from '../../App.tsx?raw'
+import prerenderSrc from '../../../scripts/prerender.ts?raw'
+import sitemapSrc from '../../../public/sitemap.xml?raw'
+import llmsSrc from '../../../public/llms.txt?raw'
 
 vi.mock('../../components/Layout', () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
@@ -11,8 +13,6 @@ vi.mock('../../components/Layout', () => ({
 import DataIndexPage, { dataIndexSchema } from './DataIndexPage'
 import { DATA_ARTICLES, DATA_GROUPS, type DataSlug } from './dataArticles'
 
-const root = resolve(__dirname, '../../..')
-const read = (p: string) => readFileSync(resolve(root, p), 'utf-8')
 const SLUGS = Object.keys(DATA_ARTICLES) as DataSlug[]
 
 const render = (el: React.ReactElement) => renderToStaticMarkup(<MemoryRouter>{el}</MemoryRouter>)
@@ -46,7 +46,7 @@ describe('/data 一覧', () => {
 })
 
 describe('Route・prerender・sitemap・llms.txt', () => {
-  const app = read('src/App.tsx')
+  const app = appSrc
   const paths = ['/data', ...SLUGS.map((s) => `/data/${s}`)]
 
   it.each(paths)('%s は App.tsx の3つの Route の組すべてにある', (p) => {
@@ -54,11 +54,11 @@ describe('Route・prerender・sitemap・llms.txt', () => {
   })
 
   it.each(paths)('%s は prerender・sitemap にある', (p) => {
-    expect(read('scripts/prerender.ts')).toContain(`'${p}',`)
-    expect(read('public/sitemap.xml')).toContain(`<loc>https://fire.largogk.jp${p}</loc>`)
+    expect(prerenderSrc).toContain(`'${p}',`)
+    expect(sitemapSrc).toContain(`<loc>https://fire.largogk.jp${p}</loc>`)
   })
 
   it('llms.txt に /data がある', () => {
-    expect(read('public/llms.txt')).toContain('https://fire.largogk.jp/data)')
+    expect(llmsSrc).toContain('https://fire.largogk.jp/data)')
   })
 })

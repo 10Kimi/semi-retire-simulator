@@ -81,7 +81,9 @@ describe('1本目のページの HTML（prerender に入るもの）', () => {
   it('診断ボタンは2つ、リンクは戻るまで何年・リバランス', () => {
     expect(count('utm_content=bouraku')).toBe(2)
     expect(html).toContain('href="/data/bouraku-kaifuku-nannen"')
-    expect(html).toContain('href="/data/rebalance-shinai"')
+    // FI_project #236：「次に読む」3本（いったん売る・戻るまで何年・株は何割）
+    expect(html).toContain('href="/data/saikou-no-tsuki-nogasu"')
+    expect(html).toContain('href="/data/kabu-wariai-saiaku-geraku"')
   })
   it('色：帯 #0f3fbf・黄色 #ffe08a・マーカー #ffe26b。黄色のマーカーは1つの章に1か所まで', () => {
     expect(html).toContain('#0f3fbf')

@@ -1,0 +1,25 @@
+import { Link } from 'react-router-dom'
+import { DataH2 } from '../../components/data/DataParts'
+import { DataArticleCard } from './DataArticleCard'
+import { DATA_ARTICLES, DATA_INDEX_PATH, NEXT_READS, type DataSlug } from './dataArticles'
+
+/** 記事の終わり：「次に読む」3本＋「ほかの質問を見る（全8本）」 */
+export function DataNextReads({ slug }: { slug: DataSlug }) {
+  const total = Object.keys(DATA_ARTICLES).length
+  return (
+    <>
+      <DataH2 slim>次に読む</DataH2>
+      <div>
+        {NEXT_READS[slug].map((s) => (
+          <DataArticleCard key={s} article={DATA_ARTICLES[s]} />
+        ))}
+      </div>
+      <Link
+        to={DATA_INDEX_PATH}
+        className="mb-6 mt-6 block rounded-xl border-2 border-[#155dfc] py-[13px] text-center font-bold text-[#155dfc] no-underline"
+      >
+        ほかの質問を見る（全{total}本）
+      </Link>
+    </>
+  )
+}

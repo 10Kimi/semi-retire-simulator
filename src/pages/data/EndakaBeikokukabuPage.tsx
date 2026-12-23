@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -88,7 +89,7 @@ export default function EndakaBeikokukabuPage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: '円高で米国株はどれだけ減ったか' },
         ])}
       />
@@ -241,29 +242,7 @@ export default function EndakaBeikokukabuPage() {
               <p>
                 1971年は1ドル360円の固定が終わる年で、1971〜2026年の約56年を通して見ると、円は2.25倍に上がった時期でした（1995年4月の84円から2026年11月の159円までで見れば円安）。この期間に円が上がっていなければ、円建ての数字はもっと良かったはずです。この先どちらに動くかは前もって分かりません。過去の数字で分かるのは、為替が効いたのは短く持ったときと暴落の月、ということです。
               </p>
-              <p>
-                暴落から元の高さに戻るまでの年数（円建て）は
-                <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                  暴落したら、戻るまで何年？
-                </Link>
-                、保有年数と元本割れは
-                <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
-                  15年持てば、本当に負けない？
-                </Link>
-                、暴落の最中に売って待った人は
-                <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
-                  暴落が怖い。いったん売る？
-                </Link>
-                にまとめました。株の割合ごとの下落は
-                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株は何割まで持っていい？
-                </Link>
-                にあります。まとまったお金を一括で入れた人と分けて入れた人の勝ち負けは
-                <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
-                  一括と積立、どっちが勝った？
-                </Link>
-                で計算しました。
-              </p>
+              <DataNextReads slug="endaka-beikokukabu" />
               <DataRiskCta page="endaka" />
             </section>
 

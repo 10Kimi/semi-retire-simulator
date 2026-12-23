@@ -91,8 +91,9 @@ describe('3本目のページの HTML（prerender に入るもの）', () => {
     expect(html.split('utm_content=kaifuku').length - 1).toBe(2)
   })
   it('あわせて読むのリンクは新しい見出し', () => {
-    expect(html).toContain('href="/data/kabu-wariai-saiaku-geraku"')
-    expect(html).toContain('株は何割まで持っていい？')
+    // FI_project #236：「次に読む」3本（暴落でやめた・いったん売る・15年持てば）
+    expect(html).toContain('href="/data/bouraku-yameta-tsuzuketa"')
+    expect(html).toContain('href="/data/saikou-no-tsuki-nogasu"')
     expect(html).toContain('href="/data/hoyuu-nensuu-genponware"')
     expect(html).toContain('15年持てば、本当に負けない？')
   })

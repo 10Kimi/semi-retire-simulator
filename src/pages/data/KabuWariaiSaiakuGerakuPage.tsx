@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
-import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
+import { Conclusion, DataH2, DataHero, Mark } from '../../components/data/DataParts'
 import { AgeBand, BigPair, Fold, HBars, SP, SS } from '../../components/data/SlimParts'
 import WariaiSlider from '../../components/data/WariaiSlider'
 import EmotionWave from '../../components/data/EmotionWave'
@@ -47,7 +48,6 @@ const SHORT_RATIOS = [100, 80, 50, 20]
 const ALL_RATIOS = [100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 0]
 const man = (n: number) => `${n.toLocaleString('ja-JP')}万円`
 
-const link = 'text-[#155dfc] underline'
 const cell = 'border-b border-slate-200 px-1 py-2 text-right leading-[1.4]'
 
 function RatioTable({ ratios, highlight = false, caption }: { ratios: number[]; highlight?: boolean; caption: string }) {
@@ -115,7 +115,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: '株の割合ごとの過去最悪の下落' },
         ])}
       />
@@ -229,20 +229,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
             />
             <SP>残高は減らなくても、買える物は減ります。守りを現金だけに任せず、債券や金なども使う考え方があります。</SP>
             <SS>2020年から2025年。債券や金を入れると、減る額はポートフォリオの構成によって変わります。</SS>
-            <SP>
-              <b>あわせて読む</b>
-            </SP>
-            <DotList
-              slim
-              items={[
-                <Link key="a" to="/data/rebalance-shinai" className={link}>
-                  リバランスって、本当に必要？
-                </Link>,
-                <Link key="b" to="/data/bouraku-kaifuku-nannen" className={link}>
-                  暴落したら、戻るまで何年？
-                </Link>,
-              ]}
-            />
+            <DataNextReads slug="kabu-wariai-saiaku-geraku" />
             <DataRiskCta page="wariai" />
 
             <DataH2 slim>よくある質問</DataH2>

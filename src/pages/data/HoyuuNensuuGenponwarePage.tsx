@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
-import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
+import { Conclusion, DataH2, DataHero, Mark } from '../../components/data/DataParts'
 import { AgeBand, HBars, SP, SS } from '../../components/data/SlimParts'
 import HoldDots from '../../components/data/HoldDots'
 import CrashWindow from '../../components/data/CrashWindow'
@@ -41,7 +42,6 @@ const FAQ = [
   },
 ]
 
-const link = 'text-[#155dfc] underline'
 const man = (n: number) => `${n.toLocaleString('ja-JP')}万円`
 const MAX_MEDIAN = Math.max(...GROWTH.map((g) => g.median))
 
@@ -61,7 +61,7 @@ export default function HoyuuNensuuGenponwarePage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: '何年持てば元本割れしなかったか' },
         ])}
       />
@@ -159,20 +159,7 @@ export default function HoyuuNensuuGenponwarePage() {
             </SP>
             <SP>だから、1つの国に頼らず、分けて持つことも大事です。</SP>
             <SS>日経平均、2024年2月に更新。配当を含まない株価。</SS>
-            <SP>
-              <b>あわせて読む</b>
-            </SP>
-            <DotList
-              slim
-              items={[
-                <Link key="a" to="/data/bouraku-kaifuku-nannen" className={link}>
-                  暴落したら、戻るまで何年？
-                </Link>,
-                <Link key="b" to="/data/bouraku-yameta-tsuzuketa" className={link}>
-                  暴落で積立をやめた人と続けた人
-                </Link>,
-              ]}
-            />
+            <DataNextReads slug="hoyuu-nensuu-genponware" />
             <DataRiskCta page="hoyuu" />
 
             <DataH2 slim>よくある質問</DataH2>

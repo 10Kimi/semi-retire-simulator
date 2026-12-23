@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
-import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
+import { Conclusion, DataH2, DataHero, Mark } from '../../components/data/DataParts'
 import { AgeBand, BigPair, Fold, HBars, SP, SS } from '../../components/data/SlimParts'
 import DrawdownChart, { type DrawdownLabel } from '../../components/data/DrawdownChart'
 import RecoveryList, { type RecoveryItem } from '../../components/data/RecoveryList'
@@ -66,7 +67,6 @@ const FAQ = [
   },
 ]
 
-const link = 'text-[#155dfc] underline'
 
 export default function BourakuKaifukuNannenPage() {
   return (
@@ -84,7 +84,7 @@ export default function BourakuKaifukuNannenPage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: '暴落から元に戻るまで何年' },
         ])}
       />
@@ -209,20 +209,7 @@ export default function BourakuKaifukuNannenPage() {
             </SP>
             <SP>だから、1つの国に頼らず、分けて持つことも大事です。</SP>
             <SS>日経平均、2024年2月に更新。配当を含まない株価。</SS>
-            <SP>
-              <b>あわせて読む</b>
-            </SP>
-            <DotList
-              slim
-              items={[
-                <Link key="a" to="/data/kabu-wariai-saiaku-geraku" className={link}>
-                  株は何割まで持っていい？
-                </Link>,
-                <Link key="b" to="/data/hoyuu-nensuu-genponware" className={link}>
-                  15年持てば、本当に負けない？
-                </Link>,
-              ]}
-            />
+            <DataNextReads slug="bouraku-kaifuku-nannen" />
             <DataRiskCta page="kaifuku" />
 
             <DataH2 slim>よくある質問</DataH2>

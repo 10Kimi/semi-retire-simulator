@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -42,7 +43,6 @@ const FAQ = [
   },
 ]
 
-const link = 'text-[#155dfc] underline'
 const GRAYTEXT = 'text-[#5b6675]'
 
 /** 入れたお金と結果の表（折りたたみの中） */
@@ -156,7 +156,7 @@ export default function BourakuYametaTsuzuketaPage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: '暴落したら、積立は止める？続ける？' },
         ])}
       />
@@ -315,20 +315,7 @@ export default function BourakuYametaTsuzuketaPage() {
             </SP>
             <SP>入場料を払えば、必ず果実があるわけではありません。だから、1つの国に頼らず、分けて持つことも大事です。</SP>
             <SS>日経平均、2024年2月に更新。配当を含まない株価。</SS>
-            <SP>
-              <b>あわせて読む</b>
-            </SP>
-            <DotList
-              slim
-              items={[
-                <Link key="a" to="/data/bouraku-kaifuku-nannen" className={link}>
-                  暴落したら、戻るまで何年？
-                </Link>,
-                <Link key="b" to="/data/rebalance-shinai" className={link}>
-                  リバランスって、本当に必要？
-                </Link>,
-              ]}
-            />
+            <DataNextReads slug="bouraku-yameta-tsuzuketa" />
             <DataRiskCta page="bouraku" />
 
             <DataH2 slim>よくある質問</DataH2>

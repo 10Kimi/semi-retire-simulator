@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -52,7 +53,6 @@ const FAQ = [
   },
 ]
 
-const link = 'text-[#155dfc] underline'
 
 export default function SaikouNoTsukiNogasuPage() {
   return (
@@ -70,7 +70,7 @@ export default function SaikouNoTsukiNogasuPage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: '暴落が怖い。いったん売る？' },
         ])}
       />
@@ -281,19 +281,7 @@ export default function SaikouNoTsukiNogasuPage() {
             </SP>
             <SP>持ち続ければ必ず報われる、ということではありません。だから、1つの国に頼らず、分けて持つことも大事です。</SP>
             <SS>日経平均、2024年2月に更新。配当を含まない株価。</SS>
-            <SP>
-              <b>あわせて読む</b>
-            </SP>
-            <DotList
-              items={[
-                <Link key="a" to="/data/bouraku-yameta-tsuzuketa" className={link}>
-                  暴落したら、積立は止める？続ける？
-                </Link>,
-                <Link key="b" to="/data/bouraku-kaifuku-nannen" className={link}>
-                  暴落したら、戻るまで何年？
-                </Link>,
-              ]}
-            />
+            <DataNextReads slug="saikou-no-tsuki-nogasu" />
             <DataRiskCta page="nogasu" />
 
             <DataH2 slim>よくある質問</DataH2>

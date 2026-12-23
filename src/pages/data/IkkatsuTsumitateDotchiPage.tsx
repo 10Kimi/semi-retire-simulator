@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
+import { DataNextReads } from './DataNextReads'
+import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
@@ -156,7 +157,7 @@ export default function IkkatsuTsumitateDotchiPage() {
       <JsonLd data={faqPageSchema(FAQ)} />
       <JsonLd
         data={breadcrumbListSchema([
-          { name: 'ツール', path: '/tools' },
+          { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
           { name: '一括と積立、どっちが勝った？' },
         ])}
       />
@@ -275,25 +276,7 @@ export default function IkkatsuTsumitateDotchiPage() {
               <p>
                 預金のままなら、目減りはしません。ただ、この計算で10年後の倍率がいちばん低かった60か月に分ける入れ方でも、中央値は2.16倍でした（円建て・配当込み、過去の結果）。一括でも分けても、途中で下がる時期はあります。先に、何%までなら売らずにいられるかを知っておけば、入れ方は後から決められます。
               </p>
-              <p>
-                暴落から元に戻るまでの年数は
-                <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                  暴落したら、戻るまで何年？
-                </Link>
-                、株の割合ごとの下落は
-                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株は何割まで持っていい？
-                </Link>
-                、底でやめた人と続けた人の差は
-                <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">
-                  暴落で積立をやめた人と続けた人
-                </Link>
-                にまとめました。入れたあと、株の割合を一度も戻さなかった人の結果は
-                <Link to="/data/rebalance-shinai" className="text-blue-600 underline">
-                  リバランスって本当に必要？
-                </Link>
-                にあります。
-              </p>
+              <DataNextReads slug="ikkatsu-tsumitate-dotchi" />
               <DataRiskCta page="ikkatsu" />
             </section>
 
