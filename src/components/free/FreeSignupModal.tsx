@@ -29,7 +29,7 @@ export default function FreeSignupModal(props: Props) {
 export function FreeSignupDialog({
   onClose,
   source = 'free',
-  heading = '診断2つと解説動画3本を無料で受け取る',
+  heading = '診断2つと解説動画6本を無料で受け取る',
   description,
   buttonLabel = 'メールアドレスを登録する →',
   showPrivacyNote = false,

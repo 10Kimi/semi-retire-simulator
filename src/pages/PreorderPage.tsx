@@ -290,7 +290,7 @@ function PlanCompare() {
       <div className={`${GRID} border-t border-gray-200`}>
         <div className="col-span-2 md:col-span-1 px-3 pt-4 pb-2 md:py-4 font-bold text-gray-800">講義の動画</div>
         <div className="px-3 py-3 md:py-4 bg-gray-50 border-x border-b border-gray-200 rounded-b-lg text-gray-500">
-          診断の見方の3本
+          先に決めておく6つのことの6本
         </div>
         <div className="px-3 py-3 md:py-4 bg-blue-50 border-x-2 border-b-2 border-blue-600 rounded-b-lg text-gray-800 font-bold">
           8本で、1〜5の全部

@@ -97,7 +97,7 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
               では、今の持ち方は、それに合っていますか？
             </>
           }
-          description="結果の見方と、ズレの確かめ方を、動画3本で無料でお届けします。1日1本ずつ、メールで届きます。"
+          description="長く続けるために、先に決めておく6つのことを、動画6本で無料でお届けします。1日1本ずつ、メールで届きます。"
           buttonLabel="メールで受け取る →"
           showPrivacyNote
         />
@@ -152,7 +152,7 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
           この段階に合っているか
         </h3>
         <p className="text-sm text-gray-700 leading-relaxed mb-4 text-left">
-          診断の見方から、今の持ち方の確かめ方までを、動画3本で無料で解説しています。メールで1日1本ずつお届けします。
+          今の持ち方の確かめ方から、暴落の日の備えまでを、動画6本で無料で解説しています。メールで1日1本ずつお届けします。
         </p>
         {formReady ? (
           <button
