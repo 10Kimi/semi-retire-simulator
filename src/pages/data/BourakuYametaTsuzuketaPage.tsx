@@ -170,7 +170,7 @@ export default function BourakuYametaTsuzuketaPage() {
           />
           <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
             <SP>
-              資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。
+              金融資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。
             </SP>
             <SP>
               その揺れは、避けて通れません。いわば、<b>入場料</b>です。

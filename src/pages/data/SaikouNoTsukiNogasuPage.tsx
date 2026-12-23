@@ -84,7 +84,7 @@ export default function SaikouNoTsukiNogasuPage() {
           />
           <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
             <SP>
-              資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。
+              金融資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。
             </SP>
             <SP>大きく落ち始めると、こう思います。「いったん降りて、落ち着いたら、また乗ればいい」。</SP>
             <Conclusion
