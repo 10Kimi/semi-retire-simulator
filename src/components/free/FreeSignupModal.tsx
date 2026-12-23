@@ -1,4 +1,5 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { trackEvent } from '../../lib/siteEvents'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router-dom'
 import { track } from '@vercel/analytics'
@@ -41,6 +42,11 @@ export function FreeSignupDialog({
   const [error, setError] = useState('')
   const attribution = getAttribution()
 
+  // 道のりの計測：フォームを開いた（FI_project #242）
+  useEffect(() => {
+    trackEvent('signup_form_open')
+  }, [])
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (busy) return
@@ -59,6 +65,7 @@ export function FreeSignupDialog({
       const json = (await res.json().catch(() => null)) as { success?: boolean } | null
       if (!res.ok || !json || json.success !== true) throw new Error('submit failed')
       track('free_signup_submitted', { source })
+      trackEvent('signup_submitted')
       markSignedUp()
       navigate('/free/thanks')
     } catch {

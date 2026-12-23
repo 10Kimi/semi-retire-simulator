@@ -4,6 +4,7 @@ import Layout from '../components/Layout'
 import { SEOHead } from '../components/seo/SEOHead'
 import { PREORDER_FORM_URL, isPreorderFormReady } from '../lib/preorderSignup'
 import { isOnSale } from '../lib/salesPhase'
+import { trackEvent } from '../lib/siteEvents'
 import {
   CardStack,
   CompareCard,
@@ -31,7 +32,7 @@ const APPLY_CLASS =
 /** 販売を始めたあとの申し込みボタン。同意のページ（/apply）へ */
 function ApplyButton() {
   return (
-    <Link to="/apply" className={APPLY_CLASS}>
+    <Link to="/apply" className={APPLY_CLASS} onClick={() => trackEvent('program_apply_click')}>
       申し込む →
     </Link>
   )
@@ -78,7 +79,7 @@ function MidPreorderButton({ onSale }: { onSale: boolean }) {
   if (onSale) {
     return (
       <div>
-        <Link to="/apply" className={MID_CLASS}>
+        <Link to="/apply" className={MID_CLASS} onClick={() => trackEvent('program_apply_click')}>
           申し込む
         </Link>
         <p className="mt-2 text-center text-xs text-gray-500">お支払いの前に、利用規約をご確認いただきます</p>
@@ -129,7 +130,12 @@ function StickyPreorderButton({ onSale }: { onSale: boolean }) {
         }`}
       >
         {onSale ? (
-          <Link to="/apply" tabIndex={show ? 0 : -1} className={MID_CLASS}>
+          <Link
+            to="/apply"
+            tabIndex={show ? 0 : -1}
+            className={MID_CLASS}
+            onClick={() => trackEvent('program_apply_click')}
+          >
             申し込む
           </Link>
         ) : (

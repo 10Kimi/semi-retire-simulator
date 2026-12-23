@@ -18,6 +18,7 @@ import {
 } from '../logic/riskDetailQuestions';
 import { calculateDetailResult } from '../logic/riskDetailScoring';
 import { saveRiskResult, loadLatestRisk } from '../lib/riskDb';
+import { trackEvent, resetPageOnce } from '../lib/siteEvents';
 import { useAuth } from '../contexts/AuthContext';
 import type { RiskAnswer, RiskResult } from '../types/risk';
 import { SEOHead } from '../components/seo/SEOHead';
@@ -143,6 +144,7 @@ export default function RiskPage() {
       const res = calculateDetailResult(validAnswers);
       setResult(res);
       setPhase('result');
+      trackEvent('risk_result'); // 結果が出たことだけ。点数・段階は送らない（#242）
       if (user && !user.user_metadata?.full_name) {
         setShowNicknameModal(true);
       }
@@ -181,6 +183,9 @@ export default function RiskPage() {
   const handleNext = useCallback(() => {
     if (!answers[questionIndex]) return;
 
+    // 道のりの計測：N問目に答えた（番号だけ。答えの中身は送らない、FI_project #242）
+    trackEvent('risk_answer', { step: questionIndex + 1 });
+
     const nextIndex = questionIndex + 1;
 
     if (nextIndex >= TOTAL_QUESTIONS) {
@@ -210,6 +215,7 @@ export default function RiskPage() {
   }, []);
 
   const handleRetry = useCallback(() => {
+    resetPageOnce('/risk'); // やり直しは、また1問目から数える（#242）
     setQuestionIndex(0);
     setAnswers(new Array(TOTAL_QUESTIONS).fill(null));
     setResult(null);

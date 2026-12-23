@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { track } from '@vercel/analytics';
+import { trackEvent } from '../../lib/siteEvents';
 import FreeSignupModal from '../free/FreeSignupModal';
 import { isSignupFormReady } from '../../lib/freeSignup';
 import {
@@ -71,6 +72,7 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
       if (openedRef.current) return;
       openedRef.current = true;
       track('risk_signup_popup_shown');
+      trackEvent('signup_popup_shown');
       setPopup({ source: 'risk_popup' });
     }, RISK_POPUP_DELAY_MS);
     return () => clearTimeout(t);

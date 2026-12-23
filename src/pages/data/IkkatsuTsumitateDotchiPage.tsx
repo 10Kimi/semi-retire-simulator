@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { trackEvent } from '../../lib/siteEvents'
 import { DataRiskCta } from './DataRiskCta'
 import { DataNextReads } from './DataNextReads'
 import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
@@ -289,7 +290,10 @@ export default function IkkatsuTsumitateDotchiPage() {
                     一度に入れるかどうかの前に、まず、
                     <Link
                       to="/risk?utm_source=data&utm_medium=page&utm_content=ikkatsu-faq"
-                      onClick={() => track('data_to_risk', { page: 'ikkatsu-faq' })}
+                      onClick={() => {
+                        track('data_to_risk', { page: 'ikkatsu-faq' })
+                        trackEvent('article_to_risk')
+                      }}
                       className="text-[#155dfc] underline"
                     >
                       リスク許容度の診断

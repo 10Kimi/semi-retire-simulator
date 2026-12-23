@@ -4,6 +4,7 @@ import Layout from '../components/Layout'
 import MarkdownContent from '../components/MarkdownContent'
 import { SEOHead } from '../components/seo/SEOHead'
 import termsText from '../content/terms.md?raw'
+import { trackEvent } from '../lib/siteEvents'
 
 // 申し込みの前の同意のページ（#146）。
 // 「次へ」で /api/checkout が作る Stripe Checkout に進む（#184）。
@@ -77,6 +78,7 @@ export default function ApplyPage() {
               type="button"
               disabled={!agreed || going}
               onClick={async () => {
+                trackEvent('apply_checkout_click')
                 setGoing(true)
                 setFailed(false)
                 const url = await startCheckout()

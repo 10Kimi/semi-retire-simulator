@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { trackEvent } from '../../lib/siteEvents'
 import { DataH2 } from '../../components/data/DataParts'
 import { DataArticleCard } from './DataArticleCard'
 import { DATA_ARTICLES, DATA_INDEX_PATH, NEXT_READS, type DataSlug } from './dataArticles'
@@ -9,7 +10,11 @@ export function DataNextReads({ slug }: { slug: DataSlug }) {
   return (
     <>
       <DataH2 slim>次に読む</DataH2>
-      <div>
+      <div
+        onClick={(e) => {
+          if ((e.target as HTMLElement).closest('a')) trackEvent('article_next_read')
+        }}
+      >
         {NEXT_READS[slug].map((s) => (
           <DataArticleCard key={s} article={DATA_ARTICLES[s]} />
         ))}

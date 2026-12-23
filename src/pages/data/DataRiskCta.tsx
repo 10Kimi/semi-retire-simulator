@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { trackEvent } from '../../lib/siteEvents'
 
 export const RISK_CTA_QUESTION = 'あなたに合う揺れは、どれくらい？'
 export const RISK_CTA_LINE1 = 'あなたのリスク許容度を'
@@ -14,7 +15,10 @@ export function DataRiskCta({ page }: { page: string }) {
       <p className="mb-3 font-bold text-gray-900 text-sm md:text-base">{RISK_CTA_QUESTION}</p>
       <Link
         to={`/risk?utm_source=data&utm_medium=page&utm_content=${page}`}
-        onClick={() => track('data_to_risk', { page })}
+        onClick={() => {
+          track('data_to_risk', { page })
+          trackEvent('article_to_risk')
+        }}
         className="inline-block max-w-full bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 md:px-8 py-4 rounded-lg transition-colors"
       >
         <span className="block whitespace-nowrap text-base">{RISK_CTA_LINE1}</span>

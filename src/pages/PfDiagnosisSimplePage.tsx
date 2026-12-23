@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { trackEvent } from '../lib/siteEvents';
 import Layout from '../components/Layout';
 import { ASSET_CLASSES } from '../logic/portfolioAllocation';
 import {
@@ -95,6 +96,7 @@ export default function PfDiagnosisSimplePage() {
   const handleInputChange = useCallback((key: string, value: string) => {
     const num = value === '' ? 0 : parseFloat(value);
     if (isNaN(num) || num < 0) return;
+    trackEvent('pf_start'); // 入力を始めたことだけ。金額・割合は送らない（#242）
     setHoldings(prev => ({ ...prev, [key]: num }));
   }, []);
 
@@ -114,6 +116,7 @@ export default function PfDiagnosisSimplePage() {
     }
 
     setPhase('result');
+    trackEvent('pf_result');
 
     // Supabase保存（fire-and-forget・失敗してもUIは止めない）
     // 金額は送らず割合だけ（D-065）

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
+import { trackEvent } from '../../lib/siteEvents'
 import { DataRiskCta } from './DataRiskCta'
 import { DataNextReads } from './DataNextReads'
 import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
@@ -307,7 +308,10 @@ export default function KabuWariaiSaiakuGerakuPage() {
                     年齢だけでは決まりません。同じ年齢でも、収入の安定、備えのお金、値下がりしたときの気持ちは、人によって違うからです。まず、
                     <Link
                       to="/risk?utm_source=data&utm_medium=page&utm_content=wariai-faq"
-                      onClick={() => track('data_to_risk', { page: 'wariai-faq' })}
+                      onClick={() => {
+                        track('data_to_risk', { page: 'wariai-faq' })
+                        trackEvent('article_to_risk')
+                      }}
                       className="text-[#155dfc] underline"
                     >
                       リスク許容度の診断
