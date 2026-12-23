@@ -8,6 +8,7 @@ vi.mock('../../components/Layout', () => ({
 
 import RebalanceShinaiPage from './RebalanceShinaiPage'
 import { HOLD, YEARLY, LAST, crashAt, monthLabel } from './rebalanceShinai'
+import { RIDE_Y } from '../../components/data/RideFigures'
 import { BUY_LINE, BUY_TRADES, RIDE_LINES, TRIO_A, TRIO_B, TRIO_BOTTOM } from './rebalanceShinaiLines'
 
 // FI_project #230・#233：8本目のデータのページ。見本（集客/下書き/データのページ8_見本.html）と文・数字・色が一致すること
@@ -92,8 +93,18 @@ describe('8本目のページの HTML（prerender に入るもの）', () => {
     expect(html).toContain('2009年6月に75万円')
     expect(html).toContain('2016年6月に48万円')
   })
-  it('前の版の表・始めの割合ごとの棒・埋める年数・1987年の表が無い', () => {
-    expect(html).not.toContain('<table')
+  it('手入れは2つの表が1つ（乗り換える・診断をやり直す）。ほかの表は無い', () => {
+    expect(html.split('<table').length - 1).toBe(1)
+    expect(html).toContain('乗り換える')
+    expect(html).toContain('診断をやり直す')
+    expect(html).toContain('あなたが耐えられる揺れも、途中で変わります')
+  })
+  it('「退職が近い人ほど」が無い。4つの揺れの縦軸は0から（v=0 で y=112、v=1560 で y=12）', () => {
+    expect(html).not.toContain('退職が近い')
+    expect(RIDE_Y(0)).toBe(112)
+    expect(RIDE_Y(1560)).toBe(12)
+  })
+  it('前の版の始めの割合ごとの棒・埋める年数・1987年の表が無い', () => {
     expect(html).not.toContain('株8割で始めた人')
     expect(html).not.toContain('約21年分')
     expect(html).not.toContain('4,392万円')

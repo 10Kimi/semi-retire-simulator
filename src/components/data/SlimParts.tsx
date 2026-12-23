@@ -137,3 +137,45 @@ export function Fold({ summary, children }: { summary: string; children: ReactNo
     </details>
   )
 }
+
+/** 「手入れは2つ」の表（1本目・8本目で共通）。見本は 集客/下書き/データのページ8_見本.html */
+export function FeeTable() {
+  const th = 'py-4 px-[6px] text-left font-normal align-middle border-b border-slate-200 text-base leading-[1.5]'
+  const td = 'py-4 px-[6px] text-center font-bold align-middle border-b border-slate-200 text-base leading-[1.5]'
+  return (
+    <table className="w-full border-collapse my-7 mb-9">
+      <thead>
+        <tr>
+          <th className="py-4 px-[6px] text-left font-bold border-b border-slate-200 text-base">変わったもの</th>
+          <th className="py-4 px-[6px] text-center font-bold border-b border-slate-200 text-base">手入れ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th className={th}>
+            市場が動いて、
+            <br />
+            揺れが変わった
+          </th>
+          <td className={td}>
+            元の揺れに戻す
+            <br />
+            <span className="text-sm font-normal text-[#5b6675]">リバランス</span>
+          </td>
+        </tr>
+        <tr className="bg-[#eaf1ff]">
+          <th className={th}>
+            暮らしが変わって、
+            <br />
+            自分が変わった
+          </th>
+          <td className={`${td} text-[#155dfc]`}>
+            乗り換える
+            <br />
+            <span className="text-sm font-normal text-[#5b6675]">診断をやり直す</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  )
+}

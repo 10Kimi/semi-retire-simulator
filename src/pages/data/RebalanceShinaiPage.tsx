@@ -4,7 +4,7 @@ import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
 import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
-import { HBars, SP, SS } from '../../components/data/SlimParts'
+import { FeeTable, HBars, SP, SS } from '../../components/data/SlimParts'
 import TwoBars from '../../components/data/TwoBars'
 import { BuySell, FourRides, ThreeLines } from '../../components/data/RideFigures'
 import { useMovie } from '../../components/data/useMovie'
@@ -229,9 +229,6 @@ export default function RebalanceShinaiPage() {
             <SP>
               持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
             </SP>
-            <SP>
-              <b>退職が近い人ほど、揺れの大きさが大事です。</b>積立で取り返す時間が、短いからです。
-            </SP>
             <DataRiskCta page="rebalance" />
 
             <DataH2 slim>4. 選んでも、揺れは勝手に変わる</DataH2>
@@ -302,6 +299,10 @@ export default function RebalanceShinaiPage() {
                 年に1回、<b>手入れをする</b>
               </li>
             </ol>
+            <SP>
+              長い旅です。市場だけでなく、<b>あなたが耐えられる揺れも、途中で変わります</b>（子どもが生まれた、収入が変わった、など）。だから、手入れは2つあります。
+            </SP>
+            <FeeTable />
             <SP>
               <Mark>いちばん速い人ではなく、ゴールまで行けた人</Mark>が、後半の果実を受け取れます。
             </SP>

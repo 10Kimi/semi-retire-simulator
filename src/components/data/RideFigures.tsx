@@ -25,7 +25,8 @@ const toPath = (pts: [number, number][]) => 'M' + pts.map(([x, y]) => `${x.toFix
 // ---------- 4つの揺れ ----------
 
 const RIDE_X = (i: number) => 6 + (i / 90) * 328
-const RIDE_Y = (v: number) => 12 + ((1560 - v) / (1560 - 400)) * 96
+/** 縦軸は0から（v=0 が下の線 y=112）。−58% が約9割減に見えないように */
+export const RIDE_Y = (v: number) => 12 + ((1560 - v) / 1560) * 100
 
 type RideDef = { key: '0' | '20' | '50' | '100'; name: string; sub: string; drop: string; color: string }
 const RIDES: RideDef[] = [
