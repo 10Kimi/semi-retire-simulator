@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { track } from '@vercel/analytics'
 
-export const RISK_CTA_QUESTION = 'あなたの配分は、暴落に耐えられますか？'
+export const RISK_CTA_QUESTION = 'あなたに合う揺れは、どれくらい？'
 export const RISK_CTA_LINE1 = 'あなたのリスク許容度を'
 export const RISK_CTA_LINE2 = '診断してみる（5分）→'
 export const RISK_CTA_NOTE = '無料・登録なし'

@@ -154,6 +154,7 @@ export default function SaikouNoTsukiNogasuPage() {
             <p>
               暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
             </p>
+            <p>資産を運用するのは、<strong>波のあるジェットコースターに乗る</strong>ようなものです。</p>
             <DataRiskCta page="nogasu" />
 
             <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">

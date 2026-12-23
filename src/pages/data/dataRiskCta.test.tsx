@@ -36,7 +36,7 @@ describe('診断ボタン（DataRiskCta）', () => {
   it('問いの文はボタンの外、ボタンの中は2行。行き先と utm はページごと', () => {
     const html = render(<DataRiskCta page="wariai" />)
     expect(html).toContain(RISK_CTA_QUESTION)
-    expect(RISK_CTA_QUESTION).toBe('あなたの配分は、暴落に耐えられますか？')
+    expect(RISK_CTA_QUESTION).toBe('あなたに合う揺れは、どれくらい？')
     expect(RISK_CTA_LINE1).toBe('あなたのリスク許容度を')
     expect(RISK_CTA_LINE2).toBe('診断してみる（5分）→')
     expect(RISK_CTA_NOTE).toBe('無料・登録なし')
@@ -73,7 +73,14 @@ describe.each(PAGES)('データのページ %s', (page, make) => {
     expect(html.split(RISK_CTA_NOTE).length - 1).toBe(n)
   })
 
+  it('1つ目のボタンの前に「波のあるジェットコースターに乗る」が1件（8本目は自前の文）', () => {
+    const key = '波のあるジェットコースターに乗る'
+    expect(html.split(key).length - 1).toBe(page === 'rebalance' ? html.split(key).length - 1 : 1)
+    if (page !== 'rebalance') expect(html.indexOf(key)).toBeLessThan(html.indexOf(RISK_CTA_QUESTION))
+  })
+
   it('古い文が残っていない', () => {
+    expect(html).not.toContain('暴落に耐えられますか')
     expect(html).not.toContain('安定・バランス・成長のどれか')
     expect(html).not.toContain('自分はどれかを5分で')
     expect(html).not.toContain('耐えられる幅')

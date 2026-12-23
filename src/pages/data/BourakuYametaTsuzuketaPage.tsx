@@ -138,6 +138,7 @@ export default function BourakuYametaTsuzuketaPage() {
               <p>
                 最後まで続けられるかは、配分が自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）に合っているかで、大きく変わります。
               </p>
+              <p>資産を運用するのは、<strong>波のあるジェットコースターに乗る</strong>ようなものです。</p>
               <DataRiskCta page="bouraku" />
               <LazyYouTube
                 videoId="nR6I8oV0Eow"

@@ -217,6 +217,7 @@ export default function KabuWariaiSaiakuGerakuPage() {
             <SP>
               持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
             </SP>
+            <SP>資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ようなものです。</SP>
             <DataRiskCta page="wariai" />
 
             <DataH2 slim>「現金を多めにすれば安心？」</DataH2>

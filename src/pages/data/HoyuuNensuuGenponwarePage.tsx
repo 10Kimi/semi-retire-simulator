@@ -150,6 +150,7 @@ export default function HoyuuNensuuGenponwarePage() {
             <SP>
               持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
             </SP>
+            <SP>資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ようなものです。</SP>
             <DataRiskCta page="hoyuu" />
 
             <DataH2 slim>「アメリカ株だからでは？」</DataH2>
