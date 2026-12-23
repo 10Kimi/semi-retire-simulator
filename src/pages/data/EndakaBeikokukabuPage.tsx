@@ -252,7 +252,7 @@ export default function EndakaBeikokukabuPage() {
                 </Link>
                 、暴落の最中に売って待った人は
                 <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
-                  上がった月を逃すとどうなるか
+                  暴落が怖い。いったん売る？
                 </Link>
                 にまとめました。株の割合ごとの下落は
                 <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">

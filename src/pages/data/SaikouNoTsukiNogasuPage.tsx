@@ -1,113 +1,60 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
+import { Fold, HBars, SP, SS } from '../../components/data/SlimParts'
+import {
+  LineA,
+  LineAB,
+  LineAC,
+  LineB,
+  LineC,
+  NumList,
+  OtherCrashes,
+  PriceLine,
+  TenMonths,
+  TimeLegend,
+  TimeRows,
+  Voices,
+} from '../../components/data/SaikouFigures'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 /**
- * データのページ4本目（FI_project #207）。
- * 数字は集客/調査/2026-12-19_最良の月を逃すと_計算.md の計算済みの値（検査役が別に計算し直して全項目一致）。
- * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
+ * データのページ4本目（FI_project #207、「いったん売る？」に作り直し #235）。
+ * 見本は 集客/下書き/データのページ4_見本.html（文・数字・色・余白・図の動きは見本のとおり）。
+ * 数字は 集客/調査/2026-12-23_いったん売って待った人_計算.md（検査役が計算し直して一致）。
+ * ブラウザでは計算しない。A・B・C は 2007年6月に1,000万円、円建て・配当込み。
  */
 
 const PATH = '/data/saikou-no-tsuki-nogasu'
 const PUBLISHED = '2026-12-19'
-const UPDATED = '2026-12-22'
+const UPDATED = '2026-12-23'
 const TITLE =
-  '上がった月を逃すとどうなる？ 670か月のうち10か月を逃しただけで、資産は3分の1になった（S&P500・1971〜2026年・円建て・配当込み）'
+  '暴落が怖い。いったん売る？ 売って買い直した人は5,664万円、持ち続けた人は9,054万円（S&P500・円建て・配当込み・2007年6月〜）'
 const DESCRIPTION =
-  'S&P500（円建て・配当込み）を1971年1月から持ち続けた資産は157倍。いちばん上がった10か月だけ逃すと53倍。上がった月は下落の最中に偏って来ていた。下がった月を避けた側、現金で待った側も並べて計算した。'
-
-type Row = { label: string; multiple: string; rate: string }
-
-const JPY_MISS: Row[] = [
-  { label: '670か月すべて持っていた', multiple: '157倍', rate: '9.5%' },
-  { label: 'いちばん上がった月を1回逃した', multiple: '138倍', rate: '9.2%' },
-  { label: '上位3か月を逃した', multiple: '107倍', rate: '8.7%' },
-  { label: '上位5か月を逃した', multiple: '86倍', rate: '8.3%' },
-  { label: '上位10か月を逃した', multiple: '53倍', rate: '7.4%' },
-  { label: '上位20か月を逃した', multiple: '23倍', rate: '5.8%' },
-]
-
-const USD_MISS: Row[] = [
-  { label: '670か月すべて持っていた', multiple: '354倍', rate: '11.1%' },
-  { label: 'いちばん上がった月を1回逃した', multiple: '315倍', rate: '10.9%' },
-  { label: '上位3か月を逃した', multiple: '252倍', rate: '10.4%' },
-  { label: '上位5か月を逃した', multiple: '205倍', rate: '10.0%' },
-  { label: '上位10か月を逃した', multiple: '133倍', rate: '9.1%' },
-  { label: '上位20か月を逃した', multiple: '66倍', rate: '7.8%' },
-]
-
-const AVOID: Row[] = [
-  { label: 'すべて持っていた', multiple: '157倍', rate: '9.5%' },
-  { label: '下位10か月を避けた', multiple: '806倍', rate: '12.7%' },
-  { label: '上位10か月を逃した', multiple: '53倍', rate: '7.4%' },
-  { label: '上位10か月と下位10か月を両方外した', multiple: '274倍', rate: '10.6%' },
-]
-
-const WAIT: Row[] = [
-  { label: 'すべて持っていた', multiple: '157倍', rate: '9.5%' },
-  { label: '高値から15%以上下にいる間だけ現金で待った', multiple: '63倍', rate: '7.7%' },
-]
+  '2007年6月に1,000万円で S&P500 を買い、リーマンでいったん売って買い直した人は2026年11月に5,664万円、持ち続けた人は9,054万円。買い直しは54で売って86、また下がった3回。大きく下がっている間に、1か月で8%以上上がった月が11回あった（円建て・配当込み）。'
 
 const FAQ = [
   {
-    q: '上昇率が高かった日（月）を逃すとどうなる？',
-    a: '1971〜2026年の S&P500（円建て・配当込み・月次）では、670か月のうち上位10か月を逃すと、資産は157倍から53倍になった。',
+    q: '暴落中は、現金で待つのはどう？',
+    a: '最高値から15%以上下にいる間だけ現金で待った人は、約56年で63倍でした。持ち続けた人は157倍です。下落は浅く済みますが、待っている間に上がった分を逃しました。',
   },
   {
-    q: 'いちばん上がった月はいつ来た？',
-    a: '下落の最中に偏っている。高値から15%以上下にいた月は全体の28%だが、上位20か月の40%がその中に来た。',
-  },
-  {
-    q: '下がった月だけ避ければいいのでは？',
-    a: '下位10か月を避けられれば806倍だったが、上がる月と下がる月は同じ時期に固まり、両方を前もって当てる必要がある。',
-  },
-  {
-    q: '暴落中は現金で待つのはどう？',
-    a: '高値から15%以上下にいる間だけ現金で待った人は63倍で、持ち続けた人（157倍）の4割だった。',
+    q: '早めに売れば、うまくいく？',
+    a: '2007年6月に始めて、15%下がった時点で売り、15%以内に戻ったら買い直した人は、2026年11月に7,137万円でした。持ち続けた人は9,054万円です。',
   },
   {
     q: '日ではなく月で計算しているのはなぜ？',
-    a: '長い期間を配当込み・円建てでそろえられるデータが月次のため。日次で見るとふれ幅はもっと大きく出る。',
+    a: '長い期間を、配当込み・円建てでそろえられるデータが月次のためです。日々の値で見ると、ふれ幅はもっと大きく出ます。',
   },
 ]
 
-function DataTable({ rows, caption, head }: { rows: Row[]; caption: string; head: string }) {
-  const cell = 'border border-gray-300 px-3 py-2'
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={cell}>{head}</th>
-            <th className={cell}>2026年11月の資産</th>
-            <th className={cell}>年率</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.label}>
-              <td className={cell}>{r.label}</td>
-              <td className={`${cell} font-bold`}>{r.multiple}</td>
-              <td className={cell}>{r.rate}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
+const link = 'text-[#155dfc] underline'
 
 export default function SaikouNoTsukiNogasuPage() {
-  const [tab, setTab] = useState<'jpy' | 'usd'>('jpy')
-  const tabCls = (on: boolean) =>
-    `px-4 py-2 rounded-md text-sm font-bold ${on ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`
-
   return (
     <>
       <SEOHead title={TITLE} description={DESCRIPTION} canonical={PATH} />
@@ -124,146 +71,244 @@ export default function SaikouNoTsukiNogasuPage() {
       <JsonLd
         data={breadcrumbListSchema([
           { name: 'ツール', path: '/tools' },
-          { name: '上がった月を逃すとどうなるか' },
+          { name: '暴落が怖い。いったん売る？' },
         ])}
       />
       <Layout>
-        <article className="bg-white pt-12 md:pt-20 pb-12 md:pb-20">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
-            <header className="space-y-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                上がった月は、いちばん怖い時期に偏って来ていた
-              </h1>
-              <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
-            </header>
+        <article className="bg-white pb-12 md:pb-20 overflow-x-clip text-slate-900 text-[17px] leading-[1.8]">
+          <DataHero
+            lead="暴落が怖い。"
+            question="いったん売る？"
+            sub="落ち着いてから買い直した人の、その後"
+            note="S&P500・円建て・配当込みで計算"
+          />
+          <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
+            <SP>
+              資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。
+            </SP>
+            <SP>大きく落ち始めると、こう思います。「いったん降りて、落ち着いたら、また乗ればいい」。</SP>
+            <Conclusion
+              slim
+              items={[
+                <>
+                  いったん売って待った人は、<b>売ったときより高く</b>買い直していた
+                </>,
+                <>
+                  大きく下がっている間に、<b>大きく上がった月が11回</b>もあった
+                </>,
+                <>
+                  「もっと下がったら買い戻す」は、<b>12回のうち7回が外れ</b>
+                </>,
+                <>
+                  だから、<Mark>怖くなっても売らずにいられる揺れ</Mark>を、先に選んでおく
+                </>,
+              ]}
+            />
 
-            <section className="space-y-4">
-              <p>約56年、670か月のうち、たった10か月。その10か月を逃しただけで、資産は3分の1になりました。</p>
-              <p>
-                円建てで見た S&amp;P500（配当込み）を1971年1月から持ち続けた人の資産は<strong> 157倍 </strong>
-                。そのうち、いちばん上がった<strong> 10か月 </strong>だけ持っていなかった人は<strong> 53倍 </strong>です。
-              </p>
-              <p>
-                そして、その上がった月は<strong>下落の最中に偏って</strong>
-                来ていました。高値から15%以上下にいた月は全体の28%なのに、上がった上位20か月のうち
-                <strong> 8か月（40%） </strong>
-                はその最中です。いちばん怖い時期に売って様子を見ていた人ほど、上がる月を取りこぼしやすかったということです。
-              </p>
-            </section>
+            <DataH2 slim>1. Aさん：怖くても、持ち続けた人</DataH2>
+            <SP>
+              Aさんは、2007年6月に、アメリカ株（S&amp;P500）を<b>1,000万円</b>分買いました。リーマン・ショックで下がり始める、直前です。
+            </SP>
+            <LineA />
+            <SP>
+              2年もしないうちに、<b>1,000万円が416万円</b>まで減りました。
+            </SP>
+            <SP>元の1,000万円に戻ったのは、2013年5月。始めてから約6年です。</SP>
+            <SP>
+              それでも売らずに持ち続けて、2026年11月には<Mark>9,054万円</Mark>になりました。
+            </SP>
 
-            <p>
-              暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
-            </p>
-            <p>資産を運用するのは、<strong>波のあるジェットコースターに乗る</strong>ようなものです。</p>
+            <DataH2 slim>2. Bさん：怖くなって、いったん売った人</DataH2>
+            <SP>
+              Bさんも、同じ2007年6月に、同じ株を<b>1,000万円</b>分買いました。違うのは、途中で売ったことです。
+            </SP>
+            <NumList
+              items={[
+                <>
+                  <b>2008年10月：売った。</b>残高が536万円まで減り、怖くなって全部売りました
+                </>,
+                <>
+                  <b>それから4年あまり：待った。</b>現金のまま、相場が落ち着くのを待ちました
+                </>,
+                <>
+                  <b>2013年2月：買い直した。</b>「もう大丈夫」と思い、536万円で買い直しました
+                </>,
+              ]}
+            />
+            <LineB />
+            <SP>待っている間、Bさんの残高は536万円のまま。それより下がる怖さは、避けられました。</SP>
+            <SP>
+              でも、買い直したときの株は、<Mark>売ったときより60%高く</Mark>なっていました。
+            </SP>
+            <SS>Bさんは、最高値から30%以上下がった月に売り、下落が15%以内に戻った月に買い直した人。</SS>
+
+            <DataH2 slim>3. 2人を比べると</DataH2>
+            <LineAB />
+            <SP>
+              始めた月も、金額も、買ったものも同じです。違いは、Bさんが途中で降りていたことだけ。降りていたのは、
+              <b>約19年のうち、たった4年あまり</b>です。
+            </SP>
+            <SP>
+              その間に上がった分の差が、あとの伸びで広がって、<Mark>最後は約3,400万円の差</Mark>になりました。
+            </SP>
+
+            <DataH2 slim>4. なぜ、もっと早く買い直せなかった？</DataH2>
+            <SP>
+              「安いうちに買えばよかったのに」と思うかもしれません。でも、一度大きな下落を味わった人には、それがいちばん難しいのです。
+            </SP>
+            <SP>
+              株の値段を、<b>暴落の前の最高値を100</b>として見てみます。
+            </SP>
+            <PriceLine />
+            <SP>
+              戻っていく途中で、<b>また下がる場面が3回</b>ありました（赤い線）。そのたびに、Bさんの心は揺れます。
+            </SP>
+            <Voices />
+            <SP>
+              54で売って、86で買い直す。<Mark>怖くなくなったときには、もう値段が上がっている</Mark>のです。
+            </SP>
+            <SS>Bさんが買い直したのは、最高値からの下落が15%以内に戻った月。かっこの中の気持ちは、想像して書いたものです。</SS>
+            <Fold summary="ほかの暴落でも、同じように何度も下がった？">
+              <SP>
+                1971年からの、ほかの4回を並べました。<b>3回は、リーマンと似ています</b>
+                。戻り始めたと思ったら、また下がっています（赤い線）。ただ、下がった回数も深さも、リーマンがいちばんでした。
+              </SP>
+              <SP>1978年だけは、いったん戻り始めると、大きく下がらずに戻りました。</SP>
+              <SP>どの回も、買い直したときには、売ったときより高くなっています。</SP>
+              <OtherCrashes />
+              <SS>
+                暴落の前の最高値（点線）を100とした値段。左の黒い点が売った月、右が買い直した月。5%以上戻したあと、また5%以上下がった所を「また下がった」と数えた。同じ数え方で、リーマンは3回。
+              </SS>
+            </Fold>
+
+            <DataH2 slim>5. 大きく下がっている間に、大きく上がった月が11回</DataH2>
+            <SP>Bさんのように降りている間に、何を逃すのか。1971年からの時間を、左から右へ、10年ずつ並べました。</SP>
+            <TimeLegend />
+            <TimeRows />
+            <SP>
+              まだ大きく下がっている間に、<Mark>1か月で8%以上も上がった月が、11回</Mark>。降りている人は、これを受け取れません。
+            </SP>
+            <SS>1か月で8%以上上がった月は、全部で27回。小さな灰色の点は、それ以外の時期に来た残りの16回。</SS>
+            <SP>
+              では、大きく上がった月を逃すと、どれくらい違うのか。<b>2000年1月に1,000万円</b>で始めて、2026年11月まで約27年の場合です。
+            </SP>
+            <HBars
+              rows={[
+                { name: 'ずっと持っていた', sub: '', value: '1億2,607万円', width: 100 },
+                { name: '3か月を逃した', sub: '', value: '8,775万円', width: 69.6, tone: 'gray' },
+                { name: '10か月を逃した', sub: '', value: '4,894万円', width: 38.8, tone: 'gray' },
+              ]}
+            />
+            <SP>
+              約27年は、322か月。そのうちの10か月は、<b>全体の約3%</b>です。
+            </SP>
+            <TenMonths />
+            <SP>
+              <Mark>たった3%の月を逃しただけで、半分以下</Mark>になります。しかも、その10か月のうち5か月は、大きく下がっている間に来ました。
+            </SP>
+            <Fold summary="下がった月だけ避けられたら？">
+              <SP>もちろん、資産はもっと増えます。ただ、大きく下がった月も、大きく上がった月も、近い時期に来ることがよくあります。</SP>
+              <SP>下がる月だけ降りて、上がる月には乗っている。それには、両方を前もって当てる必要があります。</SP>
+            </Fold>
+
+            <DataH2 slim>6. Cさん：もっと下がったら、買い戻す人</DataH2>
+            <SP>「落ち着くまで待つから、高くなる。もっと下がったところで買い戻せばいい」。そう考えた人もいます。</SP>
+            <SP>
+              Cさんも、2007年6月に<b>1,000万円</b>で始めました。決めたことは2つです。
+            </SP>
+            <DotList
+              items={[
+                <b key="a">15%下がったら、売る</b>,
+                <span key="b">
+                  <b>30%まで下がったら、買い戻す</b>（そこまで下がらなければ、最高値に戻ったときに買い直す）
+                </span>,
+              ]}
+            />
+            <LineC />
+            <NumList
+              items={[
+                <>
+                  <b>リーマン：当たり。</b>売ったときより34%安く、買い戻せました
+                </>,
+                <>
+                  <b>コロナ：外れ。</b>30%まで下がらずに回復。27%高く買い直しました。売ったときの税金が<b>449万円</b>
+                </>,
+                <>
+                  <b>2025年：外れ。</b>また、すぐに回復。23%高く買い直しました。売ったときの税金が<b>682万円</b>
+                </>,
+              ]}
+            />
+            <SS>利益が出ている株を売ると、約20%の税金がかかります。Cさんの額は、税金を引いたものです。</SS>
+            <h3 className="text-xl font-bold mt-12 mb-2">持ち続けたAさんと比べると</h3>
+            <LineAC />
+            <SP>
+              Aさんは、ずっと持ち続けて<b>9,054万円</b>。Cさんは、売り買いをくり返して<b>6,612万円</b>。
+            </SP>
+            <SP>
+              リーマンの当たりで、一度はCさんが上でした。でも、<Mark>外れるたびに高く買い直し、売るたびに税金を払って</Mark>
+              、追い抜かれました。
+            </SP>
+            <Fold summary="いつ始めても、そうなる？">
+              <SP>2000年1月に1,000万円で始めた場合も、同じでした。持ち続けた人は1億2,607万円、Cさんのやり方では9,828万円です。</SP>
+              <SP>
+                1971年からでは、売る場面が12回あり、<b>当たりが5回、外れが7回</b>でした。
+              </SP>
+            </Fold>
+            <Fold summary="NISAなら、税金はかからないのでは？">
+              <SP>はい、かかりません。その場合のCさんは8,777万円で、それでもAさんには届きません。</SP>
+              <SP>NISAで1年に買える額には上限があるので、まとまった額を一度に買い戻せないこともあります。</SP>
+            </Fold>
+            <SP>売ったその日には、当たりか外れか、だれにも分かりません。</SP>
+
+            <DataH2 slim>怖くなって売りたくなったら</DataH2>
+            <SP>途中で売ってしまうのは、気持ちが弱いからではありません。</SP>
+            <SP>
+              持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </SP>
+            <SP>
+              「全部売る」か「ひたすら耐える」かの、2つだけではありません。株の割合を下げて、<b>揺れの小さい乗り物に乗り換える</b>
+              道もあります。
+            </SP>
+            <SP>
+              乗り換えを考えるのは、暴落の最中ではなく、<Mark>落ち着いているとき</Mark>
+              です。いまが暴落の最中なら、全部売ってしまう前に、まず自分に合う揺れを確かめてください。
+            </SP>
             <DataRiskCta page="nogasu" />
 
-            <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
-              <h2 className="font-bold text-blue-900 mb-2">要点</h2>
-              <ul className="list-disc pl-5 space-y-1 text-blue-900">
-                <li>全部持っていた：157倍（年9.5%）。上位10か月を逃すと53倍（年7.4%）、上位20か月なら23倍（年5.8%）</li>
-                <li>高値から15%以上下がっている間だけ現金で待った人：63倍。待っていた189か月だけで、株は2.5倍になっていた</li>
-                <li>いちばん下がった10か月を避けられた人は806倍。ただし、どの月がそうなるかは前もって分からない</li>
-                <li>1971年1月〜2026年11月、円建て・配当込み・月平均。ドル建ても同じ傾向（下の表）</li>
-              </ul>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">上がった月を逃すと</h2>
-              <div role="tablist" className="flex gap-2">
-                <button role="tab" aria-selected={tab === 'jpy'} onClick={() => setTab('jpy')} className={tabCls(tab === 'jpy')}>
-                  円建て
-                </button>
-                <button role="tab" aria-selected={tab === 'usd'} onClick={() => setTab('usd')} className={tabCls(tab === 'usd')}>
-                  ドル建て
-                </button>
-              </div>
-              {tab === 'jpy' ? (
-                <DataTable rows={JPY_MISS} head="持ち方" caption="上がった月を逃すと（円建て）" />
-              ) : (
-                <DataTable rows={USD_MISS} head="持ち方" caption="上がった月を逃すと（ドル建て）" />
-              )}
-              <p className="text-sm text-gray-600">逃した月は現金（利息0）で持ち、ほかの月は持っていた場合。</p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">「下がった月を避ければいい」のでは？</h2>
-              <p>
-                そのとおりで、いちばん下がった10か月だけ避けられた人は<strong>806倍</strong>
-                、上がった10か月と下がった10か月を両方外した人でも<strong>274倍</strong>
-                でした。よく見る「最良の日を逃すと」の図は、この反対側を見せていません。
-              </p>
-              <DataTable rows={AVOID} head="持ち方（円建て）" caption="下がった月を避けた場合（円建て）" />
-              <p>
-                ただ、どちらの月も同じ時期に固まっています。下位10か月のうち6か月も、高値から15%以上下にいる最中でした。リーマン・ショックでは、いちばん下がった2008年10月（−25.1%）の半年後、2009年4月に3番目に上がった月（+13.5%）が来ました。下がる月だけを外して上がる月にだけ戻るには、両方を前もって当てる必要があります。
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">「下がっている間は現金で待つ」とどうなったか</h2>
-              <p>
-                当てなくてもできる待ち方もあります。高値から15%以上下がっている間だけ現金で待ち、それ以外は持っていた人です。この人の資産は<strong>63倍</strong>
-                で、持ち続けた人の157倍の4割でした。待っていた189か月のあいだに、株は<strong>2.5倍</strong>
-                になっていたからです（その月だけをつないだ伸び）。
-              </p>
-              <DataTable rows={WAIT} head="持ち方（円建て）" caption="下落の間だけ現金で待った場合（円建て）" />
-              <p className="text-sm text-gray-600">ドル建て：354倍と168倍</p>
-              <p>
-                「下がっているから、落ち着くまで待とう」は慎重に見えます。けれど過去の数字では、待っていた時期に上がる月がまとまって来ていました。まだ始めていない人が「次の暴落を待ってから」と考えるときも、同じことが言えます。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">だから、当てにいくより「売らずにいられる配分」</h2>
-              <p>
-                下落の最中は、ニュースも残高も、いちばん売りたくなる時期です。その時期に、上がる月が偏って来ていました。逃さないいちばん確かな方法は、下落の最中でも持っていられる配分を、落ち着いているうちに決めておくことです。
-              </p>
-              <p>
-                暴落から元の高さに戻るまでの年数は
-                <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
+            <DataH2 slim>ほかの国の株でも、同じ？</DataH2>
+            <SP>
+              ここまでは、米国株の結果です。戻るまでの年数は、国によって違います。日本株は、1989年末の高値を超えるまで<b>約34年</b>かかりました。
+            </SP>
+            <SP>持ち続ければ必ず報われる、ということではありません。だから、1つの国に頼らず、分けて持つことも大事です。</SP>
+            <SS>日経平均、2024年2月に更新。配当を含まない株価。</SS>
+            <SP>
+              <b>あわせて読む</b>
+            </SP>
+            <DotList
+              items={[
+                <Link key="a" to="/data/bouraku-yameta-tsuzuketa" className={link}>
+                  暴落したら、積立は止める？続ける？
+                </Link>,
+                <Link key="b" to="/data/bouraku-kaifuku-nannen" className={link}>
                   暴落したら、戻るまで何年？
-                </Link>
-                、底で売った人と続けた人の差は
-                <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">
-                  暴落で積立をやめた人と続けた人
-                </Link>
-                、どれだけ持てば負けなかったかは
-                <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
-                  15年持てば、本当に負けない？
-                </Link>
-                にまとめました。円高が重なったときの円建ての下落は
-                <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
-                  円高で米国株はどれだけ減ったか
-                </Link>
-                にあります。株の割合ごとの下落の深さは
-                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株は何割まで持っていい？
-                </Link>
-                にまとめました。まとまったお金を一括で入れた人と分けて入れた人の勝ち負けは
-                <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
-                  一括と積立、どっちが勝った？
-                </Link>
-                で計算しました。
-              </p>
-              <DataRiskCta page="nogasu" />
-            </section>
+                </Link>,
+              ]}
+            />
+            <DataRiskCta page="nogasu" />
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <h3 className="font-bold text-gray-800">{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
+            <DataH2 slim>よくある質問</DataH2>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-[17px] font-bold mt-[22px] mb-1">{f.q}</h3>
+                <SP>{f.a}</SP>
+              </div>
+            ))}
 
-            <section className="space-y-2 border-t border-gray-200 pt-6">
-              <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
-              <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。逃した月・避けた月・待った月は現金（利息0）とした。「高値から15%以上下」は、その月の前の月の値で判定。税・手数料は含まない。期間は1971年1月〜2026年11月。過去の結果であり、将来の成績を約束するものではありません。
-              </p>
-              <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
-            </section>
+            <DataH2 slim>計算の前提</DataH2>
+            <SS>
+              S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。1971年1月〜2026年11月。売っている間は利息0の現金。売り買いは月末に行い、次の月から結果に入れた。税・手数料は含まない。ただし6章のCさんは、売って利益が出た月に20.315%の税金を払うとした（損の繰り越しは使わない）。持ち続けた人の額は、売る前の額。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績を約束するものではありません。
+            </SS>
+            <SS>更新日：{UPDATED}</SS>
           </div>
         </article>
       </Layout>
