@@ -73,10 +73,10 @@ describe.each(PAGES)('データのページ %s', (page, make) => {
     expect(html.split(RISK_CTA_NOTE).length - 1).toBe(n)
   })
 
-  it('1つ目のボタンの前に「波のあるジェットコースターに乗る」が1件（8本目は自前の文）', () => {
+  it('1つ目のボタンの前に「波のあるジェットコースターに乗る」が1件', () => {
     const key = '波のあるジェットコースターに乗る'
-    expect(html.split(key).length - 1).toBe(page === 'rebalance' ? html.split(key).length - 1 : 1)
-    if (page !== 'rebalance') expect(html.indexOf(key)).toBeLessThan(html.indexOf(RISK_CTA_QUESTION))
+    expect(html.split(key).length - 1).toBe(1)
+    expect(html.indexOf(key)).toBeLessThan(html.indexOf(RISK_CTA_QUESTION))
   })
 
   it('古い文が残っていない', () => {
