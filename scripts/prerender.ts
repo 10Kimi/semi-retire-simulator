@@ -57,6 +57,7 @@ const PRERENDER_ROUTES: string[] = [
   '/tools/retirement-simulation',
   '/tools/age50s',
   '/tools/retirement',
+  '/data',
   '/data/bouraku-yameta-tsuzuketa',
   '/data/hoyuu-nensuu-genponware',
   '/data/saikou-no-tsuki-nogasu',

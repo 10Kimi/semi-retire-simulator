@@ -26,6 +26,7 @@ import RetirementSimulationLPPage from './pages/tools/RetirementSimulationLPPage
 import Age50sLPPage from './pages/tools/Age50sLPPage';
 import RetirementLPPage from './pages/tools/RetirementLPPage';
 import ToolsHubPage from './pages/tools/ToolsHubPage';
+import DataIndexPage from './pages/data/DataIndexPage';
 import BourakuYametaTsuzuketaPage from './pages/data/BourakuYametaTsuzuketaPage';
 import HoyuuNensuuGenponwarePage from './pages/data/HoyuuNensuuGenponwarePage';
 import SaikouNoTsukiNogasuPage from './pages/data/SaikouNoTsukiNogasuPage';
@@ -69,6 +70,7 @@ function App() {
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
+          <Route path="/data" element={<DataIndexPage />} />
           <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
           <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
         <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
@@ -105,6 +107,7 @@ function App() {
           <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
           <Route path="/tools/age50s" element={<Age50sLPPage />} />
           <Route path="/tools/retirement" element={<RetirementLPPage />} />
+          <Route path="/data" element={<DataIndexPage />} />
           <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
           <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
         <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
@@ -144,7 +147,8 @@ function App() {
         <Route path="/tools/retirement-simulation" element={<RetirementSimulationLPPage />} />
         <Route path="/tools/age50s" element={<Age50sLPPage />} />
         <Route path="/tools/retirement" element={<RetirementLPPage />} />
-        <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
+        <Route path="/data" element={<DataIndexPage />} />
+          <Route path="/data/bouraku-yameta-tsuzuketa" element={<BourakuYametaTsuzuketaPage />} />
         <Route path="/data/hoyuu-nensuu-genponware" element={<HoyuuNensuuGenponwarePage />} />
         <Route path="/data/saikou-no-tsuki-nogasu" element={<SaikouNoTsukiNogasuPage />} />
         <Route path="/data/bouraku-kaifuku-nannen" element={<BourakuKaifukuNannenPage />} />

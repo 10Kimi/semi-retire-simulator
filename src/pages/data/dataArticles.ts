@@ -1,0 +1,102 @@
+/**
+ * データのページ（記事）の題・1行の答え・URL をここに1つにまとめる（FI_project #236）。
+ * 一覧（/data）と、記事の終わりの「次に読む」の両方で使う。
+ * 並び・題・答えは 集客/下書き/記事の一覧とメニュー_見本.html のとおり。
+ */
+
+export type DataSlug =
+  | 'bouraku-yameta-tsuzuketa'
+  | 'saikou-no-tsuki-nogasu'
+  | 'bouraku-kaifuku-nannen'
+  | 'kabu-wariai-saiaku-geraku'
+  | 'rebalance-shinai'
+  | 'hoyuu-nensuu-genponware'
+  | 'ikkatsu-tsumitate-dotchi'
+  | 'endaka-beikokukabu'
+
+export type DataArticle = {
+  slug: DataSlug
+  /** 記事の題（質問の形） */
+  title: string
+  /** 1行の答え */
+  answer: string
+  path: string
+}
+
+function a(slug: DataSlug, title: string, answer: string): DataArticle {
+  return { slug, title, answer, path: `/data/${slug}` }
+}
+
+export const DATA_ARTICLES: Record<DataSlug, DataArticle> = {
+  'bouraku-yameta-tsuzuketa': a(
+    'bouraku-yameta-tsuzuketa',
+    '暴落したら、積立は止める？続ける？',
+    '続けた人は8,558万円、リーマンの底で降りた人は205万円',
+  ),
+  'saikou-no-tsuki-nogasu': a(
+    'saikou-no-tsuki-nogasu',
+    '暴落が怖い。いったん売る？',
+    '待った人は、売ったときより高く買い直していました',
+  ),
+  'bouraku-kaifuku-nannen': a(
+    'bouraku-kaifuku-nannen',
+    '暴落したら、戻るまで何年？',
+    '15%以上の下落は12回。真ん中で1.8年、最長6.6年',
+  ),
+  'kabu-wariai-saiaku-geraku': a(
+    'kabu-wariai-saiaku-geraku',
+    '株は何割まで持っていい？',
+    'リーマンのとき、株100%は−58%、株5割は−34%',
+  ),
+  'rebalance-shinai': a(
+    'rebalance-shinai',
+    'リバランスって、本当に必要？',
+    'この10年、放っておいた人は、株6割が9割になっていました',
+  ),
+  'hoyuu-nensuu-genponware': a(
+    'hoyuu-nensuu-genponware',
+    '15年持てば、本当に負けない？',
+    '一括なら0人。でも積立は、100人のうち5〜6人が負け',
+  ),
+  'ikkatsu-tsumitate-dotchi': a(
+    'ikkatsu-tsumitate-dotchi',
+    '一度に入れる？分ける？',
+    '一度に入れた人の勝ちは64%。1年に分けても、揺れはほぼ同じ',
+  ),
+  'endaka-beikokukabu': a(
+    'endaka-beikokukabu',
+    '円高になったら、結局損をする？',
+    '1年だと大きく動く。15年持つと、元本割れは0回',
+  ),
+}
+
+/** 一覧の分け方と並び */
+export const DATA_GROUPS: { heading: string; slugs: DataSlug[] }[] = [
+  {
+    heading: '暴落が怖い',
+    slugs: ['bouraku-yameta-tsuzuketa', 'saikou-no-tsuki-nogasu', 'bouraku-kaifuku-nannen'],
+  },
+  {
+    heading: 'どれくらい持つか迷う',
+    slugs: ['kabu-wariai-saiaku-geraku', 'rebalance-shinai', 'hoyuu-nensuu-genponware'],
+  },
+  {
+    heading: '始め方と為替で迷う',
+    slugs: ['ikkatsu-tsumitate-dotchi', 'endaka-beikokukabu'],
+  },
+]
+
+/** 記事の終わりの「次に読む」3本（自分自身を含まない） */
+export const NEXT_READS: Record<DataSlug, [DataSlug, DataSlug, DataSlug]> = {
+  'bouraku-yameta-tsuzuketa': ['saikou-no-tsuki-nogasu', 'bouraku-kaifuku-nannen', 'kabu-wariai-saiaku-geraku'],
+  'saikou-no-tsuki-nogasu': ['bouraku-yameta-tsuzuketa', 'bouraku-kaifuku-nannen', 'kabu-wariai-saiaku-geraku'],
+  'bouraku-kaifuku-nannen': ['bouraku-yameta-tsuzuketa', 'saikou-no-tsuki-nogasu', 'hoyuu-nensuu-genponware'],
+  'kabu-wariai-saiaku-geraku': ['rebalance-shinai', 'bouraku-kaifuku-nannen', 'hoyuu-nensuu-genponware'],
+  'rebalance-shinai': ['kabu-wariai-saiaku-geraku', 'bouraku-yameta-tsuzuketa', 'ikkatsu-tsumitate-dotchi'],
+  'hoyuu-nensuu-genponware': ['bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi', 'endaka-beikokukabu'],
+  'ikkatsu-tsumitate-dotchi': ['hoyuu-nensuu-genponware', 'bouraku-yameta-tsuzuketa', 'endaka-beikokukabu'],
+  'endaka-beikokukabu': ['hoyuu-nensuu-genponware', 'bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi'],
+}
+
+export const DATA_INDEX_PATH = '/data'
+export const DATA_INDEX_NAME = '長期運用に役立つ記事'
