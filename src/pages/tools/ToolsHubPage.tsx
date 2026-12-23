@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import FreePaidCompare from './FreePaidCompare'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { useAuth } from '../../contexts/AuthContext'
@@ -123,6 +124,11 @@ export default function ToolsHubPage() {
   const isLoggedIn = !!(user && user.email_confirmed_at)
   const [modalId, setModalId] = useState<string | null>(null)
   const [showInvite, setShowInvite] = useState(false)
+  // メニューの /tools#hikaku から来たとき、表の位置まで動く（Link はハッシュの位置へ自動では動かない）
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (hash === '#hikaku') document.getElementById('hikaku')?.scrollIntoView?.({ block: 'start' })
+  }, [hash])
 
   const modalTool = modalId ? TOOLS.find((t) => t.id === modalId) ?? null : null
 
@@ -361,6 +367,9 @@ export default function ToolsHubPage() {
             </p>
           </div>
         </section>
+
+        {/* 無料と有料のちがい（メニューの「有料版のツール」の行き先、FI_project #236） */}
+        <FreePaidCompare />
 
         {/* §4 SEO LP 別枠 */}
         <section className="bg-white pt-12 md:pt-20 pb-12 md:pb-20">
