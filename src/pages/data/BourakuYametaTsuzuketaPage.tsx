@@ -5,42 +5,32 @@ import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
 import LazyYouTube from '../../components/seo/LazyYouTube'
+import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
+import { FeeTable, Fold, SP, SS } from '../../components/data/SlimParts'
+import { FourRides } from '../../components/data/RideFigures'
+import { KeepStopLines, Snowballs } from '../../components/data/YametaFigures'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 /**
- * データのページ1本目（FI_project #202、第2版 #223）。
- * 数字は集客/調査/2026-12-22_同じ月に始めてやめた人と続けた人_計算.md（検算一致）。
+ * データのページ1本目（FI_project #202、第2版 #223、共通メッセージの形に作り直し #234）。
+ * 見本は 集客/下書き/データのページ1_見本.html（文・数字・色・余白・図の動きは見本のとおり）。
+ * 数字は集客/調査/2026-12-22_同じ月に始めてやめた人と続けた人_計算.md（検算一致）。増えた額＝残高−入れたお金。
  * ブラウザでは計算しない。全員が2000年1月に始め、毎月3万円、円建て・配当込み。
  */
 
 const PATH = '/data/bouraku-yameta-tsuzuketa'
 const PUBLISHED = '2026-12-17'
-const UPDATED = '2026-12-22'
-const TITLE = '暴落で積立をやめた人と続けた人 ― 27年で205万円と8,558万円の差（S&P500・円建て）'
+const UPDATED = '2026-12-23'
+const TITLE =
+  '暴落したら、積立は止める？続ける？降りた人は205万円、続けた人は8,558万円：揺れは入場料（S&P500・円建て・毎月3万円・2000年1月〜）'
 const DESCRIPTION =
-  '2000年1月から毎月3万円を S&P500 に積み立てた人。リーマンの底でやめると333万円が205万円、乗り越えて続けると969万円が8,558万円。ドットコム・リーマン・コロナの底でやめた人と比べた（円建て・配当込み）。'
-
-type Row = {
-  name: string
-  period: string
-  paid: string
-  result: string
-  ratio: string
-  bold?: boolean
-}
-
-const ROWS: Row[] = [
-  { name: 'ドットコムの底でやめた人', period: '約3年', paid: '114万円', result: '85万円', ratio: '0.75倍' },
-  { name: 'リーマンの底でやめた人', period: '約9年', paid: '333万円', result: '205万円', ratio: '0.61倍' },
-  { name: 'コロナの底でやめた人', period: '約20年', paid: '729万円', result: '1,783万円', ratio: '2.45倍' },
-  { name: '全部乗り越えた人', period: '約27年', paid: '969万円', result: '8,558万円', ratio: '8.83倍', bold: true },
-]
+  '2000年1月から毎月3万円を S&P500 に積み立てた人。リーマンの底で降りると333万円が205万円、乗り続けると969万円が8,558万円。増えたお金は後半に雪だるまのように大きくなった。揺れは入場料と考え、自分が耐えられる揺れを選ぶ話（円建て・配当込み）。'
 
 const FAQ = [
   {
     q: '暴落のとき、積立をやめた人はどうなった？',
-    a: '2000年1月に始めた場合、ドットコムの底では0.75倍、リーマンの底では0.61倍で終わりました。コロナの底では2.45倍でしたが、続けた人は8.83倍です。',
+    a: '2000年1月に始めた場合、ドットコムの底では0.75倍、リーマンの底では約0.6倍で終わりました。コロナの底では2.45倍でしたが、続けた人は8.83倍です。',
   },
   {
     q: '暴落はあと何年で戻る？',
@@ -50,42 +40,102 @@ const FAQ = [
     q: '積立は何年くらいで増え始めた？',
     a: '2000年1月に始めた場合、2012年7月までは入れたお金を下回る月がありました。',
   },
-  {
-    q: '2007年10月の高値から始めていたら？',
-    a: 'リーマンの底でやめた人は0.68倍、2026年11月まで続けた人は4.41倍でした（ドル建て・配当込み、入れたお金に対して）。',
-  },
 ]
 
-function DataTable() {
-  const th = 'border border-gray-300 px-2 md:px-3 py-2 whitespace-nowrap'
-  const td = 'border border-gray-300 px-2 md:px-3 py-2 whitespace-nowrap'
+const link = 'text-[#155dfc] underline'
+const GRAYTEXT = 'text-[#5b6675]'
+
+/** 入れたお金と結果の表（折りたたみの中） */
+const RESULTS = [
+  { name: 'ドットコムの底で降りた', sub: '約3年', paid: '114万円', result: '85万円' },
+  { name: 'リーマンの底で降りた', sub: '約9年', paid: '333万円', result: '205万円' },
+  { name: 'コロナの底で降りた', sub: '約20年', paid: '729万円', result: '1,783万円' },
+  { name: '乗り続けた', sub: '約27年', paid: '969万円', result: '8,558万円', hi: true },
+]
+
+function ResultTable() {
+  const cell = 'py-[10px] px-1 border-b border-slate-200 align-top leading-[1.5] text-[15px]'
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-xs md:text-base border-collapse">
-        <caption className="sr-only">暴落の底でやめた人と、続けた人（2000年1月から毎月3万円、円建て）</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={th}></th>
-            <th className={th}>続けた期間</th>
-            <th className={th}>入れたお金</th>
-            <th className={th}>結果</th>
-            <th className={th}>倍率</th>
+    <table className="w-full border-collapse tabular-nums">
+      <thead>
+        <tr>
+          <th className={`${cell} text-left`}></th>
+          <th className={`${cell} text-right`}>
+            入れた
+            <br />
+            お金
+          </th>
+          <th className={`${cell} text-right`}>結果</th>
+        </tr>
+      </thead>
+      <tbody>
+        {RESULTS.map((r) => (
+          <tr key={r.name} className={r.hi ? 'bg-[#eaf1ff]' : ''}>
+            <th className={`${cell} text-left font-normal`}>
+              {r.name}
+              <br />
+              <span className={`text-sm ${GRAYTEXT}`}>{r.sub}</span>
+            </th>
+            <td className={`${cell} text-right font-bold`}>{r.paid}</td>
+            <td className={`${cell} text-right font-bold`}>{r.result}</td>
           </tr>
-        </thead>
-        <tbody>
-          {ROWS.map((r) => (
-            <tr key={r.name} className={r.bold ? 'font-bold' : ''}>
-              <th scope="row" className="border border-gray-300 px-2 md:px-3 py-2 text-left font-[inherit]">
-                {r.name}
-              </th>
-              <td className={td}>{r.period}</td>
-              <td className={td}>{r.paid}</td>
-              <td className={td}>{r.result}</td>
-              <td className={td}>{r.ratio}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/** 入場料の表：乗らなかった人・降りた人・乗り続けた人 */
+function EntryFeeTable() {
+  const cell = 'py-4 px-[6px] border-b border-slate-200 text-center align-middle leading-[1.5] text-base'
+  return (
+    <table className="w-full border-collapse my-7 mb-9">
+      <thead>
+        <tr>
+          <th className={`${cell} text-left`}></th>
+          <th className={`${cell} font-bold`}>入場料</th>
+          <th className={`${cell} font-bold`}>後半の果実</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th className={`${cell} text-left font-normal`}>乗らなかった人</th>
+          <td className={`${cell} text-[#94a3b8]`}>払わない</td>
+          <td className={`${cell} text-[#94a3b8]`}>なし</td>
+        </tr>
+        <tr>
+          <th className={`${cell} text-left font-normal`}>途中で降りた人</th>
+          <td className={`${cell} font-bold`}>払った</td>
+          <td className={`${cell} font-bold text-[#c81e1e]`}>取り逃した</td>
+        </tr>
+        <tr className="bg-[#eaf1ff]">
+          <th className={`${cell} text-left font-normal`}>乗り続けた人</th>
+          <td className={`${cell} font-bold`}>払った</td>
+          <td className={`${cell} font-bold text-[#155dfc]`}>受け取った</td>
+        </tr>
+      </tbody>
+    </table>
+  )
+}
+
+/** 横の棒：入れたお金（灰色）と残高（青）。width は最長（約27年後の残高）を 100 とした % */
+type Pair = { title: string; date: string; paid: string; paidW: number; bal: string; balW: number }
+function PairBars({ item }: { item: Pair }) {
+  return (
+    <div className="mb-8">
+      <div>
+        <b className="text-[19px]">{item.title}</b> <span className={`text-sm ${GRAYTEXT}`}>{item.date}</span>
+      </div>
+      <div className="flex justify-between text-[15px] mt-2">
+        <span>入れたお金</span>
+        <b className="text-slate-600 tabular-nums">{item.paid}</b>
+      </div>
+      <div className="h-4 rounded-[3px] bg-slate-300" style={{ width: `${item.paidW}%` }} />
+      <div className="flex justify-between text-[15px] mt-2">
+        <span>残高</span>
+        <b className="text-[#155dfc] tabular-nums">{item.bal}</b>
+      </div>
+      <div className="h-4 rounded-[3px] bg-[#155dfc]" style={{ width: `${item.balW}%` }} />
     </div>
   )
 }
@@ -107,39 +157,53 @@ export default function BourakuYametaTsuzuketaPage() {
       <JsonLd
         data={breadcrumbListSchema([
           { name: 'ツール', path: '/tools' },
-          { name: '暴落で積立をやめた人と続けた人' },
+          { name: '暴落したら、積立は止める？続ける？' },
         ])}
       />
       <Layout>
-        <article className="bg-white pt-12 md:pt-20 pb-12 md:pb-20">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
-            <header className="space-y-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                長期投資の最大のリスクは、暴落時の自分
-              </h1>
-              <p className="text-lg text-gray-600">
-                暴落で積立をやめた人と続けた人 ― 27年で205万円と8,558万円の差（S&amp;P500・円建て）
-              </p>
-              <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
-            </header>
+        <article className="bg-white pb-12 md:pb-20 overflow-x-clip text-slate-900 text-[17px] leading-[1.8]">
+          <DataHero
+            lead="暴落したら、積立は"
+            question="止める？続ける？"
+            sub="途中で降りた人と、乗り続けた人のその後"
+            note="S&P500・円建て・配当込み、毎月3万円の積立で計算"
+          />
+          <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
+            <SP>
+              資産を運用するのは、<b>波のあるジェットコースターに乗る</b>ことです。
+            </SP>
+            <SP>
+              その揺れは、避けて通れません。いわば、<b>入場料</b>です。
+            </SP>
+            <Conclusion
+              slim
+              items={[
+                <>
+                  途中で降りると、入場料を払ったのに、<b>そのあとの大きな果実を取り逃す</b>
+                </>,
+                <>
+                  続けた人のお金は、<b>雪だるまのように、後半に大きく増えた</b>
+                </>,
+                <>
+                  どれくらい揺れるかは、<b>株の割合で選べる</b>
+                </>,
+                <>
+                  だから、<Mark>自分が耐えられる揺れ</Mark>を、先に選んでおく
+                </>,
+              ]}
+            />
 
-            <section className="space-y-4">
-              <p>
-                2000年1月から、毎月3万円ずつ S&amp;P500 を積み立てたとします。リーマン・ショックの底で怖くなってやめた人は、
-                <strong> 333万円が205万円 </strong>
-                になって終わりました。すべての暴落を乗り越えて続けた人は、
-                <strong> 969万円が8,558万円 </strong>
-                になっています（2026年11月、円建て・配当込み）。
-              </p>
-              <p>
-                ただ、暴落を乗り越えること自体が目的ではありません。増えたお金の約8割は、最後の約7年で生まれました。
-                <strong>複利がいちばん効く「後半」まで居続けるために、暴落を越える必要がある</strong>のです。
-              </p>
-              <p>
-                最後まで続けられるかは、配分が自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）に合っているかで、大きく変わります。
-              </p>
-              <p>資産を運用するのは、<strong>波のあるジェットコースターに乗る</strong>ようなものです。</p>
-              <DataRiskCta page="bouraku" />
+            <DataH2 slim>1. 降りた人と、乗り続けた人</DataH2>
+            <SP>全員が、2000年1月から毎月3万円を積み立てました。</SP>
+            <KeepStopLines />
+            <SP>
+              リーマンとコロナの底で降りた人の線は、そこで横ばいに。<Mark>そのあとの上りには、もう乗れません</Mark>。
+            </SP>
+            <Fold summary="入れたお金と結果を見る">
+              <ResultTable />
+            </Fold>
+            <SS>降りた人は、暴落の底で全部売り、積立も止めて、そのあと現金のまま。2026年11月まで。</SS>
+            <div className="mb-8">
               <LazyYouTube
                 videoId="nR6I8oV0Eow"
                 title="暴落で積立をやめた人と、続けた人｜複利が効く「後半」まで続けるために"
@@ -147,107 +211,139 @@ export default function BourakuYametaTsuzuketaPage() {
                 posterText="暴落を乗り越えるのは、複利が効く「後半」まで、続けるため"
                 onPlay={() => track('data_video_play', { page: 'bouraku' })}
               />
-            </section>
+            </div>
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">やめた人と、続けた人</h2>
-              <DataTable />
-              <p className="text-sm text-gray-600">
-                全員が2000年1月に始め、毎月3万円。やめた人は底の月に全部売り、積立も止めて、あとは現金のまま。
-              </p>
-              <p>
-                コロナでやめた人も、2倍以上にはなりました。でも、続けた人との差は約6,800万円です。入れたお金の差は240万円しかありません。
-              </p>
-            </section>
+            <DataH2 slim>2. 揺れは、罰金ではなく入場料</DataH2>
+            <SP>
+              暴落で残高が減ると、失敗して罰を受けたように感じます。でも、増やすために、だれもが払っている<b>入場料</b>
+              だと考えると、見え方が変わります。
+            </SP>
+            <EntryFeeTable />
+            <SP>
+              <Mark>いちばんもったいないのは、払ったあとに降りること</Mark>です。
+            </SP>
+            <SS>
+              「揺れは入場料」という考え方は、モーガン・ハウセル『サイコロジー・オブ・マネー』から。表の言葉は、上のグラフをもとにまとめたものです。
+            </SS>
 
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                13年たっても、ほとんど増えていなかった
-              </h2>
-              <p>
-                続けた人も、ずっと順調だったわけではありません。13年たった2012年12月の時点で、468万円が522万円。約27年（323か月）のうち89か月は、入れたお金を下回っていました。
-              </p>
-              <p>8,558万円は、その先まで続けた人の数字です。</p>
-            </section>
+            <DataH2 slim>3. 13年間はほとんど増えず、そのあと大きく増えた</DataH2>
+            <SP>
+              <b>2000年1月に積立を始めて、一度もやめずに、毎月3万円を続けた人</b>のその後です。
+            </SP>
+            <SP>「入れたお金」は、自分で積み立てた合計。「残高」は、それが運用でいくらになったかです。</SP>
+            <div className="my-8">
+              <PairBars item={{ title: '始めて13年後', date: '2012年12月', paid: '468万円', paidW: 5.5, bal: '522万円', balW: 6.1 }} />
+              <SP>13年続けても、増えたのは54万円だけ。ここで「やっても意味がない」と降りたくなります。</SP>
+              <SP>
+                でも、複利の威力が発揮されて、<Mark>大きく増えたのは、そのあと</Mark>でした。
+              </SP>
+              <PairBars item={{ title: '20年後', date: '2019年12月', paid: '720万円', paidW: 8.4, bal: '2,144万円', balW: 25.1 }} />
+              <PairBars item={{ title: '約27年後', date: '2026年11月', paid: '969万円', paidW: 11.3, bal: '8,558万円', balW: 100 }} />
+            </div>
 
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                増えたお金の約8割は、最後の約7年
-              </h2>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>最初の20年（2000〜2019年）で増えた分：1,424万円</li>
-                <li>そのあとの約7年（2020〜2026年11月）で増えた分：6,165万円</li>
-              </ul>
-              <p>
-                複利は、最初は小さく、後半に大きくなります。この約7年は、米国株の好調と円安も重なりました。投資家のウォーレン・バフェットも、資産の9割以上は65歳を過ぎてから増えたものでした（Barron's の分析による推計）。
-              </p>
-            </section>
+            <DataH2 slim>4. 雪だるまは、後半に大きくなる</DataH2>
+            <SP>
+              <b>ここが、長期運用のいちばんの醍醐味です。</b>
+            </SP>
+            <SP>坂の上で、小さな雪玉を転がし始めます。最初は、いくら転がしても、少ししか大きくなりません。</SP>
+            <SP>
+              でも、玉が大きくなるほど、ひと転がりでくっつく雪が増えます。
+              <b>増えたお金が、またお金を増やす。その増えた分が、また次を増やす。</b>これが<b>複利</b>です。
+            </SP>
+            <Snowballs />
+            <SS>
+              玉の大きさ＝残高。中の灰色＝自分で入れたお金。青い数字＝始めてから、そこまでに<b>増えた額</b>。
+            </SS>
+            <SP>
+              最初の20年で増えたのは、1,424万円。そのあとの<b>たった約7年で、6,165万円</b>
+              増えています。毎月の積立は、ずっと同じ3万円のままです。
+            </SP>
+            <SP>なぜ、こんなに違うのか。理由は2つあります。</SP>
+            <SP>
+              1つ目は、玉が大きくなっていたこと。同じ10%の値上がりでも、残高が522万円なら52万円、8,558万円なら<b>856万円</b>
+              増えます。
+            </SP>
+            <SP>2つ目は、最後の約7年は、米国株の好調と円安が重なったことです。</SP>
+            <SP>
+              13年間、報われないように見えた時間は、むだではありませんでした。<b>雪玉の芯を、育てていた時間</b>
+              だったのです。
+            </SP>
+            <SP>
+              <Mark>途中で降りるのは、雪玉が大きくなる手前で、転がすのをやめること</Mark>です。
+            </SP>
+            <SS>
+              玉が大きいほど、下がるときの額も大きくなります（残高8,558万円で10%下がれば、856万円減る）。だから次の「揺れの選び方」が大事です。
+            </SS>
 
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                売った人が、弱かったのではない
-              </h2>
-              <p>
-                暴落に耐えられなかったのは、持っていた配分が、その人の<strong>リスク許容度</strong>を超えていたからです。リーマンのとき、株100%の下落は −58.4%。株6割・現金4割なら −39.8% でした。後半まで居続けられるかは、始める前の配分でかなり決まります。くわしくは
-                <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                  株の割合ごとの、過去最悪の下落
-                </Link>
-                へ。
-              </p>
-              <DataRiskCta page="bouraku" />
-            </section>
+            <DataH2 slim>5. どれくらい揺れるかは、選べる</DataH2>
+            <SP>
+              揺れをなくすことはできません。でも、<b>どれくらい揺れる乗り物に乗るか</b>は、株の割合で選べます。リーマンのときの、いちばん落ちた大きさです。
+            </SP>
+            <FourRides />
+            <SP>
+              この期間の米国株では、株の割合が高いほど、揺れも果実も大きくなりました。でも、
+              <Mark>払いきれずに降りたら、果実は受け取れません</Mark>。
+            </SP>
+            <SS>2007年6月に始めて、毎月、元の割合に戻した場合。</SS>
 
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">「アメリカ株だからでは？」</h2>
-              <p>
-                そのとおりで、後から見て伸びた市場だけを選ぶと、都合のいい例になります。日本株（日経平均）は、1989年末の高値を超えるまで約34年かかりました（2024年2月。配当を含まない株価）。だから「何を持つか」の前に「暴落でも持ち続けられる配分か」が大事になります。
-              </p>
-            </section>
+            <DataH2 slim>6. 乗り物は、途中で乗り換えていい</DataH2>
+            <SP>
+              10年、20年、30年の長い旅です。<b>あなたが耐えられる揺れも、途中で変わります。</b>
+            </SP>
+            <DotList
+              slim
+              items={['子どもが生まれた、教育費が増えた', '収入や仕事が変わった', '退職が近づいた']}
+            />
+            <SP>
+              だから、旅の途中の手入れは<b>2つ</b>あります。
+            </SP>
+            <FeeTable />
+            <SP>
+              乗り換えは、降りることとは違います。<Mark>揺れを変えて、旅は続けます</Mark>。
+            </SP>
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <h3 className="font-bold text-gray-800">{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
+            <DataH2 slim>あなたが払える入場料は、どれくらい？</DataH2>
+            <SP>途中で売ってしまうのは、気持ちが弱いからではありません。</SP>
+            <SP>
+              持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </SP>
+            <DataRiskCta page="bouraku" />
 
-            <p>
-              関連：
-              <Link to="/data/hoyuu-nensuu-genponware" className="text-blue-600 underline">
-                15年持てば、本当に負けない？
-              </Link>
-              ／
-              <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                暴落したら、戻るまで何年？
-              </Link>
-              ／
-              <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
-                上がった月を逃すとどうなるか
-              </Link>
-              ／
-              <Link to="/data/endaka-beikokukabu" className="text-blue-600 underline">
-                円高で米国株はどれだけ減ったか
-              </Link>
-              ／
-              <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">
-                株は何割まで持っていい？
-              </Link>
-              ／
-              <Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">
-                一括と積立、どっちが勝った？
-              </Link>
-            </p>
+            <DataH2 slim>ほかの国の株でも、同じ？</DataH2>
+            <SP>
+              ここまでは、米国株の結果です。ほかの国でも同じとは限りません。日本株は、1989年末の高値を超えるまで<b>約34年</b>かかりました。
+            </SP>
+            <SP>入場料を払えば、必ず果実があるわけではありません。だから、1つの国に頼らず、分けて持つことも大事です。</SP>
+            <SS>日経平均、2024年2月に更新。配当を含まない株価。</SS>
+            <SP>
+              <b>あわせて読む</b>
+            </SP>
+            <DotList
+              slim
+              items={[
+                <Link key="a" to="/data/bouraku-kaifuku-nannen" className={link}>
+                  暴落したら、戻るまで何年？
+                </Link>,
+                <Link key="b" to="/data/rebalance-shinai" className={link}>
+                  リバランスって、本当に必要？
+                </Link>,
+              ]}
+            />
+            <DataRiskCta page="bouraku" />
 
-            <section className="space-y-2 border-t border-gray-200 pt-6">
-              <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
-              <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。日々の終値で見るより下落が浅く出る。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。株6割・現金4割は毎月元の割合に戻した場合（現金の利息0）。過去の結果であり、将来の成績を約束するものではありません。
-              </p>
-              <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
-            </section>
+            <DataH2 slim>よくある質問</DataH2>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-[17px] font-bold mt-[22px] mb-1">{f.q}</h3>
+                <SP>{f.a}</SP>
+              </div>
+            ))}
+
+            <DataH2 slim>計算の前提</DataH2>
+            <SS>
+              S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。日々の終値で見るより下落が浅く出る。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績を約束するものではありません。
+            </SS>
+            <SS>更新日：{UPDATED}</SS>
           </div>
         </article>
       </Layout>
