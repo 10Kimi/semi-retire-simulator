@@ -67,7 +67,8 @@ describe.each(PAGES)('データのページ %s', (page, make) => {
   it('ボタンはページの utm と同じ page で、全部同じ文', () => {
     expect(html).toContain(`utm_content=${page}`)
     const n = html.split(RISK_CTA_QUESTION).length - 1
-    expect(n).toBeGreaterThanOrEqual(2)
+    // 7本目の見本（#239）は、結論のあとに1つだけ
+    expect(n).toBeGreaterThanOrEqual(1)
     expect(html.split(RISK_CTA_LINE1).length - 1).toBe(n)
     expect(html.split(RISK_CTA_LINE2).length - 1).toBe(n)
     expect(html.split(RISK_CTA_NOTE).length - 1).toBe(n)

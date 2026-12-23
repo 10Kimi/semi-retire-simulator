@@ -1,147 +1,48 @@
-import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { track } from '@vercel/analytics'
 import { DataRiskCta } from './DataRiskCta'
 import { DataNextReads } from './DataNextReads'
 import { DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import { Conclusion, DataH2, DataHero, Mark } from '../../components/data/DataParts'
+import { HBars, SP, SS } from '../../components/data/SlimParts'
+import { SellLine, SoloLine } from '../../components/data/IkkatsuFigures'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 
 /**
- * データのページ7本目（FI_project #213）。
- * 数字は集客/調査/2026-12-20_一括と積立どっちが勝った_計算.md の計算済みの値。
+ * データのページ7本目（FI_project #213、「まとまったお金。一度に入れる？分ける？」に作り直し #239）。
+ * 見本は 集客/下書き/データのページ7_見本.html（文・数字・色・余白・図の動きは見本のとおり）。
+ * 数字は 集客/調査/2026-12-23_まとまったお金_計算.md（検査役が計算し直して一致。15年の比較も同じ）。
  * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
  */
 
 const PATH = '/data/ikkatsu-tsumitate-dotchi'
 const PUBLISHED = '2026-12-20'
-const UPDATED = '2026-12-22'
+const UPDATED = '2026-12-23'
 const TITLE =
-  '一括と積立、どっちが勝った？ S&P500を1971年から551通りで計算：一括の勝ちは64%、でも4割は途中で2割以上目減りした（円建て・配当込み）'
+  'まとまったお金。一度に入れる？分ける？ 理屈では一度に、でも暴落に耐えられないなら分ける（S&P500・円建て・配当込み・1971〜2026年）'
 const DESCRIPTION =
-  '1,000万円を一括で入れた人と12・24・60か月に分けた人を、1971年から551通りの始め方で10年後まで比べた。一括が勝ったのは64.4%。途中で2割以上目減りした割合は、一括39.9%、12か月に分けても38.5%。円建て・ドル建て。'
-
-type LehmanRow = { way: string; bottom: string; back: string; after10: string }
-
-const LEHMAN_ROWS: LehmanRow[] = [
-  { way: '一括（2007年6月）', bottom: '約416万円（−58.4%）', back: '2013年5月', after10: '約1,800万円（1.80倍）' },
-  { way: '12か月に分ける', bottom: '約481万円（−51.9%）', back: '2013年3月', after10: '約2,080万円（2.08倍）' },
-  { way: '24か月に分ける', bottom: '約646万円（−35.4%）', back: '2012年3月', after10: '約2,740万円（2.74倍）' },
-  { way: '60か月に分ける', bottom: '約859万円（−14.1%）', back: '2010年4月', after10: '約2,950万円（2.95倍）' },
-]
-
-type Row = {
-  way: string
-  win: string
-  medFinal: string
-  minFinal: string
-  medDraw: string
-  worstDraw: string
-  over20: string
-}
-
-const JPY_ROWS: Row[] = [
-  { way: '一括', win: '—', medFinal: '2.56倍', minFinal: '0.57倍', medDraw: '−13.8%', worstDraw: '−58.4%', over20: '39.9%' },
-  { way: '12か月に分ける', win: '64.4%', medFinal: '2.47倍', minFinal: '0.58倍', medDraw: '−11.0%', worstDraw: '−55.5%', over20: '38.5%' },
-  { way: '24か月に分ける', win: '66.4%', medFinal: '2.39倍', minFinal: '0.57倍', medDraw: '−11.1%', worstDraw: '−52.1%', over20: '35.4%' },
-  { way: '60か月に分ける', win: '73.5%', medFinal: '2.16倍', minFinal: '0.64倍', medDraw: '−7.2%', worstDraw: '−43.7%', over20: '26.9%' },
-]
-
-const USD_ROWS: Row[] = [
-  { way: '一括', win: '—', medFinal: '3.36倍', minFinal: '0.70倍', medDraw: '−4.4%', worstDraw: '−49.0%', over20: '26.5%' },
-  { way: '12か月に分ける', win: '76.2%', medFinal: '3.20倍', minFinal: '0.66倍', medDraw: '−3.4%', worstDraw: '−46.5%', over20: '24.7%' },
-  { way: '24か月に分ける', win: '82.4%', medFinal: '3.03倍', minFinal: '0.64倍', medDraw: '−2.6%', worstDraw: '−44.2%', over20: '23.0%' },
-  { way: '60か月に分ける', win: '83.7%', medFinal: '2.57倍', minFinal: '0.76倍', medDraw: '−1.3%', worstDraw: '−36.0%', over20: '22.3%' },
-]
+  '退職金、ボーナス、満期の定期。2007年6月に1,000万円を一度に入れた人は416万円まで減り、5年に分けた人は859万円。1971年から551通りで10年後を比べると、一度に入れた人の勝ちは64〜74%。15年では1,000万円を下回ったことが一度もなかった。でも感情は別で、耐えられないなら分けて入れる。S&P500・円建て・配当込み。'
 
 const FAQ = [
   {
-    q: '一括と積立、どっちが勝った？',
-    a: '1971〜2016年に始めた551通りで、10年後に一括が12か月に分けた人に勝ったのは64.4%（S&P500・円建て・配当込み）。ドル建てでは76.2%でした。',
+    q: '毎月の給料から積み立てるのは、損？',
+    a: 'この話とは別です。毎月入ってくるお金を、そのつど入れているので、「分けて待っている現金」がありません。ここで比べたのは、手元にまとまったお金があるときの入れ方です。',
   },
   {
-    q: '分けて入れれば、暴落で減らずに済んだ？',
-    a: 'ほとんど変わりませんでした。途中で元本から2割以上目減りしたのは、一括で39.9%、12か月に分けて38.5%（円建て・10年）。',
+    q: '退職金も、一度に入れていい？',
+    a: '一度に入れるかどうかの前に、まず、リスク許容度の診断をしてみてください。退職金は、金額が大きく、減ったときに給料で取り返しにくいお金です。自分がどこまでの揺れに耐えられるかを知ってから、資産の組み合わせを決め、入れ方は最後に決めます。数年以内に使うお金は、先に分けておきます。',
   },
   {
-    q: '何か月に分ければ目減りが浅くなった？',
-    a: '60か月（5年）に分けると、2割以上の目減りは26.9%まで減りました。その代わり、一括に負けた始め方が73.5%ありました。',
-  },
-  {
-    q: '目減りがいちばん深かったのは？',
-    a: '円建てでは2007年6月に一括で入れた人。2009年3月に−58.4%、元本に戻ったのは2013年5月、10年後は1.80倍でした。',
+    q: '分けるなら、何年がいい？',
+    a: '長く分けるほど、始めの暴落には強くなり、上がったときに増える分は小さくなりました。5年に分けた人は、551通りのうち約74%で、一度に入れた人に負けています。',
   },
 ]
 
-const th = 'border border-gray-300 px-3 py-2'
-const td = 'border border-gray-300 px-3 py-2'
-
-function LehmanTable() {
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">リーマンの前（2007年6月）に1,000万円を入れた人（円建て）</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={th}>入れ方</th>
-            <th className={th}>いちばん減ったとき（2009年3月）</th>
-            <th className={th}>元本に戻った月</th>
-            <th className={th}>10年後（2017年6月）</th>
-          </tr>
-        </thead>
-        <tbody>
-          {LEHMAN_ROWS.map((r) => (
-            <tr key={r.way}>
-              <td className={td}>{r.way}</td>
-              <td className={`${td} font-bold`}>{r.bottom}</td>
-              <td className={td}>{r.back}</td>
-              <td className={td}>{r.after10}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
-function DataTable({ rows, caption }: { rows: Row[]; caption: string }) {
-  return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm md:text-base border-collapse">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr className="bg-gray-100 text-left">
-            <th className={th}>入れ方</th>
-            <th className={th}>一括が勝った割合</th>
-            <th className={th}>10年後の倍率（中央値）</th>
-            <th className={th}>10年後の倍率（最小）</th>
-            <th className={th}>目減り（中央値）</th>
-            <th className={th}>目減り（最悪）</th>
-            <th className={th}>2割以上目減りした割合</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.way}>
-              <td className={td}>{r.way}</td>
-              <td className={`${td} font-bold`}>{r.win}</td>
-              <td className={td}>{r.medFinal}</td>
-              <td className={td}>{r.minFinal}</td>
-              <td className={td}>{r.medDraw}</td>
-              <td className={td}>{r.worstDraw}</td>
-              <td className={`${td} font-bold`}>{r.over20}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
-}
-
 export default function IkkatsuTsumitateDotchiPage() {
-  const [tab, setTab] = useState<'jpy' | 'usd'>('jpy')
-
   return (
     <>
       <SEOHead title={TITLE} description={DESCRIPTION} canonical={PATH} />
@@ -158,145 +59,254 @@ export default function IkkatsuTsumitateDotchiPage() {
       <JsonLd
         data={breadcrumbListSchema([
           { name: DATA_INDEX_NAME, path: DATA_INDEX_PATH },
-          { name: '一括と積立、どっちが勝った？' },
+          { name: 'まとまったお金。一度に入れる？分ける？' },
         ])}
       />
       <Layout>
-        <article className="bg-white pt-12 md:pt-20 pb-12 md:pb-20">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
-            <header className="space-y-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                1971年から、12か月に分けても、途中で2割以上目減りした人は40%から39%にしか減らなかった
-              </h1>
-              <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
-            </header>
+        <article className="bg-white pb-12 md:pb-20 overflow-x-clip text-slate-900 text-[17px] leading-[1.8]">
+          <DataHero
+            lead="まとまったお金。"
+            question={
+              <>
+                一度に入れる？
+                <br />
+                分ける？
+              </>
+            }
+            sub="退職金、ボーナス、満期の定期"
+            note="S&P500・円建て・配当込みで計算"
+          />
+          <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
+            <SP>
+              <b>金融資産を運用するのは、波のあるジェットコースターに乗る</b>
+              ことです。上がり下がりの大きさを、ここでは「揺れ」と呼びます。
+            </SP>
+            <SP>まとまったお金があると、迷います。「一度に入れて、すぐ暴落したら？」「分けて入れれば、安心？」</SP>
+            <Conclusion
+              slim
+              items={[
+                <>
+                  理屈では、<b>一度に入れたほうが、増えやすい</b>。経済がこれからも大きくなり、15年以上持てるなら
+                </>,
+                <>
+                  でも、感情は別。<Mark>入れた直後の暴落に耐えられないなら、分けて入れる</Mark>
+                </>,
+                <>
+                  どちらでも、<b>自分に合う揺れにしておく</b>。入れ終わったあとの暴落は、入れ方では防げない
+                </>,
+                <>
+                  揺れは、あとからずれていく。<b>リバランスで戻す</b>
+                </>,
+              ]}
+            />
 
-            <section className="space-y-4">
-              <p>
-                ボーナス、満期の定期、退職金の1,000万円。12か月に分けて入れれば安全だと思っていませんか。1971年からの
-                S&amp;P500（配当込み・円建て）で、1,000万円を入れた551通りの始め方を10年後まで追うと、途中で2割以上目減りした人は、一括の
-                <strong> 39.9% </strong>に対して、12か月に分けても<strong> 38.5% </strong>でした。
-              </p>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>
-                  <strong>分けても、目減りする怖さはほとんど変わらなかった</strong>
-                  （2割以上の目減り：一括39.9%、12か月38.5%）
+            <DataH2 slim>1. Aさん：一度に、全部入れた人</DataH2>
+            <SP>
+              Aさんは、2007年6月に、<b>1,000万円</b>を全部、アメリカ株（S&amp;P500）に入れました。リーマン・ショックで下がり始める、直前です。
+            </SP>
+            <SoloLine who="A" />
+            <SP>
+              いちばん運の悪い時期でした。2年もたたないうちに、資産額は<b>416万円</b>まで目減り。10年後には、1,795万円になりました。
+            </SP>
+
+            <DataH2 slim>2. Bさん：1年に分けて入れた人</DataH2>
+            <SP>
+              Bさんは、「一度に入れるのは怖い」と思いました。同じ1,000万円を、<b>12か月に分けて</b>、毎月約83万円ずつ入れました。
+            </SP>
+            <SoloLine who="B" />
+            <SP>
+              それでも、資産額は<b>481万円</b>まで目減りしました。Aさんの416万円と、あまり変わりません。
+            </SP>
+            <SP>
+              <Mark>暴落が来たときには、もう全部入れ終わっていた</Mark>からです。
+            </SP>
+
+            <DataH2 slim>3. Cさん：5年に分けて入れた人</DataH2>
+            <SP>
+              Cさんは、もっと慎重でした。<b>5年（60か月）に分けて</b>、毎月約17万円ずつ入れました。
+            </SP>
+            <SoloLine who="C" />
+            <SP>
+              いちばん減ったときでも、<b>859万円</b>
+              。暴落のとき、まだ多くが現金のままだったからです。安くなった株も買えて、10年後は2,947万円。3人の中で、いちばん増えました。
+            </SP>
+
+            <DataH2 slim>4. では、5年に分けるのが正解？</DataH2>
+            <SP>そうとは限りません。3人が始めたのは、暴落の直前でした。</SP>
+            <SP>
+              <b>上がり続けた時期</b>なら、逆になります。10年前（2016年11月）に始めた場合です。
+            </SP>
+            <HBars
+              rows={[
+                { name: 'Aさん', sub: '一度に全部', value: '5,867万円', width: 100 },
+                { name: 'Bさん', sub: '1年に分けた', value: '5,138万円', width: 87.6, tone: 'gray' },
+                { name: 'Cさん', sub: '5年に分けた', value: '4,109万円', width: 70, tone: 'gray' },
+              ]}
+            />
+            <SP>
+              分けている間、残りのお金は現金のまま。<Mark>株が上がっても、増えません</Mark>。
+            </SP>
+            <SP>1971年から551通りの始め方で、10年後をくらべると、こうなりました。</SP>
+            <HBars
+              rows={[
+                { name: 'Bさんに、Aさんが勝った', sub: '1年に分けた人との比較', value: '64%', width: 64 },
+                { name: 'Cさんに、Aさんが勝った', sub: '5年に分けた人との比較', value: '74%', width: 74 },
+              ]}
+            />
+            <SP>
+              過去には、<b>一度に入れたほうが、増えたことが多い</b>
+              。でも、始めた時期によって、勝ち負けは変わります。暴落の直前かどうかは、入れるときには分かりません。
+            </SP>
+
+            <DataH2 slim>5. 15年以上持てるなら、理屈では一度に</DataH2>
+            <SP>経済が大きくなれば、会社の利益も増え、株価も長い目では上がっていく。長期投資は、そう考えて続けるものです。</SP>
+            <SP>
+              それなら、早く入れたお金ほど、長く育ちます。<b>15年後の額</b>（真ん中）をくらべました。
+            </SP>
+            <HBars
+              rows={[
+                { name: 'Aさん', sub: '一度に全部', value: '約3,720万円', width: 100 },
+                { name: 'Bさん', sub: '1年に分けた', value: '約3,630万円', width: 97.6, tone: 'gray' },
+                { name: 'Cさん', sub: '5年に分けた', value: '約3,180万円', width: 85.6, tone: 'gray' },
+              ]}
+            />
+            <SP>
+              一度に入れた人は、15年後に1,000万円を下回ったことが、<b>一度もありませんでした</b>。いちばん悪くて、1,246万円です。
+            </SP>
+            <SP>
+              ただし、これはアメリカ株の、過去の結果です。日本の株は、1989年の高値に戻るまで、<b>約34年</b>
+              かかりました。1つの国だけに頼らないことも、大事です。
+            </SP>
+            <SS>
+              1971年から、始める月をずらした491通り。15年後に1,000万円を下回った回数は、1年に分けた人が0回、5年に分けた人が12回。
+            </SS>
+
+            <DataH2 slim>6. でも、感情は別でした</DataH2>
+            <SP>このサイトの運営者の体験です。</SP>
+            <div className="my-7 border-l-[3px] border-[#155dfc] py-[2px] pl-4">
+              <SP>
+                過去に、まとまったお金を一気に入れ、毎日大きく減っていく画面を見て、長期投資と決めていたのに、売ってしまいました。
+              </SP>
+              <SP className="!mb-0">
+                知識は、あったつもりでした。でもその場では、<b>知識より気持ちのほうが強かった</b>。
+              </SP>
+            </div>
+            <SP>
+              一度に入れたことが、間違いだったのではありません。<Mark>自分が耐えられる以上の、絶叫系に乗ってしまった</Mark>のです。
+            </SP>
+
+            <DataH2 slim>7. Dさん：底で、売ってしまった人</DataH2>
+            <SP>同じことを、リーマンでしてしまった人を、Dさんとします。</SP>
+            <SP>
+              Dさんも、Aさんと同じ日に、1,000万円を一度に入れました。違うのは、1つだけ。
+              <b>416万円まで減ったところで、怖くなって全部売りました</b>。「これ以上減ったら、もう耐えられない」。
+            </SP>
+            <SellLine />
+            <SP>
+              売った時点で、<b style={{ color: '#c81e1e' }}>584万円の損</b>
+              が決まりました。そのあとの上りには乗れず、お金は416万円のまま。売らなかったAさんは、10年後に<b>1,795万円</b>でした。
+            </SP>
+            <SP>
+              4人の中で、いちばんの負けは、Dさんです。同じ日に、同じ入れ方をしたAさんの、<b>4分の1以下</b>。違いは、途中で売ったことだけです。
+            </SP>
+            <SP>
+              <Mark>いちばん避けたいのは、怖くなって底で売ってしまうこと（狼狽売り）</Mark>です。
+            </SP>
+            <SS>
+              Dさんは、売ったあと買い直さず、利息0の現金で持っていた場合。「これ以上減ったら」は、想像して書いたものです。
+            </SS>
+
+            <DataH2 slim>8. Dさんに、ならないために</DataH2>
+            <SP>
+              Dさんが売ったのは、自分が耐えられる大きさを超えて、減ったからです。それなら、<b>減る大きさを、小さくしておく</b>
+              。方法は2つあります。
+            </SP>
+            <SP>
+              1つは、<b>分けて入れる</b>。もう1つは、<b>株だけで持たず、値動きの違う資産に分ける</b>
+              。2つ目は、いちばん簡単な例として、半分を現金にした場合で見てみます。
+            </SP>
+            <SP>
+              10年のあいだに、<b>1,000万円が800万円以下になった</b>（2割以上目減りした）ことがある割合をくらべます。
+            </SP>
+            <HBars
+              rows={[
+                { name: '株100%を、一度に', sub: 'Aさん', value: '40%', width: 100, tone: 'gray' },
+                { name: '株100%を、1年に分けて', sub: 'Bさん', value: '38%', width: 95, tone: 'gray' },
+                { name: '株100%を、5年に分けて', sub: 'Cさん', value: '27%', width: 67.5, tone: 'gray' },
+                { name: '株5割・現金5割を、一度に', sub: '', value: '14%', width: 35 },
+              ]}
+            />
+            <SP>
+              1年に分けても、40%が38%になっただけ。5年に分けると、27%。半分を現金にすると、一度に入れても<b>14%</b>でした。
+            </SP>
+            <SP>
+              5年に分けたCさんは、始めてすぐの暴落には、いちばん強い人でした。でも、<b>分ける効果は、入れ終わるまで</b>
+              。入れ終われば、Aさんと同じ乗り物です。<Mark>資産の組み合わせは、そのあともずっと効きます</Mark>。
+            </SP>
+            <SP>
+              ただし、揺れを小さくすると、増え方も小さくなります。10年後の額の真ん中は、株100%なら<b>2,564万円</b>、株5割なら
+              <b>1,651万円</b>でした。
+            </SP>
+            <SS>
+              株と現金だけの2つにしたのは、計算を簡単にするためで、おすすめの持ち方ではありません。実際には、株・債券・金など、もっと多くの種類に分けます。どの資産が、いつ下がるかは、誰にも当てられないからです。5つ以上が基本です。2007年6月に株5割で始めた場合、いちばん減ったときは658万円（Aさん416万円、Cさん859万円）。株5割は、毎月、元の割合に戻した場合。
+            </SS>
+
+            <DataH2 slim>結論：まとまったお金がある人は、どうする？</DataH2>
+            <div className="bg-[#eaf1ff] rounded-[10px] text-slate-900 px-5 pt-[22px] pb-[10px] mb-8">
+              <b>入れるのは、数年以内に使わないお金だけ。そのうえで</b>
+              <ol className="mt-[14px] mb-2 pl-[1.4em] list-decimal marker:font-extrabold marker:text-[#155dfc]">
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>理屈では、一度に入れる。</b>経済がこれからも大きくなり、15年以上持てるなら、早く入れたほうが増えやすい
                 </li>
-                <li>
-                  <strong>勝ち負けは、一括が64.4%で勝った</strong>（12か月に分けた人に対して、10年後）
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>でも、感情は別。</b>
+                  入れた直後に大きく減ったら耐えられない、と思うなら、分けて入れる。いつまでに入れ終えるかを、先に決めておく
                 </li>
-                <li>
-                  60か月（5年）に分けると、2割以上の目減りは26.9%まで減りました。その代わり、一括に負けた始め方が73.5%ありました
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>どちらでも、自分に合う揺れにしておく。</b>
+                  株・債券・金など、値動きの違う資産を、5つ以上に分ける。それでも暴落で減ることはあるので、減る大きさが自分に合う組み合わせにする
                 </li>
-              </ul>
-              <p>
-                分けるかどうかで、下がる怖さはあまり変わらなかった。だから先に知っておきたいのは、どこまで下がっても売らずにいられるかです。
-              </p>
-              <p>
-                暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
-              </p>
-              <p>金融資産を運用するのは、<strong>波のあるジェットコースターに乗る</strong>ようなものです。</p>
-              <DataRiskCta page="ikkatsu" />
-            </section>
+                <li className="mb-[14px] leading-[1.7]">
+                  <b>ずれたら、戻す。</b>
+                  市場が動くと、割合は勝手に変わり、揺れも変わる。半年〜1年に1回、元の割合に戻す（リバランス）。暮らしが変わったら、合う揺れから選び直す
+                </li>
+              </ol>
+            </div>
+            <SP>途中で売ってしまうのは、気持ちが弱いからではありません。</SP>
+            <SP>
+              持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </SP>
+            <DataRiskCta page="ikkatsu" />
 
-            <section className="bg-blue-50 border-l-4 border-blue-500 py-5 px-6">
-              <h2 className="font-bold text-blue-900 mb-2">要点</h2>
-              <ul className="list-disc pl-5 space-y-1 text-blue-900">
-                <li>一括が勝った割合（10年後）：12か月に分けた人に64.4%、24か月に66.4%、60か月に73.5%（円建て）</li>
-                <li>途中で元本から2割以上目減りした割合：一括39.9%／12か月38.5%／24か月35.4%／60か月26.9%</li>
-                <li>S&amp;P500・円建て・配当込み・月平均、始めの月は1971年1月〜2016年11月の551通り。入れる前のお金は利息0の現金</li>
-              </ul>
-            </section>
+            <DataNextReads slug="ikkatsu-tsumitate-dotchi" />
 
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                リーマンの前に入れた人（1,000万円、円建て）
-              </h2>
-              <LehmanTable />
-              <p className="text-sm text-gray-600">
-                円建てで目減りがいちばん深かった始めの月の例。こういう月は、分けた人が勝ちました。ただし551通り全体では、一括のほうが多く勝っています。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                416万円の画面を、毎日見て持ち続けられますか
-              </h2>
-              <p>このサイトの運営者の体験です。</p>
-              <p>
-                過去に、まとまったお金を一気に入れ、毎日大きく減っていく画面を見て、長期投資と決めていたのに、売ってしまいました。知識は、あったつもりでした。でもその場では、知識より気持ちのほうが強かった。
-              </p>
-              <p>
-                一括か分けるかより先に知っておきたいのは、自分が何%まで下がっても売らずにいられるかです。預金のままでいるかどうかも、この幅で決まります。
-              </p>
-              <DataRiskCta page="ikkatsu" />
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">
-                入れ方ごとの、勝ち負けと目減り（10年後）
-              </h2>
-              <div role="tablist" className="flex gap-2">
-                <button
-                  role="tab"
-                  aria-selected={tab === 'jpy'}
-                  onClick={() => setTab('jpy')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'jpy' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  円建て
-                </button>
-                <button
-                  role="tab"
-                  aria-selected={tab === 'usd'}
-                  onClick={() => setTab('usd')}
-                  className={`px-4 py-2 rounded-md text-sm font-bold ${tab === 'usd' ? 'bg-gray-800 text-white' : 'bg-gray-100 text-gray-700'}`}
-                >
-                  ドル建て
-                </button>
+            <DataH2 slim>よくある質問</DataH2>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-[17px] font-bold mt-[22px] mb-1">{f.q}</h3>
+                {f.q.startsWith('退職金') ? (
+                  <SP>
+                    一度に入れるかどうかの前に、まず、
+                    <Link
+                      to="/risk?utm_source=data&utm_medium=page&utm_content=ikkatsu-faq"
+                      onClick={() => track('data_to_risk', { page: 'ikkatsu-faq' })}
+                      className="text-[#155dfc] underline"
+                    >
+                      リスク許容度の診断
+                    </Link>
+                    をしてみてください。退職金は、金額が大きく、減ったときに給料で取り返しにくいお金です。自分がどこまでの揺れに耐えられるかを知ってから、資産の組み合わせを決め、入れ方は最後に決めます。数年以内に使うお金は、先に分けておきます。
+                  </SP>
+                ) : (
+                  <SP>{f.a}</SP>
+                )}
               </div>
-              {tab === 'jpy' ? (
-                <DataTable rows={JPY_ROWS} caption="入れ方ごとの勝ち負けと目減り（円建て・10年後）" />
-              ) : (
-                <DataTable rows={USD_ROWS} caption="入れ方ごとの勝ち負けと目減り（ドル建て・10年後）" />
-              )}
-              <p className="text-sm text-gray-600">
-                S&amp;P500・配当込み・月平均。始めの月 1971年1月〜2016年11月の551通り。目減り＝10年の間で、残高（入れた分＋まだ入れていない現金）が1,000万円をいちばん下回ったときの割合。
-              </p>
-            </section>
+            ))}
 
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">20年持った人では</h2>
-              <p>
-                20年後で見ても、一括が勝った割合は12か月に64.3%、60か月に71.2%（円建て、431通り）。20年後の倍率は、いちばん悪い始め方でも一括で2.55倍でした。ただし途中で2割以上目減りした割合は、一括で47.3%、12か月に分けても46.2%。長く持つほど、一度は大きな下落に出会っています。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">今は預金が多い人へ</h2>
-              <p>
-                預金のままなら、目減りはしません。ただ、この計算で10年後の倍率がいちばん低かった60か月に分ける入れ方でも、中央値は2.16倍でした（円建て・配当込み、過去の結果）。一括でも分けても、途中で下がる時期はあります。先に、何%までなら売らずにいられるかを知っておけば、入れ方は後から決められます。
-              </p>
-              <DataNextReads slug="ikkatsu-tsumitate-dotchi" />
-              <DataRiskCta page="ikkatsu" />
-            </section>
-
-            <section className="space-y-4">
-              <h2 className="text-2xl md:text-3xl font-bold text-gray-800">よくある質問</h2>
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <h3 className="font-bold text-gray-800">{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
-
-            <section className="space-y-2 border-t border-gray-200 pt-6">
-              <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
-              <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。分ける入れ方は毎月同じ額を入れ、入れる前のお金は利息0の現金とした。税・手数料は含まない。月平均なので、日々の値で見るより下落が浅く出る。期間は1971年1月〜2026年11月。過去の結果であり、将来の成績を約束するものではありません。特定の入れ方や商品を勧めるものではありません。
-              </p>
-              <p className="text-sm text-gray-600">更新日：{UPDATED}</p>
-            </section>
+            <DataH2 slim>計算の前提</DataH2>
+            <SS>
+              S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。始めの月は、10年後の比較が1971年1月〜2016年11月の551通り、15年後の比較が1971年1月〜2011年11月の491通り。分ける人は毎月同じ額を入れ、入れる前のお金は利息0の現金。資産額は、まだ入れていない現金も含む。税・手数料は含まない。途中で引き出さない場合。月平均なので、日々の値で見るより下落が浅く出る。2026年10・11月の配当は直前の値で延長。過去の結果であり、将来の成績を約束するものではありません。
+            </SS>
+            <SS>更新日：{UPDATED}</SS>
           </div>
         </article>
       </Layout>

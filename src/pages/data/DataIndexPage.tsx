@@ -9,7 +9,7 @@ import { DATA_ARTICLES, DATA_GROUPS, DATA_INDEX_NAME, DATA_INDEX_PATH } from './
 
 const TITLE = '長期運用に役立つ記事｜お金の不安を、質問から探す'
 const DESCRIPTION =
-  '暴落が怖い、株は何割まで持っていい、一度に入れる？分ける？ 長期運用の迷いに、50年以上のデータを分析して解説する記事を、質問から探せます。'
+  '暴落が怖い、株は何割まで持っていい、まとまったお金は一度に入れる？分ける？ 長期運用の迷いに、50年以上のデータを分析して解説する記事を、質問から探せます。'
 
 const ORIGIN = 'https://fire.largogk.jp'
 

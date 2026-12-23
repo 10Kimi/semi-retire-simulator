@@ -17,7 +17,7 @@ const SLATE = '#64748b'
 const AXIS = '#5b6675'
 
 /** 線を左から右へ見せる。q=1 になったら線の太さの分も含めて全部 */
-function Reveal({ q, x0, x1, children }: { q: number; x0: number; x1: number; children: ReactNode }) {
+export function Reveal({ q, x0, x1, children }: { q: number; x0: number; x1: number; children: ReactNode }) {
   const id = 'rv' + useId().replace(/:/g, '')
   const w = q >= 1 ? 340 : x0 + (x1 - x0) * q
   return (
@@ -30,7 +30,7 @@ function Reveal({ q, x0, x1, children }: { q: number; x0: number; x1: number; ch
   )
 }
 
-function Labels({ p, children }: { p: number; children: ReactNode }) {
+export function Labels({ p, children }: { p: number; children: ReactNode }) {
   return (
     <g className="t5" fontWeight="700" style={{ opacity: p >= 1 ? 1 : 0, transition: 'opacity .5s' }}>
       {children}
@@ -38,7 +38,7 @@ function Labels({ p, children }: { p: number; children: ReactNode }) {
   )
 }
 
-const Year = ({ x, y, t }: { x: number; y: number; t: string }) => (
+export const Year = ({ x, y, t }: { x: number; y: number; t: string }) => (
   <text x={x} y={y} textAnchor="middle" fontSize="12" fill={AXIS}>
     {t}
   </text>

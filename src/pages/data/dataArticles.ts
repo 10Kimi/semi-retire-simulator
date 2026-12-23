@@ -60,8 +60,8 @@ export const DATA_ARTICLES: Record<DataSlug, DataArticle> = {
   ),
   'ikkatsu-tsumitate-dotchi': a(
     'ikkatsu-tsumitate-dotchi',
-    '一度に入れる？分ける？',
-    '一度に入れた人の勝ちは64%。1年に分けても、揺れはほぼ同じ',
+    'まとまったお金。一度に入れる？分ける？',
+    '理屈では一度に。でも、暴落に耐えられないなら、分ける',
   ),
   'endaka-beikokukabu': a(
     'endaka-beikokukabu',
@@ -94,7 +94,7 @@ export const NEXT_READS: Record<DataSlug, [DataSlug, DataSlug, DataSlug]> = {
   'kabu-wariai-saiaku-geraku': ['rebalance-shinai', 'bouraku-kaifuku-nannen', 'hoyuu-nensuu-genponware'],
   'rebalance-shinai': ['kabu-wariai-saiaku-geraku', 'bouraku-yameta-tsuzuketa', 'ikkatsu-tsumitate-dotchi'],
   'hoyuu-nensuu-genponware': ['bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi', 'endaka-beikokukabu'],
-  'ikkatsu-tsumitate-dotchi': ['hoyuu-nensuu-genponware', 'bouraku-yameta-tsuzuketa', 'endaka-beikokukabu'],
+  'ikkatsu-tsumitate-dotchi': ['hoyuu-nensuu-genponware', 'bouraku-yameta-tsuzuketa', 'rebalance-shinai'],
   'endaka-beikokukabu': ['hoyuu-nensuu-genponware', 'bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi'],
 }
 
