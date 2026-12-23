@@ -3,24 +3,27 @@ import { DataRiskCta } from './DataRiskCta'
 import Layout from '../../components/Layout'
 import { SEOHead } from '../../components/seo/SEOHead'
 import { JsonLd } from '../../components/seo/JsonLd'
+import { Conclusion, DataH2, DataHero, DotList, Mark } from '../../components/data/DataParts'
+import { AgeBand, BigPair, Fold, HBars, SP, SS } from '../../components/data/SlimParts'
 import DrawdownChart, { type DrawdownLabel } from '../../components/data/DrawdownChart'
 import RecoveryList, { type RecoveryItem } from '../../components/data/RecoveryList'
-import AfterRecovery, { type AfterRecoveryItem } from '../../components/data/AfterRecovery'
+import WriteGraph from '../../components/data/WriteGraph'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { articleSchema, faqPageSchema } from '../../lib/seo/dataPageSchemas'
 import { DRAWDOWN_JPY, DRAWDOWN_START_YEAR } from './drawdownBouraku'
 
 /**
- * データのページ3本目（FI_project #205、作り直し #225）。
+ * データのページ3本目（FI_project #205、作り直し #225 → 文を減らして図で分かる形に #232）。
+ * 見本は 集客/下書き/データのページ3_見本.html（文・数字・色・図の動きは見本のとおり）。
  * 数字は集客/調査/2026-12-22_暴落の谷と戻ったあと_計算.md（検算一致）。
  * ブラウザでは計算しない。元の指数の値（価格の列）は載せない。
  */
 
 const PATH = '/data/bouraku-kaifuku-nannen'
 const PUBLISHED = '2026-12-17'
-const UPDATED = '2026-12-22'
+const UPDATED = '2026-12-23'
 const TITLE =
-  '暴落から元に戻るまで何年？ S&P500 の15%以上の下落12回を全部並べた（1971〜2026年・円建て）'
+  '暴落したら、戻るまで何年？ S&P500 の15%以上の下落12回を全部並べた（1971〜2026年・円建て）'
 const DESCRIPTION =
   '円建ての S&P500（配当込み）は1971年以降、15%以上の下落が12回。12回とも元の高さに戻り、中央値1.8年、最長6.6年（ドットコム後）。1,000万円がいくらまで減って何年で戻ったかを、動くグラフと棒で並べた。'
 
@@ -48,34 +51,6 @@ const RECOVERY: RecoveryItem[] = [
   { year: '2025年', name: '関税ショック', trough: '830万円', years: 0.6 },
 ]
 
-const AFTER: AfterRecoveryItem[] = [
-  {
-    title: 'ドットコムの直前から',
-    drop: '1,000万円 → 637万円',
-    back: '6.6年で戻る',
-    now: '今 約1億1,554万円',
-  },
-  {
-    title: 'リーマンの直前から',
-    drop: '1,000万円 → 416万円',
-    back: '5.9年で戻る',
-    now: '今 約9,054万円',
-  },
-  {
-    title: 'コロナの直前から',
-    drop: '1,000万円 → 793万円',
-    back: '0.5年で戻る',
-    now: '今 約3,590万円',
-  },
-]
-
-const TIMELINE: { when: string; text: string; tone?: 'red' | 'blue' }[] = [
-  { when: '2008年12月', text: '入れた57万円が、34万円', tone: 'red' },
-  { when: '2010年4月', text: '入れた105万円が、109万円。いったん元本に戻るが、また下回る' },
-  { when: '2012年2月', text: 'ここからは、ずっと元本を上回る（始めてから4.7年）' },
-  { when: '2026年11月', text: '入れた702万円が、約4,985万円', tone: 'blue' },
-]
-
 const FAQ = [
   {
     q: '暴落から回復まで平均何年？',
@@ -91,8 +66,7 @@ const FAQ = [
   },
 ]
 
-const h2 = 'text-2xl md:text-3xl font-bold text-gray-800'
-const link = 'text-blue-600 underline'
+const link = 'text-[#155dfc] underline'
 
 export default function BourakuKaifukuNannenPage() {
   return (
@@ -115,156 +89,154 @@ export default function BourakuKaifukuNannenPage() {
         ])}
       />
       <Layout>
-        <article className="bg-white pt-12 md:pt-20 pb-12 md:pb-20">
-          <div className="max-w-3xl mx-auto px-4 md:px-6 text-gray-700 leading-relaxed space-y-6 md:space-y-8">
-            <header className="space-y-4">
-              <h1 className="text-3xl md:text-4xl font-bold text-gray-800 leading-tight">
-                最長6.6年。そのあいだ、あなたは売らずにいられますか
-              </h1>
-              <p className="text-lg text-gray-600">
-                暴落から元に戻るまで何年？ S&amp;P500 の15%以上の下落12回（1971〜2026年・円建て）
-              </p>
-              <p className="text-sm text-gray-500">更新日：{UPDATED}</p>
-            </header>
+        <article className="bg-white pb-12 md:pb-20 overflow-x-clip text-slate-900 text-[17px] leading-[1.8]">
+          <DataHero
+            lead="暴落したら、"
+            question="戻るまで何年？"
+            sub="退職までに間に合うのか"
+            note="S&P500・円建て・配当込み、1971〜2026年"
+          />
+          <div className="max-w-3xl mx-auto px-[18px] md:px-6 pt-9">
+            <SP>1971年からの、15%以上の下落を全部調べました。</SP>
+            <Conclusion
+              slim
+              items={[
+                <>
+                  12回とも、<b>元の高さに戻った</b>
+                </>,
+                <>
+                  半分は<b>1.8年以内</b>。長いときは<b>6.6年</b>
+                </>,
+                <>
+                  大きく伸びたのは、<b>戻ったあと</b>
+                </>,
+                <>
+                  <Mark>戻るまで、売らずに待てるか</Mark>が、一番のポイント
+                </>,
+              ]}
+            />
 
-            <section className="space-y-4">
-              <p>
-                1971年からの約56年で、15%以上の下落は<strong>12回</strong>ありました。
-                <strong>12回とも元の高さに戻り</strong>、半分は1.8年以内。いちばん長かったのは、ドットコムの
-                <strong>6.6年</strong>です。
-              </p>
-              <p>
-                リーマンの直前に1,000万円を持っていた人は、<strong>416万円</strong>
-                まで減り、戻るまで5.9年かかりました。それでも持ち続けた人は、2026年11月に
-                <strong>約9,054万円</strong>になっています。
-              </p>
-              <DrawdownChart
-                series={DRAWDOWN_JPY}
-                startYear={DRAWDOWN_START_YEAR}
-                labels={LABELS}
-                yearTicks={[1980, 1990, 2000, 2010, 2020]}
-                ariaLabel="1971年から2026年までの、最高値からの下げのグラフ"
-                svgLabel="谷が12回あり、いちばん深いのはリーマン・ショックの58.4%"
-              />
-              <p className="sr-only">
-                図の読み方：1971年から2026年11月までに、最高値から15%以上下がった谷は12回あります。いちばん深いのはリーマン・ショックの−58.4%です。
-              </p>
-              <p>
-                暴落に耐えられずに売ってしまうのは、気持ちが弱いからではありません。持っている配分が、自分の<strong>リスク許容度</strong>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
-              </p>
-              <DataRiskCta page="kaifuku" />
-            </section>
+            <DataH2 slim>1. 長いときは、戻るまで約6年</DataH2>
+            <WriteGraph />
+            <SS>
+              1995年1月〜2026年11月。縦は、同じ高さが同じ倍率になる目盛り。「戻るまで」は、下がり始める直前の最高額から数えた年数。「？」は予想ではありません。
+            </SS>
 
-            <section className="space-y-4">
-              <h2 className={h2}>1,000万円は、いくらまで減って、何年で戻ったか</h2>
-              <p>
-                暴落の直前に1,000万円を持っていた場合です。青い棒は、元の1,000万円に戻るまでの年数です。
-              </p>
-              <RecoveryList items={RECOVERY} />
-              <p className="text-sm text-gray-600">
-                年は、下がり始める直前の最高値の年。「戻るまで」は、その最高値の月から同じ高さに戻った月まで。
-              </p>
-            </section>
-
-            <section className="space-y-4">
-              <h2 className={h2}>伸びたのは、戻ったあとだった</h2>
-              <p>
-                戻るまでの数年は、我慢の時間です。でも、本当の差がついたのは、そのあとでした。
-                <strong>416万円で売った人に、9,054万円は来ません。</strong>
-              </p>
-              <AfterRecovery items={AFTER} />
-              <p>
-                暴落を乗り越えること自体が、目的ではありません。
-                <strong>
-                  複利がいちばん効く「後半」まで居続けるために、戻るまでの数年を越える必要がある
-                </strong>
-                のです。毎月の積立で途中でやめた人との差は、
-                <Link to="/data/bouraku-yameta-tsuzuketa" className={link}>
-                  暴落で積立をやめた人と続けた人
-                </Link>
-                にまとめました。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className={h2}>4か月のうち約3か月は、高値より下にいる</h2>
-              <p>
-                671か月のうち、最高値を更新した月は183か月（27.3%）だけ。残りの72.7%は、残高が「いちばん多かったとき」より減って見える月でした。
-              </p>
-              <p>
-                残高を開いて「減っている」と感じるのは、失敗したからではありません。長く持つ人の、ふつうの景色です。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className={h2}>今から始めて、直後に暴落したら？</h2>
-              <p>
-                いちばん運の悪い月に始めた人の、その後です。リーマン直前の最高値、2007年6月から毎月3万円を積み立てたとします。
-              </p>
-              <div className="not-prose">
-                {TIMELINE.map((t) => (
-                  <p
-                    key={t.when}
-                    className="m-0 grid grid-cols-[7.2em_minmax(0,1fr)] gap-[10px] border-t border-slate-200 py-2.5 leading-normal"
-                  >
-                    <span className="text-[15px] text-slate-500">{t.when}</span>
-                    <b
-                      className={
-                        t.tone === 'red' ? 'text-red-700' : t.tone === 'blue' ? 'text-blue-600' : ''
-                      }
-                    >
-                      {t.text}
-                    </b>
-                  </p>
-                ))}
-              </div>
-              <p>
-                まとめて買った人は5.9年かかりました。積立は安くなった時期にも買い続けるので、それより早く戻りましたが、それでも5年近くは我慢の時間でした。
-              </p>
-            </section>
-
-            <section className="space-y-3">
-              <h2 className={h2}>「アメリカ株だから戻ったのでは？」</h2>
-              <p>
-                そのとおりです。日本株（日経平均）は、1989年末の高値を超えるまで約34年かかりました（2024年2月。配当を含まない株価）。これまで戻ってきたことは、次も戻る約束ではありません。
-              </p>
-              <p>
-                だから、1つの国に頼らずに分けて持つことと、戻るまで売らずにいられる配分を決めることを、セットで考えます。株の割合を下げると谷がどれだけ浅くなるかは、
-                <Link to="/data/kabu-wariai-saiaku-geraku" className={link}>
-                  株の割合ごとの過去最悪の下落
-                </Link>
-                で見られます。
-              </p>
-              <DataRiskCta page="kaifuku" />
-            </section>
-
-            <section className="space-y-4">
-              <h2 className={h2}>よくある質問</h2>
-              {FAQ.map((f) => (
-                <div key={f.q}>
-                  <h3 className="font-bold text-gray-800">{f.q}</h3>
-                  <p>{f.a}</p>
-                </div>
-              ))}
-            </section>
-
-            <section className="space-y-2 border-t border-gray-200 pt-6">
-              <h2 className="text-lg font-bold text-gray-800">計算の前提</h2>
-              <p className="text-sm text-gray-600">
-                S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。月平均なので、日々の終値で見るより下落が浅く、回数も少なく出る。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。円安と米国株の好調で、最近の金額は大きく出ている。過去の結果であり、将来の成績を約束するものではありません。
-              </p>
-            </section>
-
-            <p>
-              関連：
-              <Link to="/data/hoyuu-nensuu-genponware" className={link}>
-                何年持てば元本割れしなかったか
-              </Link>
-              ／
-              <Link to="/data/saikou-no-tsuki-nogasu" className={link}>
-                上がった月を逃すとどうなるか
-              </Link>
+            <DataH2 slim>2. それでも、12回とも戻った</DataH2>
+            <SP>青が下に伸びているほど、大きく減っていた時期です。</SP>
+            <DrawdownChart
+              series={DRAWDOWN_JPY}
+              startYear={DRAWDOWN_START_YEAR}
+              labels={LABELS}
+              yearTicks={[1980, 1990, 2000, 2010, 2020]}
+              ariaLabel="1971年から2026年までの、最高値からの下げのグラフ"
+              svgLabel="谷が12回あり、いちばん深いのはリーマン・ショックの58.4%"
+            />
+            <p className="sr-only">
+              図の代わりの文：1971年から2026年11月までに、最高値から15%以上下がった谷は12回あります。いちばん深いのはリーマン・ショックの−58.4%です。12回とも元の高さに戻り、戻るまでの年数は中央値1.8年、最長6.6年（ドットコムのあと）でした。
             </p>
+            <BigPair
+              items={[
+                { value: '1.8年', label: '真ん中' },
+                { value: '6.6年', label: 'いちばん長い', red: true },
+              ]}
+            />
+            <Fold summary="12回の一覧を見る">
+              <SP>暴落の直前に1,000万円を持っていた場合の、底の金額と、戻るまでの年数。</SP>
+              <RecoveryList items={RECOVERY} />
+            </Fold>
+
+            <DataH2 slim>3. 途中で売ると、伸びを受け取れない</DataH2>
+            <SP>リーマン・ショックで下がり始める直前（2007年6月）に、1,000万円を持っていた2人です。</SP>
+            <HBars
+              rows={[
+                { name: 'Aさん', sub: '底で売った', value: '416万円', width: 4.6, tone: 'bad' },
+                { name: 'Bさん', sub: '売らずに続けた', value: '9,054万円', width: 100 },
+              ]}
+            />
+            <SS>2026年11月の金額。Aさんは、売ったあと現金のまま。</SS>
+            <SP>
+              我慢の6年を越えた先に、<Mark>複利がいちばん効く「後半」</Mark>があります。
+            </SP>
+
+            <DataH2 slim>4. 退職が近い人ほど、待てる時間が短い</DataH2>
+            <SP>リーマンのように、約6年かかる暴落が来たら。</SP>
+            <AgeBand
+              rows={[
+                { label: '35歳 → 41歳', startAge: 35, years: 6 },
+                { label: '55歳 → 61歳', startAge: 55, years: 6, bad: true, labelRight: 26.2 },
+              ]}
+            />
+            <SP>
+              いつ戻るかは、選べません。選べるのは、<Mark>どこまで減ってもよいか</Mark>です。
+            </SP>
+            <SS>
+              働きながら増やしている間（資産形成中）の話です。退職後の取り崩しは考え方が別なので、ここでは扱いません。
+            </SS>
+
+            <DataH2 slim>あなたは、戻るまで待てるか</DataH2>
+            <SP>途中で売ってしまうのは、気持ちが弱いからではありません。</SP>
+            <SP>
+              持っている配分が、自分の<b>リスク許容度</b>（どこまで値下がりしても、売らずにいられるか）を超えているからです。
+            </SP>
+            <DataRiskCta page="kaifuku" />
+
+            <DataH2 slim>ふだんも、残高は減って見える</DataH2>
+            <div
+              className="flex h-11 rounded-lg overflow-hidden mt-7 mb-3 font-extrabold text-white"
+              role="img"
+              aria-label="671か月のうち、最高額を更新した月は27%、残りの73%は前より減って見える月"
+            >
+              <i className="not-italic grid place-items-center text-[17px]" style={{ width: '27.3%', background: '#155dfc' }}>
+                27%
+              </i>
+              <i className="not-italic grid place-items-center text-[17px]" style={{ width: '72.7%', background: '#64748b' }}>
+                73%
+              </i>
+            </div>
+            <SP>
+              <b className="text-[#155dfc]">青</b>が、最高額を更新した月。残りの73%は、「前より減っている」と感じる月です。
+            </SP>
+            <SP>
+              <Mark>長く持つ人の、ふつうの景色</Mark>です。
+            </SP>
+            <SS>1971年1月〜2026年11月の671か月。</SS>
+
+            <DataH2 slim>「アメリカ株だから戻ったのでは？」</DataH2>
+            <SP>
+              そのとおりです。日本株は、1989年末の高値を超えるまで<b>約34年</b>かかりました。
+            </SP>
+            <SP>だから、1つの国に頼らず、分けて持つことも大事です。</SP>
+            <SS>日経平均、2024年2月に更新。配当を含まない株価。</SS>
+            <SP>
+              <b>あわせて読む</b>
+            </SP>
+            <DotList
+              slim
+              items={[
+                <Link key="a" to="/data/kabu-wariai-saiaku-geraku" className={link}>
+                  株は何割まで持っていい？
+                </Link>,
+                <Link key="b" to="/data/hoyuu-nensuu-genponware" className={link}>
+                  15年持てば、本当に負けない？
+                </Link>,
+              ]}
+            />
+            <DataRiskCta page="kaifuku" />
+
+            <DataH2 slim>よくある質問</DataH2>
+            {FAQ.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-[17px] font-bold mt-[22px] mb-1">{f.q}</h3>
+                <SP>{f.a}</SP>
+              </div>
+            ))}
+
+            <DataH2 slim>計算の前提</DataH2>
+            <SS>
+              S&amp;P500（Robert Shiller のデータ、配当込み・月平均の価格）とドル円（FRB）から計算。月平均なので、日々の終値で見るより下落が浅く、回数も少なく出る。税・手数料は含まない。2026年10・11月の配当は直前の値で延長。円安と米国株の好調で、最近の金額は大きく出ている。過去の結果であり、将来の成績を約束するものではありません。
+            </SS>
+            <SS>更新日：{UPDATED}</SS>
           </div>
         </article>
       </Layout>

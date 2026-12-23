@@ -277,7 +277,7 @@ export default function IkkatsuTsumitateDotchiPage() {
               <p>
                 暴落から元に戻るまでの年数は
                 <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                  暴落から元に戻るまで何年
+                  暴落したら、戻るまで何年？
                 </Link>
                 、株の割合ごとの下落は
                 <Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">

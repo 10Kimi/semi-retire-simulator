@@ -219,7 +219,7 @@ export default function SaikouNoTsukiNogasuPage() {
               <p>
                 暴落から元の高さに戻るまでの年数は
                 <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                  暴落から元に戻るまで何年
+                  暴落したら、戻るまで何年？
                 </Link>
                 、底で売った人と続けた人の差は
                 <Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">

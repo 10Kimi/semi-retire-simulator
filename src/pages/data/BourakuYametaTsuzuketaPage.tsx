@@ -220,7 +220,7 @@ export default function BourakuYametaTsuzuketaPage() {
               </Link>
               ／
               <Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">
-                暴落から元に戻るまで何年
+                暴落したら、戻るまで何年？
               </Link>
               ／
               <Link to="/data/saikou-no-tsuki-nogasu" className="text-blue-600 underline">
