@@ -47,6 +47,12 @@ export function FreeSignupDialog({
     trackEvent('signup_form_open')
   }, [])
 
+  // 閉じた（✕・外側）。入力したことだけを数え、中身は送らない（#243）
+  function close() {
+    trackEvent('signup_dismissed')
+    onClose()
+  }
+
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (busy) return
@@ -82,13 +88,13 @@ export function FreeSignupDialog({
       aria-label="メールアドレスを登録する"
       data-testid="free-signup-modal"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
+        if (e.target === e.currentTarget) close()
       }}
     >
       <form onSubmit={onSubmit} className="relative w-full max-w-md bg-white rounded-2xl shadow-xl p-6">
         <button
           type="button"
-          onClick={onClose}
+          onClick={close}
           aria-label="閉じる"
           className="absolute top-3 right-4 text-gray-400 hover:text-gray-600 text-lg"
         >
@@ -109,7 +115,10 @@ export function FreeSignupDialog({
           autoComplete="nickname"
           data-clarity-mask="true"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value)
+            trackEvent('signup_name_typed') // 入力したことだけ。中身は渡さない
+          }}
           className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
         />
         <label className="block mt-4 text-sm font-bold text-gray-700" htmlFor="free-signup-email">
@@ -123,7 +132,10 @@ export function FreeSignupDialog({
           autoComplete="email"
           data-clarity-mask="true"
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => {
+            setEmail(e.target.value)
+            trackEvent('signup_email_typed') // 入力したことだけ。中身は渡さない
+          }}
           className="mt-1 w-full rounded-lg border border-gray-300 px-3 py-3 text-base"
         />
         {ATTRIBUTION_FIELDS.map((k) => (

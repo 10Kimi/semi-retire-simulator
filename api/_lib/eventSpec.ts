@@ -12,10 +12,15 @@ export const EVENT_NAMES = [
   'article_next_read', // 「次に読む」
   'risk_answer', // step=1〜20（N問目に答えた。答えの中身は送らない）
   'risk_result', // 結果が出た（段階は送らない）
+  'risk_result_bottom', // 結果を下まで見た（#243）
   'pf_start', // 入力を始めた
   'pf_result', // 結果が出た（金額・割合は送らない）
-  'signup_popup_shown',
+  'signup_popup_shown', // 登録の案内（ポップアップ）が出た
+  'signup_cta_click', // 結果の下の「無料で受け取る」を押した（登録に進んだ、#243）
   'signup_form_open',
+  'signup_dismissed', // 案内・フォームを閉じた（#243）
+  'signup_name_typed', // 呼び名の欄に入力した（入力したことだけ。中身は送らない、#243）
+  'signup_email_typed', // メールの欄に入力した（同）
   'signup_submitted',
   'program_apply_click',
   'apply_checkout_click',
@@ -23,7 +28,8 @@ export const EVENT_NAMES = [
 export type EventName = (typeof EVENT_NAMES)[number]
 
 // ページは、この一覧に合うものだけを受ける。記事は /data/ の下の英数字とハイフンだけ
-export const FIXED_PAGES = ['/data', '/free', '/program', '/risk', '/pf', '/apply'] as const
+// /free/thanks は、登録フォームを送ったあとに開くページ（#243）
+export const FIXED_PAGES = ['/data', '/free', '/free/thanks', '/program', '/risk', '/pf', '/apply'] as const
 const DATA_ARTICLE = /^\/data\/[a-z0-9-]{1,60}$/
 
 export const MAX_STEP = 20
@@ -44,10 +50,15 @@ export const ONCE_EVENTS: readonly EventName[] = [
   'read_75',
   'read_100',
   'risk_result',
+  'risk_result_bottom',
   'pf_start',
   'pf_result',
   'signup_popup_shown',
+  'signup_cta_click',
   'signup_form_open',
+  'signup_dismissed',
+  'signup_name_typed',
+  'signup_email_typed',
 ]
 
 export function isEventName(v: unknown): v is EventName {

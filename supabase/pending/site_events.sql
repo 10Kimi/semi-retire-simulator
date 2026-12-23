@@ -11,9 +11,10 @@ create table if not exists public.site_events (
     'page_view',
     'read_25', 'read_50', 'read_75', 'read_100',
     'article_to_risk', 'article_next_read',
-    'risk_answer', 'risk_result',
+    'risk_answer', 'risk_result', 'risk_result_bottom',
     'pf_start', 'pf_result',
-    'signup_popup_shown', 'signup_form_open', 'signup_submitted',
+    'signup_popup_shown', 'signup_cta_click', 'signup_form_open', 'signup_dismissed',
+    'signup_name_typed', 'signup_email_typed', 'signup_submitted',
     'program_apply_click', 'apply_checkout_click'
   )),
   page text not null check (char_length(page) between 1 and 80 and page ~ '^/[a-z0-9/-]*$'),

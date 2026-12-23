@@ -79,12 +79,28 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
   }, [formReady, holdPopup]);
   const openByButton = () => {
     openedRef.current = true;
+    trackEvent('signup_cta_click');
     setPopup({ source: 'risk_button' });
   };
   const closePopup = () => {
-    markPopupClosed();
+    markPopupClosed(); // 「閉じた」の記録はモーダル側（FreeSignupModal）
     setPopup(null);
   };
+
+  // 結果を下まで見た（一番下の印が画面に入った）。1回だけ（#243）
+  const bottomRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = bottomRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        trackEvent('risk_result_bottom');
+        io.disconnect();
+      }
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <div className="animate-fade-in space-y-6">
@@ -182,6 +198,7 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
           もう一度診断する
         </button>
       </div>
+      <div ref={bottomRef} aria-hidden="true" />
     </div>
   );
 }

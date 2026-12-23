@@ -12,6 +12,7 @@ import {
   normalizePage,
   type EventName,
 } from '../../api/_lib/eventSpec'
+import { cleanRiskAnswers } from '../../api/_lib/riskAnswersSpec'
 
 export const EVENT_URL = '/api/event'
 export const SID_KEY = 'fi_sid'
@@ -158,6 +159,36 @@ export function trackEvent(name: EventName, opts: { step?: number } = {}, deps: 
       utm_content: a.utm_content || undefined,
     }
     ;(deps.sender ?? defaultSender)(EVENT_URL, JSON.stringify(payload))
+    return true
+  } catch {
+    return false
+  }
+}
+
+export const RISK_ANSWERS_URL = '/api/risk-answers'
+
+/**
+ * 診断の答えを匿名で送る（FI_project #243、D-128）。結果が出たとき1回だけ。
+ * 送るのは 答えの選択肢の番号（20個）と結果の段階（1〜7）だけ。sid・参照元・utm・メール・名前は付けない。
+ * 本番のホスト以外・?notrack の端末・prerender では送らない（trackEvent と同じ）。失敗しても画面には何も出さない。
+ */
+export function sendRiskAnswers(
+  selectedIndexes: number[],
+  level: number,
+  deps: Pick<TrackDeps, 'env' | 'notrack' | 'pathname' | 'sender'> = {},
+): boolean {
+  try {
+    if (typeof window === 'undefined') return false
+    const env = deps.env ?? currentEnv()
+    const notrack = deps.notrack ?? applyNotrackParam(env.search)
+    if (!shouldSend(env, notrack)) return false
+    const page = normalizePage(deps.pathname ?? window.location.pathname)
+    if (page !== '/risk') return false
+    if (!cleanRiskAnswers({ answers: selectedIndexes, level })) return false
+    const key = `${page}|risk_answers_anon|`
+    if (sent.has(key)) return false
+    sent.add(key)
+    ;(deps.sender ?? defaultSender)(RISK_ANSWERS_URL, JSON.stringify({ answers: selectedIndexes, level }))
     return true
   } catch {
     return false

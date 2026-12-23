@@ -18,7 +18,7 @@ import {
 } from '../logic/riskDetailQuestions';
 import { calculateDetailResult } from '../logic/riskDetailScoring';
 import { saveRiskResult, loadLatestRisk } from '../lib/riskDb';
-import { trackEvent, resetPageOnce } from '../lib/siteEvents';
+import { trackEvent, resetPageOnce, sendRiskAnswers } from '../lib/siteEvents';
 import { useAuth } from '../contexts/AuthContext';
 import type { RiskAnswer, RiskResult } from '../types/risk';
 import { SEOHead } from '../components/seo/SEOHead';
@@ -145,6 +145,11 @@ export default function RiskPage() {
       setResult(res);
       setPhase('result');
       trackEvent('risk_result'); // 結果が出たことだけ。点数・段階は送らない（#242）
+      // 答えの番号と段階は、sid も付けず別の受け口へ匿名で1回だけ（#243、D-128）
+      sendRiskAnswers(
+        validAnswers.map((a) => a.selectedIndex),
+        res.finalLevel
+      );
       if (user && !user.user_metadata?.full_name) {
         setShowNicknameModal(true);
       }
@@ -297,6 +302,13 @@ export default function RiskPage() {
               約5分 ・ 全{TOTAL_QUESTIONS}問
             </p>
           </div>
+        )}
+
+        {/* 診断を始める前の1行（FI_project #243、D-128） */}
+        {phase === 'questions' && questionIndex === 0 && (
+          <p className="text-xs text-gray-500 text-center mb-4" data-testid="risk-anon-notice">
+            答えは、名前やメールと結びつけず、サービスの改善のために集計します
+          </p>
         )}
 
         {/* Progress bar */}
