@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { DataH2 } from '../../components/data/DataParts'
 import { DataArticleCard } from './DataArticleCard'
-import { DATA_ARTICLES, DATA_INDEX_PATH, NEXT_READS, type DataSlug } from './dataArticles'
+import { DATA_ARTICLES, DATA_GUIDES, DATA_INDEX_PATH, NEXT_READS, type DataSlug } from './dataArticles'
 
 /** 記事の終わり：「次に読む」3本＋「ほかの質問を見る（全8本）」 */
 export function DataNextReads({ slug }: { slug: DataSlug }) {
@@ -20,6 +20,12 @@ export function DataNextReads({ slug }: { slug: DataSlug }) {
       >
         ほかの質問を見る（全{total}本）
       </Link>
+      <p className="mb-6 text-center text-[15px] leading-[1.7] text-slate-600">
+        何から考えればいいか迷う人は：
+        <Link to={DATA_GUIDES[0].path} className="text-[#155dfc] underline">
+          {DATA_GUIDES[0].title} →
+        </Link>
+      </p>
     </>
   )
 }

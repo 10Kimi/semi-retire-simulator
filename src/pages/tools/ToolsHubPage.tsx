@@ -9,6 +9,14 @@ import InviteCodeModal from '../../components/InviteCodeModal'
 import { BarChart3, SlidersHorizontal, Calculator, Lock, X } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
+import { isOnSale, salesStartLabel } from '../../lib/salesPhase'
+
+/** 有料ツールの注記。販売前は受付の開始日つき、販売後は日付なし（#245） */
+export function salesNote(onSale: boolean): string {
+  const base = '※ 有料ツールは「お金の仕組み化プログラム」に含まれます。'
+  return onSale ? base : `${base}受付は${salesStartLabel()}に始まります。`
+}
+
 type PhaseKey = 'design-free' | 'design-premium' | 'operation-premium'
 
 interface Tool {
@@ -107,8 +115,8 @@ const TOOLS: Tool[] = [
 
 const PHASE_LABELS: Record<PhaseKey, string> = {
   'design-free': '設計フェーズ（無料）',
-  'design-premium': '設計フェーズ（有料・招待制）',
-  'operation-premium': '運用フェーズ（有料・招待制）',
+  'design-premium': '設計フェーズ（有料）',
+  'operation-premium': '運用フェーズ（有料）',
 }
 
 const SEO_LP_LINKS = [
@@ -363,7 +371,10 @@ export default function ToolsHubPage() {
             </div>
 
             <p className="text-sm text-gray-500 pt-2">
-              ※ 有料ツールは現在、招待制で提供しています。ご希望の方は運営者までご連絡ください。
+              {salesNote(isOnSale())}
+              <Link to="/program" className="text-blue-600 underline">
+                内容を見る →
+              </Link>
             </p>
           </div>
         </section>

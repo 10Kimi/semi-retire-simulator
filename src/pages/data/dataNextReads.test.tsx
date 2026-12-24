@@ -45,6 +45,8 @@ describe('記事の終わり：次に読む', () => {
       expect(html).toContain('次に読む')
       expect(html).toContain('ほかの質問を見る（全8本）')
       expect(html).toContain('href="/data"')
+      expect(html).toContain('何から考えればいいか迷う人は：')
+      expect(html).toContain('href="/tools/risk"')
       for (const n of NEXT_READS[s]) expect(html).toContain(`href="/data/${n}"`)
       expect(html).not.toContain(`href="/data/${s}"`)
     }

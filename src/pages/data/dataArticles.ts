@@ -86,6 +86,37 @@ export const DATA_GROUPS: { heading: string; slugs: DataSlug[] }[] = [
   },
 ]
 
+/**
+ * 4つ目の見出し「何から考えればいいか迷う」の読み物4本（FI_project #245）。
+ * 記事（DATA_ARTICLES・DataSlug）には混ぜない。「全8本」の数・prerender・テストが DATA_ARTICLES の件数を使うため。
+ */
+export type DataGuide = Omit<DataArticle, 'slug'>
+
+export const DATA_GUIDE_HEADING = '何から考えればいいか迷う'
+
+export const DATA_GUIDES: DataGuide[] = [
+  {
+    title: '資産運用、まず何を決めればいい？',
+    answer: '自分が、どこまでの下落に耐えられるか。売ってしまった体験から',
+    path: '/tools/risk',
+  },
+  {
+    title: '老後資金の計算、その利回りで大丈夫？',
+    answer: '「いくら必要か」の前に、自分の許容度の範囲内かを見る',
+    path: '/tools/retirement-simulation',
+  },
+  {
+    title: '50代からでは、もう遅い？',
+    answer: '運用期間は、まだ20〜30年。年齢別の定型ではなく、自分に合わせて設計する',
+    path: '/tools/age50s',
+  },
+  {
+    title: '老後のお金、長くもたせるには？',
+    answer: '攻めすぎも、守りすぎも、資産の寿命を縮める',
+    path: '/tools/retirement',
+  },
+]
+
 /** 記事の終わりの「次に読む」3本（自分自身を含まない） */
 export const NEXT_READS: Record<DataSlug, [DataSlug, DataSlug, DataSlug]> = {
   'bouraku-yameta-tsuzuketa': ['saikou-no-tsuki-nogasu', 'bouraku-kaifuku-nannen', 'kabu-wariai-saiaku-geraku'],

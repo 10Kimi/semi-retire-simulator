@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
-import type { DataArticle } from './dataArticles'
+import type { DataArticle, DataGuide } from './dataArticles'
 
 /** 一覧と「次に読む」で使う、記事1本分の行（題＋1行の答え＋›） */
-export function DataArticleCard({ article }: { article: DataArticle }) {
+export function DataArticleCard({ article }: { article: DataArticle | DataGuide }) {
   return (
     <Link
       to={article.path}
