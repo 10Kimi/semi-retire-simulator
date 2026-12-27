@@ -139,7 +139,7 @@ describe('8本目のページの HTML（prerender に入るもの）', () => {
     expect(html).toContain('href="/data/kabu-wariai-saiaku-geraku"')
     // FI_project #236：「次に読む」3本（株は何割・暴落でやめた・一括と積立）
     expect(html).toContain('href="/data/bouraku-yameta-tsuzuketa"')
-    expect(html).toContain('href="/data/ikkatsu-tsumitate-dotchi"')
+    expect(html).toContain('href="/data/saiken-towa"')
   })
   it('色：帯 #0f3fbf・黄色 #ffe08a・マーカー #ffe26b、見本の「見本です」の帯は無い', () => {
     expect(html).toContain('#0f3fbf')

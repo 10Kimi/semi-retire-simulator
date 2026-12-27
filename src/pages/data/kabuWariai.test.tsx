@@ -131,7 +131,7 @@ describe('6本目のページの HTML（prerender に入るもの）', () => {
       expect(html).toContain(`href="/data/${p}"`)
       expect(html).toContain(t)
     }
-    expect(html).toContain('ほかの質問を見る（全8本）')
+    expect(html).toContain('ほかの質問を見る（全9本）')
     expect(html).toContain('utm_content=wariai-faq')
     expect(html.split('utm_content=wariai"').length - 1).toBe(1)
   })
