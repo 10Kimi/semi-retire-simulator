@@ -14,6 +14,7 @@ export type DataSlug =
   | 'ikkatsu-tsumitate-dotchi'
   | 'endaka-beikokukabu'
   | 'saiken-towa'
+  | 'sp500-orukan-dake'
 
 export type DataArticle = {
   slug: DataSlug
@@ -74,6 +75,11 @@ export const DATA_ARTICLES: Record<DataSlug, DataArticle> = {
     '債券って、そもそも何？',
     '国や会社にお金を貸す投資。金利が上がると、値段は下がる',
   ),
+  'sp500-orukan-dake': a(
+    'sp500-orukan-dake',
+    'S&P500やオルカンだけで、大丈夫？',
+    '半分以下になっても、売らずにいられるかで決まる。2つの中身は約6割が同じ',
+  ),
 }
 
 /** 一覧の分け方と並び */
@@ -84,7 +90,7 @@ export const DATA_GROUPS: { heading: string; slugs: DataSlug[] }[] = [
   },
   {
     heading: 'どれくらい持つか迷う',
-    slugs: ['kabu-wariai-saiaku-geraku', 'rebalance-shinai', 'hoyuu-nensuu-genponware'],
+    slugs: ['kabu-wariai-saiaku-geraku', 'sp500-orukan-dake', 'rebalance-shinai', 'hoyuu-nensuu-genponware'],
   },
   {
     heading: '始め方と為替で迷う',
@@ -98,7 +104,7 @@ export const DATA_GROUPS: { heading: string; slugs: DataSlug[] }[] = [
 
 /**
  * 最後の見出し「何から考えればいいか迷う」の読み物4本（FI_project #245）。
- * 記事（DATA_ARTICLES・DataSlug）には混ぜない。「全9本」の数・prerender・テストが DATA_ARTICLES の件数を使うため。
+ * 記事（DATA_ARTICLES・DataSlug）には混ぜない。「全10本」の数・prerender・テストが DATA_ARTICLES の件数を使うため。
  */
 export type DataGuide = Omit<DataArticle, 'slug'>
 
@@ -132,12 +138,13 @@ export const NEXT_READS: Record<DataSlug, [DataSlug, DataSlug, DataSlug]> = {
   'bouraku-yameta-tsuzuketa': ['saikou-no-tsuki-nogasu', 'bouraku-kaifuku-nannen', 'kabu-wariai-saiaku-geraku'],
   'saikou-no-tsuki-nogasu': ['bouraku-yameta-tsuzuketa', 'bouraku-kaifuku-nannen', 'kabu-wariai-saiaku-geraku'],
   'bouraku-kaifuku-nannen': ['bouraku-yameta-tsuzuketa', 'saikou-no-tsuki-nogasu', 'hoyuu-nensuu-genponware'],
-  'kabu-wariai-saiaku-geraku': ['rebalance-shinai', 'bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi'],
+  'kabu-wariai-saiaku-geraku': ['rebalance-shinai', 'sp500-orukan-dake', 'ikkatsu-tsumitate-dotchi'],
   'rebalance-shinai': ['kabu-wariai-saiaku-geraku', 'bouraku-yameta-tsuzuketa', 'saiken-towa'],
   'hoyuu-nensuu-genponware': ['bouraku-kaifuku-nannen', 'ikkatsu-tsumitate-dotchi', 'endaka-beikokukabu'],
   'ikkatsu-tsumitate-dotchi': ['hoyuu-nensuu-genponware', 'bouraku-yameta-tsuzuketa', 'rebalance-shinai'],
   'endaka-beikokukabu': ['hoyuu-nensuu-genponware', 'saiken-towa', 'ikkatsu-tsumitate-dotchi'],
-  'saiken-towa': ['kabu-wariai-saiaku-geraku', 'rebalance-shinai', 'bouraku-yameta-tsuzuketa'],
+  'saiken-towa': ['kabu-wariai-saiaku-geraku', 'rebalance-shinai', 'sp500-orukan-dake'],
+  'sp500-orukan-dake': ['bouraku-yameta-tsuzuketa', 'kabu-wariai-saiaku-geraku', 'hoyuu-nensuu-genponware'],
 }
 
 export const DATA_INDEX_PATH = '/data'

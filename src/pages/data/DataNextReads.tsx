@@ -3,7 +3,7 @@ import { DataH2 } from '../../components/data/DataParts'
 import { DataArticleCard } from './DataArticleCard'
 import { DATA_ARTICLES, DATA_GUIDES, DATA_INDEX_PATH, NEXT_READS, type DataSlug } from './dataArticles'
 
-/** 記事の終わり：「次に読む」3本＋「ほかの質問を見る（全9本）」 */
+/** 記事の終わり：「次に読む」3本＋「ほかの質問を見る（全10本）」 */
 export function DataNextReads({ slug }: { slug: DataSlug }) {
   const total = Object.keys(DATA_ARTICLES).length
   return (

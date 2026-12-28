@@ -94,11 +94,11 @@ describe('5本目のページの HTML（prerender に入るもの）', () => {
     expect(html).toContain('実際の資産額は9,054万円、為替が1ドル123円のまま動かなかったら6,988万円')
     expect(html).toContain('Aさんが42、毎月3万円ずつのCさんが61')
   })
-  it('診断ボタンは2つ。次に読む3本と全9本のリンク', () => {
+  it('診断ボタンは2つ。次に読む3本と全10本のリンク', () => {
     expect(count('utm_content=endaka')).toBe(2)
     for (const s of ['hoyuu-nensuu-genponware', 'saiken-towa', 'ikkatsu-tsumitate-dotchi'])
       expect(html).toContain(`href="/data/${s}"`)
-    expect(html).toContain('ほかの質問を見る（全9本）')
+    expect(html).toContain('ほかの質問を見る（全10本）')
   })
   it('一覧の題と1行の答え', () => {
     expect(DATA_ARTICLES['endaka-beikokukabu'].title).toBe('円高になったら、結局、損をする？')

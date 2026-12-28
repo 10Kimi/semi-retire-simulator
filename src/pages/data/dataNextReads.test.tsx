@@ -21,6 +21,7 @@ const PAGE_FILES: Record<DataSlug, string> = {
   'ikkatsu-tsumitate-dotchi': 'IkkatsuTsumitateDotchiPage.tsx',
   'endaka-beikokukabu': 'EndakaBeikokukabuPage.tsx',
   'saiken-towa': 'SaikenTowaPage.tsx',
+  'sp500-orukan-dake': 'Sp500OrukanDakePage.tsx',
 }
 const render = (el: React.ReactElement) => renderToStaticMarkup(<MemoryRouter>{el}</MemoryRouter>)
 
@@ -40,11 +41,11 @@ describe('記事の終わり：次に読む', () => {
     }
   })
 
-  it('部品は3本と「ほかの質問を見る（全9本）」（→ /data）を出す', () => {
+  it('部品は3本と「ほかの質問を見る（全10本）」（→ /data）を出す', () => {
     for (const s of SLUGS) {
       const html = render(<DataNextReads slug={s} />)
       expect(html).toContain('次に読む')
-      expect(html).toContain('ほかの質問を見る（全9本）')
+      expect(html).toContain('ほかの質問を見る（全10本）')
       expect(html).toContain('href="/data"')
       expect(html).toContain('何から考えればいいか迷う人は：')
       expect(html).toContain('href="/tools/risk"')
@@ -53,7 +54,7 @@ describe('記事の終わり：次に読む', () => {
     }
   })
 
-  it('9本すべてのページが DataNextReads を使い、パンくずは記事の一覧の下', () => {
+  it('10本すべてのページが DataNextReads を使い、パンくずは記事の一覧の下', () => {
     for (const s of SLUGS) {
       const src = SOURCES[`./${PAGE_FILES[s]}`]
       expect(src).toBeTruthy()

@@ -82,7 +82,7 @@ describe('7本目のページの HTML（prerender に入るもの）', () => {
       expect(count(`図の代わりの文：${s}`)).toBe(1)
     expect(count('<figure')).toBe(4)
   })
-  it('診断ボタンは1つ。次に読む3本と全9本のリンク', () => {
+  it('診断ボタンは1つ。次に読む3本と全10本のリンク', () => {
     expect(count('utm_content=ikkatsu"')).toBe(1)
     expect(NEXT_READS['ikkatsu-tsumitate-dotchi']).toEqual([
       'hoyuu-nensuu-genponware',
@@ -91,7 +91,7 @@ describe('7本目のページの HTML（prerender に入るもの）', () => {
     ])
     for (const s of ['hoyuu-nensuu-genponware', 'bouraku-yameta-tsuzuketa', 'rebalance-shinai'])
       expect(html).toContain(`href="/data/${s}"`)
-    expect(html).toContain('ほかの質問を見る（全9本）')
+    expect(html).toContain('ほかの質問を見る（全10本）')
   })
   it('一覧の題と1行の答え', () => {
     expect(DATA_ARTICLES['ikkatsu-tsumitate-dotchi'].title).toBe('まとまったお金。一度に入れる？分ける？')
