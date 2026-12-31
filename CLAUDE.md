@@ -46,7 +46,7 @@ prerender は `npm run build` の中で Vercel でも動く（`@sparticuz/chromi
 
 ### 認証は用途別
 - メインのログインゲート＝**パスワード認証**（`components/auth/LoginForm.tsx`）
-- `/risk` 等のメアドゲート＝**マジックリンク**（`components/risk/RiskAuthGate.tsx`）
+- `/risk` は結果の前にメールを挟まない（D-125、FI_project #215）。`components/risk/RiskAuthGate.tsx` は画面の部品を無くした残り（中身は `src/lib/riskAnswersStorage.ts` の再エクスポート、削除してよい）
 - 再設定＝`/reset-password`、ログイン中の変更＝`PasswordChangeModal`（ともに `updateUser({password})`）。
   現在のパスワードは要求しない（リカバリ直後は本人が知らないため）
 - Supabase クライアントは `flowType: 'implicit'`（デフォルト）。リカバリのトークンは URL ハッシュで戻る
