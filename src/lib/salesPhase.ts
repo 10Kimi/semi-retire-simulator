@@ -18,6 +18,12 @@ function previewOnSale(): boolean {
   return new URLSearchParams(window.location.search).get('preview') === 'sale'
 }
 
+/** 販売開始日を「2027年1月1日」の形で返す（日本時間）。文に日付を直接書かず、SALES_START から作る（#245） */
+export function salesStartLabel(): string {
+  const d = new Date(SALES_START + 9 * 60 * 60 * 1000)
+  return `${d.getUTCFullYear()}年${d.getUTCMonth() + 1}月${d.getUTCDate()}日`
+}
+
 export function isOnSale(now: number = Date.now()): boolean {
   return now >= SALES_START || previewOnSale()
 }

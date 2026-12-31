@@ -10,7 +10,7 @@ export const EVENT_NAMES = [
   'read_100',
   'article_to_risk', // 記事の診断ボタン
   'article_next_read', // 「次に読む」
-  'risk_answer', // step=1〜20（N問目に答えた。答えの中身は送らない）
+  'risk_answer', // step=1〜31（N問目に答えた。答えの中身は送らない）
   'risk_result', // 結果が出た（段階は送らない）
   'risk_result_bottom', // 結果を下まで見た（#243）
   'pf_start', // 入力を始めた
@@ -32,7 +32,8 @@ export type EventName = (typeof EVENT_NAMES)[number]
 export const FIXED_PAGES = ['/data', '/free', '/free/thanks', '/program', '/risk', '/pf', '/apply'] as const
 const DATA_ARTICLE = /^\/data\/[a-z0-9-]{1,60}$/
 
-export const MAX_STEP = 20
+// 2人で答える人（FI_project #249 の C）は31問。1人で答える人は20問まで
+export const MAX_STEP = 31
 export const MAX_LEN = { sid: 40, host: 100, utm: 100 } as const
 // 同じ sid から受ける上限（受け口のインスタンスごと）
 export const SID_LIMIT = 200

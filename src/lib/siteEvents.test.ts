@@ -131,7 +131,8 @@ describe('trackEvent', () => {
     expect(run('risk_answer', { step: 1 }).ok).toBe(false)
     expect(run('risk_answer', { step: 2 }).ok).toBe(true)
     expect(run('risk_answer', { step: 20 }).ok).toBe(true)
-    expect(run('risk_answer', { step: 21 }).ok).toBe(false)
+    expect(run('risk_answer', { step: 31 }).ok).toBe(true)
+    expect(run('risk_answer', { step: 32 }).ok).toBe(false)
     expect(run('risk_answer').ok).toBe(false)
   })
 

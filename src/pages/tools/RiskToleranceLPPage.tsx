@@ -269,11 +269,11 @@ export default function RiskToleranceLPPage() {
             </p>
 
             <p>
-              だからといって、逃げればいいわけでもありません。S&P500の過去30年のデータがあります。<span className="bg-yellow-200 px-1 rounded">最良の10日間を逃し続けると、リターンは半減します</span>。そしてその最良の日は、最悪の日の直後に来ることがほとんどです。下落が怖くて市場から出た瞬間に、急回復の日も一緒に逃してしまう。リーマンなど過去4回の結果は、<Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">暴落で積立をやめた人と続けた人</Link>に計算してあります。下がった後に元の高さへ戻るまでの年数は、<Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">暴落したら、戻るまで何年？</Link>で12回を並べました。株の割合ごとにリーマンで何%下がったかは、<Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">株は何割まで持っていい？</Link>にあります。まとまったお金を一括で入れた人と分けて入れた人の勝ち負けは、<Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">一括と積立、どっちが勝った？</Link>で計算しました。決めた割合を一度も戻さずにいるとどうなったかは、<Link to="/data/rebalance-shinai" className="text-blue-600 underline">リバランスって本当に必要？</Link>にあります。
+              だからといって、逃げればいいわけでもありません。S&P500の過去30年のデータがあります。<span className="bg-yellow-200 px-1 rounded">最良の10日間を逃し続けると、リターンは半減します</span>。そしてその最良の日は、最悪の日の直後に来ることがほとんどです。下落が怖くて市場から出た瞬間に、急回復の日も一緒に逃してしまう。暴落の底で降りた人と、乗り続けた人がどうなったかは、<Link to="/data/bouraku-yameta-tsuzuketa" className="text-blue-600 underline">暴落したら、積立は止める？続ける？</Link>で計算しました。下がった後に元の高さへ戻るまでの年数は、<Link to="/data/bouraku-kaifuku-nannen" className="text-blue-600 underline">暴落したら、戻るまで何年？</Link>で12回を並べました。株の割合ごとにリーマンで何%下がったかは、<Link to="/data/kabu-wariai-saiaku-geraku" className="text-blue-600 underline">株は何割まで持っていい？</Link>にあります。一度に入れた人と、分けて入れた人の違いは、<Link to="/data/ikkatsu-tsumitate-dotchi" className="text-blue-600 underline">まとまったお金。一度に入れる？分ける？</Link>で比べました。決めた割合を一度も戻さずにいるとどうなったかは、<Link to="/data/rebalance-shinai" className="text-blue-600 underline">リバランスって本当に必要？</Link>にあります。
             </p>
 
             <p>
-              <span className="underline decoration-blue-400 decoration-2 underline-offset-4">市場に居続けることが、長期投資の唯一の正解です</span>。でも、それができなかった。自分のリスク許容度を把握していなかったから。
+              <span className="underline decoration-blue-400 decoration-2 underline-offset-4">市場に居続けること。それが、自分がたどり着いた答えです</span>。でも、以前の自分には、それができなかった。自分のリスク許容度を把握していなかったから。
             </p>
           </div>
         </section>

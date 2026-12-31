@@ -505,7 +505,7 @@ export default function Age50sLPPage() {
 
             {/* CTA */}
             <div className="text-center pt-8 space-y-4">
-              <p className="text-lg text-gray-700">2つの診断と、その見方を解説する動画3本を、無料でお届けしています。</p>
+              <p className="text-lg text-gray-700">2つの診断と、先に決めておく6つのことを解説する動画6本を、無料でお届けしています。</p>
               <FreeSignupCTA />
             </div>
 

@@ -126,7 +126,7 @@ export type TrackDeps = {
   sender?: Sender
 }
 
-/** 動きを1つ送る。送ったら true。step は診断のN問目（1〜20）だけ */
+/** 動きを1つ送る。送ったら true。step は診断のN問目（1〜31。2人で答える人は31問）だけ */
 export function trackEvent(name: EventName, opts: { step?: number } = {}, deps: TrackDeps = {}): boolean {
   try {
     if (typeof window === 'undefined') return false

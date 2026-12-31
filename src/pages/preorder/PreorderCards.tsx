@@ -52,7 +52,7 @@ export function HeroCard({ onSale = false }: { onSale?: boolean }) {
         <p className="mt-4 text-[15px] md:text-lg text-gray-700 leading-relaxed">
           相場が荒れても、状況が変わっても。
           <br />
-          測り直し、整えながら回し続ける仕組みを、<Marker>自分の手で。</Marker>
+          測り直し、整えながら回し続ける仕組みを、<Marker nowrap>自分の手で。</Marker>
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-sm font-bold">
           <span className="rounded-full bg-blue-50 text-blue-700 px-3 py-1.5">

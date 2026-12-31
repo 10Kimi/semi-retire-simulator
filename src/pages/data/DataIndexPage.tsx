@@ -5,7 +5,13 @@ import { DataH2, HERO_BLUE, HERO_YELLOW } from '../../components/data/DataParts'
 import { breadcrumbListSchema } from '../../lib/seo/schemas'
 import { DataRiskCta } from './DataRiskCta'
 import { DataArticleCard } from './DataArticleCard'
-import { DATA_ARTICLES, DATA_GROUPS, DATA_INDEX_NAME, DATA_INDEX_PATH } from './dataArticles'
+import {
+  DATA_ARTICLES,
+  DATA_GROUPS,
+  DATA_GUIDES,
+  DATA_GUIDE_HEADING,
+  DATA_INDEX_NAME, DATA_INDEX_PATH,
+} from './dataArticles'
 
 const TITLE = '長期運用に役立つ記事｜お金の不安を、質問から探す'
 const DESCRIPTION =
@@ -15,7 +21,7 @@ const ORIGIN = 'https://fire.largogk.jp'
 
 /** 一覧ページの構造化データ：CollectionPage＋ItemList */
 export function dataIndexSchema(): Record<string, unknown> {
-  const items = DATA_GROUPS.flatMap((g) => g.slugs).map((s) => DATA_ARTICLES[s])
+  const items = [...DATA_GROUPS.flatMap((g) => g.slugs).map((s) => DATA_ARTICLES[s]), ...DATA_GUIDES]
   return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -67,6 +73,14 @@ export default function DataIndexPage() {
                 </div>
               </section>
             ))}
+            <section>
+              <DataH2 slim>{DATA_GUIDE_HEADING}</DataH2>
+              <div>
+                {DATA_GUIDES.map((g) => (
+                  <DataArticleCard key={g.path} article={g} />
+                ))}
+              </div>
+            </section>
             <div className="mt-12">
               <DataRiskCta page="index" />
             </div>

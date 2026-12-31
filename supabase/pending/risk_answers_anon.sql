@@ -8,12 +8,13 @@ create table if not exists public.risk_answers_anon (
   id uuid primary key default gen_random_uuid(),
   -- 日だけ（日本時間）。時刻は持たない
   day date not null default ((now() at time zone 'Asia/Tokyo')::date),
-  -- 20問の答え（選択肢の番号。0から数える。質問の並びは src/logic/riskDetailQuestions.ts と同じ）
+  -- 20問の答え（選択肢の番号。0から数える。質問の並びは src/logic/riskDetailQuestions.ts と同じ。
+  -- 2人で答える人（#249 の C）も、採用した20問分だけを入れる。配偶者の答え・選んだ受け方は入れない。C8 は9択なので最大8）
   answers smallint[] not null check (
     array_length(answers, 1) = 20
     and array_position(answers, null) is null
     and 0 <= all (answers)
-    and 6 >= all (answers)
+    and 8 >= all (answers)
   ),
   -- 結果の段階（final_level 1〜7）
   level smallint not null check (level between 1 and 7)

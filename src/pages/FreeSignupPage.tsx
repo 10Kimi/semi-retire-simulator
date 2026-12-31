@@ -96,7 +96,7 @@ function FollowingSignup() {
         className={`${base} hidden md:block fixed bottom-6 right-6 z-40 w-80 bg-white shadow-lg rounded-xl p-5 border border-gray-100`}
       >
         {close}
-        <p className="font-bold text-gray-800 mb-4 pr-6">診断2つと解説動画3本を無料で</p>
+        <p className="font-bold text-gray-800 mb-4 pr-6">診断2つと解説動画6本を無料で</p>
         <SignupButton compact />
       </div>
       <div
@@ -140,7 +140,7 @@ function Hero() {
         <div className="mt-6">
           <SignupButton />
         </div>
-        <p className="mt-3 text-center text-sm text-gray-500">診断2つと解説動画3本を、無料で受け取れます</p>
+        <p className="mt-3 text-center text-sm text-gray-500">診断2つと解説動画6本を、無料で受け取れます</p>
       </div>
     </section>
   )
@@ -259,15 +259,15 @@ const RECEIVE = [
     title: 'ポートフォリオ診断（PF診断）',
     text: '今のポートフォリオのリスク量を計算し、①とのズレを確かめます。',
   },
-  { icon: PlayCircle, title: '診断の見方を解説する動画3本', text: '登録の確認のあと、メールで1日1本ずつ届きます。' },
+  { icon: PlayCircle, title: '長く続けるために、先に決めておく6つのことの動画6本', text: '登録の確認のあと、メールで1日1本ずつ届きます。' },
 ]
 
 export default function FreeSignupPage() {
   return (
     <>
       <SEOHead
-        title="無料で受け取る｜診断2つと解説動画3本 | お金の仕組み化プログラム"
-        description="長く続けられる資産運用の仕組みを持っているか。リスク許容度診断・ポートフォリオ診断と、その見方を解説する動画3本で確かめます。"
+        title="無料で受け取る｜診断2つと解説動画6本 | お金の仕組み化プログラム"
+        description="長く続けられる資産運用の仕組みを持っているか。リスク許容度診断・ポートフォリオ診断と、先に決めておく6つのことを解説する動画6本で確かめます。"
         canonical="/free"
       />
       <Layout>

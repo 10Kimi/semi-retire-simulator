@@ -12,8 +12,12 @@ export function Em({ children }: { children: ReactNode }) {
 }
 
 /** 蛍光ペンの下線 */
-export function Marker({ children }: { children: ReactNode }) {
-  return <span className="bg-[linear-gradient(transparent_62%,#fde68a_62%)] px-0.5">{children}</span>
+export function Marker({ children, nowrap = false }: { children: ReactNode; nowrap?: boolean }) {
+  return (
+    <span className={`bg-[linear-gradient(transparent_62%,#fde68a_62%)] px-0.5${nowrap ? ' whitespace-nowrap' : ''}`}>
+      {children}
+    </span>
+  )
 }
 
 export function Card({

@@ -19,7 +19,7 @@ export function DataHero({
   sub,
   note,
 }: {
-  lead: string
+  lead: ReactNode
   question: ReactNode
   sub: string
   note: string

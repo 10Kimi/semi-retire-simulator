@@ -17,6 +17,17 @@ describe('質問と選択肢の数が合っている', () => {
   it('OPTION_COUNTS は質問ファイルの並び・選択肢の数と同じ', () => {
     expect(RISK_DETAIL_QUESTIONS.map((q) => q.options.length)).toEqual([...OPTION_COUNTS])
   })
+  it('C8 は9択（共働き・子供あり、FI_project #249）。8は通り、9は通らない', () => {
+    expect(OPTION_COUNTS[7]).toBe(9)
+    const a = zeros()
+    a[7] = 8
+    expect(cleanRiskAnswers({ answers: a, level: 3 })).not.toBeNull()
+    a[7] = 9
+    expect(cleanRiskAnswers({ answers: a, level: 3 })).toBeNull()
+  })
+  it('2人で答える人も、送る答えは採用した20問分だけ（31個は通さない）', () => {
+    expect(cleanRiskAnswers({ answers: new Array(31).fill(0), level: 3 })).toBeNull()
+  })
 })
 
 describe('cleanRiskAnswers（受け口が通すもの）', () => {

@@ -4,7 +4,7 @@
 // 日付は DB が日だけを付ける（受け口は決めない）。
 
 // 質問ごとの選択肢の数（src/logic/riskDetailQuestions.ts の並びと同じ。テストで突き合わせる）
-export const OPTION_COUNTS = [7, 7, 5, 4, 4, 6, 7, 6, 4, 4, 4, 4, 4, 2, 2, 4, 3, 4, 4, 4] as const
+export const OPTION_COUNTS = [7, 7, 5, 4, 4, 6, 7, 9, 4, 4, 4, 4, 4, 2, 2, 4, 3, 4, 4, 4] as const
 export const QUESTION_COUNT = OPTION_COUNTS.length
 export const MIN_LEVEL = 1
 export const MAX_LEVEL = 7

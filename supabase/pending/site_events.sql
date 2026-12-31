@@ -18,8 +18,8 @@ create table if not exists public.site_events (
     'program_apply_click', 'apply_checkout_click'
   )),
   page text not null check (char_length(page) between 1 and 80 and page ~ '^/[a-z0-9/-]*$'),
-  -- 診断の N 問目（risk_answer のときだけ 1〜20）。答えの中身は入れない
-  step smallint check (step between 1 and 20),
+  -- 診断の N 問目（risk_answer のときだけ 1〜31。2人で答える人は31問）。答えの中身は入れない
+  step smallint check (step between 1 and 31),
   -- 参照元のホスト名だけ（URL・パスは入れない）
   ref_host text check (char_length(ref_host) <= 100),
   utm_source text check (char_length(utm_source) <= 100),

@@ -10,6 +10,7 @@ import {
   type SignupSource,
 } from '../../lib/riskPopup';
 import type { RiskResult } from '../../types/risk';
+import type { RiskMode } from '../../logic/riskCouple';
 import { RISK_LEVEL_DEFS, getRiskLevelDef } from '../../logic/riskScoring';
 import { MODEL_ALLOCATIONS, MODEL_META, ASSET_CLASSES } from '../../lib/rb/types';
 import { Link } from 'react-router-dom';
@@ -24,6 +25,28 @@ interface Props {
   onRetry: () => void;
   /** 名前を聞く画面を出している間は true。登録のポップアップを重ねず、閉じてから数え始める */
   holdPopup?: boolean;
+  /** 診断の受け方（FI_project #249）。省略は自分のお金だけ */
+  mode?: RiskMode;
+  /** 2人とも答えたか（couple_both で、途中で「自分の分だけ」にしなかった） */
+  bothAnswered?: boolean;
+}
+
+/** 呼び方：自分のお金だけなら「あなた」、ご夫婦・パートナーのお金なら「お二人」 */
+function ownerWord(mode: RiskMode | undefined): string {
+  return !mode || mode === 'self' ? 'あなた' : 'お二人';
+}
+
+/** ご夫婦・パートナーで受けた人への一言（どちらの答えで決まったかは出さない） */
+function CoupleNote({ mode, bothAnswered }: { mode?: RiskMode; bothAnswered?: boolean }) {
+  if (!mode || mode === 'self') return null;
+  return (
+    <div className="text-center text-xs text-gray-600 space-y-1" data-testid="couple-note">
+      {mode === 'couple_both' && bothAnswered && (
+        <p>お二人とも続けやすい水準に合わせています。</p>
+      )}
+      <p>見直すときも、同じ選び方で受けてください。</p>
+    </div>
+  );
 }
 
 function LevelBar({ level, label }: { level: number; label: string }) {
@@ -46,18 +69,18 @@ function LevelBar({ level, label }: { level: number; label: string }) {
  * 計算・保存（final_level 1〜7）はどちらも同じ。
  * 有料かどうかを読み込んでいる間はどちらも出さない（有料の人に3段階が一瞬出ないように、/pf と同じ）。
  */
-export default function RiskResultDisplay({ result, onRetry, holdPopup }: Props) {
+export default function RiskResultDisplay({ result, onRetry, holdPopup, mode, bothAnswered }: Props) {
   const { isPremium, loading } = useIsPremium();
   const view = tierView(loading, isPremium);
   if (view === 'loading') {
     return <p className="text-sm text-gray-500 text-center py-10">結果を読み込み中...</p>;
   }
   return view === 'levels7'
-    ? <PremiumRiskResult result={result} onRetry={onRetry} />
-    : <FreeRiskResult result={result} onRetry={onRetry} holdPopup={holdPopup} />;
+    ? <PremiumRiskResult result={result} onRetry={onRetry} mode={mode} bothAnswered={bothAnswered} />
+    : <FreeRiskResult result={result} onRetry={onRetry} holdPopup={holdPopup} mode={mode} bothAnswered={bothAnswered} />;
 }
 
-export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
+export function FreeRiskResult({ result, onRetry, holdPopup = false, mode, bothAnswered }: Props) {
   const { capacityScore, toleranceScore, finalLevel, gapMessage } = result;
   const tier = levelToTier(finalLevel);
 
@@ -110,19 +133,19 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
           source={popup.source}
           heading={
             <>
-              あなたは「{tier.name}」。
+              {ownerWord(mode)}は「{tier.name}」。
               <br />
               では、今の持ち方は、それに合っていますか？
             </>
           }
-          description="結果の見方と、ズレの確かめ方を、動画3本で無料でお届けします。1日1本ずつ、メールで届きます。"
+          description="長く続けるために、先に決めておく6つのことを、動画6本で無料でお届けします。1日1本ずつ、メールで届きます。"
           buttonLabel="メールで受け取る →"
           showPrivacyNote
         />
       )}
       {/* メインの段階表示 */}
       <div className="text-center">
-        <p className="text-xs text-gray-500 mb-2">あなたのリスク許容度</p>
+        <p className="text-xs text-gray-500 mb-2">{ownerWord(mode)}のリスク許容度</p>
         <div className={`inline-flex items-center gap-3 px-6 py-4 rounded-xl ${tier.color}`}>
           <span className={`text-3xl font-bold ${tier.textColor}`}>{tier.name}</span>
         </div>
@@ -152,7 +175,7 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
               >
                 <span className="w-20">{def.name}</span>
                 <span className="text-gray-400">{def.volatility}</span>
-                {isActive && <span className="ml-auto text-xs font-bold">← あなた</span>}
+                {isActive && <span className="ml-auto text-xs font-bold">← {ownerWord(mode)}</span>}
               </div>
             );
           })}
@@ -170,7 +193,7 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
           この段階に合っているか
         </h3>
         <p className="text-sm text-gray-700 leading-relaxed mb-4 text-left">
-          診断の見方から、今の持ち方の確かめ方までを、動画3本で無料で解説しています。メールで1日1本ずつお届けします。
+          今の持ち方の確かめ方から、暴落の日の備えまでを、動画6本で無料で解説しています。メールで1日1本ずつお届けします。
         </p>
         {formReady ? (
           <button
@@ -190,6 +213,8 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
         )}
       </div>
 
+      <CoupleNote mode={mode} bothAnswered={bothAnswered} />
+
       <div className="text-center">
         <button
           onClick={onRetry}
@@ -203,7 +228,7 @@ export function FreeRiskResult({ result, onRetry, holdPopup = false }: Props) {
   );
 }
 
-export function PremiumRiskResult({ result, onRetry }: Props) {
+export function PremiumRiskResult({ result, onRetry, mode, bothAnswered }: Props) {
   const { capacityScore, toleranceScore, finalLevel, gapMessage, levelDef } = result;
   const { user } = useAuth();
   const [adopt, setAdopt] = useState<'idle' | 'saving' | 'done' | 'failed'>('idle');
@@ -219,7 +244,7 @@ export function PremiumRiskResult({ result, onRetry }: Props) {
     <div className="animate-fade-in space-y-6">
       {/* メインレベル表示 */}
       <div className="text-center">
-        <p className="text-xs text-gray-500 mb-2">あなたのリスク許容度</p>
+        <p className="text-xs text-gray-500 mb-2">{ownerWord(mode)}のリスク許容度</p>
         <div className={`inline-flex items-center gap-3 px-6 py-4 rounded-xl ${levelDef.color}`}>
           <span className={`text-3xl font-bold ${levelDef.textColor}`}>
             レベル {finalLevel}
@@ -273,7 +298,7 @@ export function PremiumRiskResult({ result, onRetry }: Props) {
                 <span className="w-20">{def.name}</span>
                 <span className="text-gray-400">{def.volatility}</span>
                 {isActive && (
-                  <span className="ml-auto text-xs font-bold">← あなた</span>
+                  <span className="ml-auto text-xs font-bold">← {ownerWord(mode)}</span>
                 )}
               </div>
             );
@@ -379,6 +404,8 @@ export function PremiumRiskResult({ result, onRetry }: Props) {
       )}
 
       {/* やり直し */}
+      <CoupleNote mode={mode} bothAnswered={bothAnswered} />
+
       <div className="text-center">
         <button
           onClick={onRetry}

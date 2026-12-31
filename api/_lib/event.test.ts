@@ -53,10 +53,11 @@ describe('cleanEvent', () => {
     expect(JSON.stringify(r)).not.toMatch(/example|1000000|1\.2\.3\.4|u1|きみ/)
   })
 
-  it('step は risk_answer の 1〜20 だけ。ほかの動きでは null', () => {
+  it('step は risk_answer の 1〜31 だけ。ほかの動きでは null', () => {
     expect(cleanEvent({ sid: SID, name: 'risk_answer', page: '/risk', step: 7 })?.step).toBe(7)
+    expect(cleanEvent({ sid: SID, name: 'risk_answer', page: '/risk', step: 31 })?.step).toBe(31)
     expect(cleanEvent({ sid: SID, name: 'risk_answer', page: '/risk', step: 0 })).toBeNull()
-    expect(cleanEvent({ sid: SID, name: 'risk_answer', page: '/risk', step: 21 })).toBeNull()
+    expect(cleanEvent({ sid: SID, name: 'risk_answer', page: '/risk', step: 32 })).toBeNull()
     expect(cleanEvent({ sid: SID, name: 'risk_answer', page: '/risk', step: 1.5 })).toBeNull()
     expect(cleanEvent({ sid: SID, name: 'risk_answer', page: '/risk' })).toBeNull()
     expect(cleanEvent({ sid: SID, name: 'risk_result', page: '/risk', step: 5 })?.step).toBeNull()

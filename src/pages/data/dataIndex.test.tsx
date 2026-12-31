@@ -11,7 +11,7 @@ vi.mock('../../components/Layout', () => ({
 }))
 
 import DataIndexPage, { dataIndexSchema } from './DataIndexPage'
-import { DATA_ARTICLES, DATA_GROUPS, type DataSlug } from './dataArticles'
+import { DATA_ARTICLES, DATA_GROUPS, DATA_GUIDES, DATA_GUIDE_HEADING, type DataSlug } from './dataArticles'
 
 const SLUGS = Object.keys(DATA_ARTICLES) as DataSlug[]
 
@@ -20,9 +20,9 @@ const render = (el: React.ReactElement) => renderToStaticMarkup(<MemoryRouter>{e
 describe('/data 一覧', () => {
   const html = render(<DataIndexPage />)
 
-  it('3つの分け方と8本の題・答え・リンクが出る', () => {
-    expect(DATA_GROUPS.map((g) => g.heading)).toEqual(['暴落が怖い', 'どれくらい持つか迷う', '始め方と為替で迷う'])
-    expect(SLUGS).toHaveLength(8)
+  it('4つの分け方と10本の題・答え・リンクが出る', () => {
+    expect(DATA_GROUPS.map((g) => g.heading)).toEqual(['暴落が怖い', 'どれくらい持つか迷う', '始め方と為替で迷う', '資産の種類がよく分からない'])
+    expect(SLUGS).toHaveLength(10)
     expect(DATA_GROUPS.flatMap((g) => g.slugs).sort()).toEqual([...SLUGS].sort())
     for (const s of SLUGS) {
       const a = DATA_ARTICLES[s]
@@ -32,15 +32,30 @@ describe('/data 一覧', () => {
     }
   })
 
+  it('最後の見出しと読み物4本へのリンクが出る', () => {
+    expect(html).toContain(DATA_GUIDE_HEADING)
+    expect(DATA_GUIDES.map((g) => g.path)).toEqual([
+      '/tools/risk',
+      '/tools/retirement-simulation',
+      '/tools/age50s',
+      '/tools/retirement',
+    ])
+    for (const g of DATA_GUIDES) {
+      expect(html).toContain(g.title)
+      expect(html).toContain(g.answer)
+      expect(html).toContain(`href="${g.path}"`)
+    }
+  })
+
   it('診断ボタンは page=index', () => {
     expect(html).toContain('utm_content=index')
   })
 
-  it('構造化データは CollectionPage＋ItemList（8件）とパンくず', () => {
+  it('構造化データは CollectionPage＋ItemList（記事10本＋読み物4本＝14件）とパンくず', () => {
     const d = dataIndexSchema() as { '@type': string; mainEntity: { '@type': string; itemListElement: unknown[] } }
     expect(d['@type']).toBe('CollectionPage')
     expect(d.mainEntity['@type']).toBe('ItemList')
-    expect(d.mainEntity.itemListElement).toHaveLength(8)
+    expect(d.mainEntity.itemListElement).toHaveLength(14)
     expect(html).toContain('BreadcrumbList')
   })
 })

@@ -14,7 +14,7 @@ function render(props: Partial<React.ComponentProps<typeof FreeSignupDialog>> = 
 describe('FreeSignupDialog', () => {
   it('/free の見た目・文は今のまま（既定）', () => {
     const html = render();
-    expect(html).toContain('診断2つと解説動画3本を無料で受け取る');
+    expect(html).toContain('診断2つと解説動画6本を無料で受け取る');
     expect(html).toContain('メールアドレスを登録する →');
     expect(html).not.toContain('いつでも配信停止できます');
     expect(html).not.toContain('プライバシーポリシー');
@@ -30,7 +30,7 @@ describe('FreeSignupDialog', () => {
           では、今の持ち方は、それに合っていますか？
         </>
       ),
-      description: '結果の見方と、ズレの確かめ方を、動画3本で無料でお届けします。1日1本ずつ、メールで届きます。',
+      description: '長く続けるために、先に決めておく6つのことを、動画6本で無料でお届けします。1日1本ずつ、メールで届きます。',
       buttonLabel: 'メールで受け取る →',
       showPrivacyNote: true,
       source: 'risk_popup',

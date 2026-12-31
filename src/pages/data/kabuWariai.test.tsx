@@ -122,16 +122,16 @@ describe('6本目のページの HTML（prerender に入るもの）', () => {
     for (const w of ['width:100.0%', 'width:41.7%', 'width:8.3%', 'width:65.8%', 'width:65.4%']) expect(html).toContain(w)
     expect(html).toContain('background:#0f7a5c')
   })
-  it('あわせて読む：3本は rebalance-shinai・bouraku-kaifuku-nannen・ikkatsu-tsumitate-dotchi。診断ボタンは1つ、よくある質問の中に /risk のリンク', () => {
+  it('あわせて読む：3本は rebalance-shinai・sp500-orukan-dake・ikkatsu-tsumitate-dotchi。診断ボタンは1つ、よくある質問の中に /risk のリンク', () => {
     for (const [p, t] of [
       ['rebalance-shinai', 'リバランスって、本当に必要？'],
-      ['bouraku-kaifuku-nannen', '暴落したら、戻るまで何年？'],
+      ['sp500-orukan-dake', 'S&amp;P500やオルカンだけで、大丈夫？'],
       ['ikkatsu-tsumitate-dotchi', 'まとまったお金。一度に入れる？分ける？'],
     ]) {
       expect(html).toContain(`href="/data/${p}"`)
       expect(html).toContain(t)
     }
-    expect(html).toContain('ほかの質問を見る（全8本）')
+    expect(html).toContain('ほかの質問を見る（全10本）')
     expect(html).toContain('utm_content=wariai-faq')
     expect(html.split('utm_content=wariai"').length - 1).toBe(1)
   })
