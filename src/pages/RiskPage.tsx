@@ -1,9 +1,11 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Layout from '../components/Layout';
 import RiskProgressBar from '../components/risk/RiskProgressBar';
 import RiskQuestionStep from '../components/risk/RiskQuestionStep';
 import RiskSectionTransition from '../components/risk/RiskSectionTransition';
+import RiskModeSelect from '../components/risk/RiskModeSelect';
+import RiskSpouseHandover from '../components/risk/RiskSpouseHandover';
 import {
   loadAnswersFromStorage,
   clearAnswersStorage,
@@ -12,10 +14,18 @@ import {
 import RiskResultDisplay from '../components/risk/RiskResultDisplay';
 import NicknameModal from '../components/NicknameModal';
 import {
-  RISK_DETAIL_QUESTIONS,
   DETAIL_CAPACITY_QUESTIONS,
   DETAIL_TOTAL_QUESTIONS,
 } from '../logic/riskDetailQuestions';
+import {
+  type RiskMode,
+  COUPLE_TOTAL_QUESTIONS,
+  buildCoupleAnswers,
+  getRiskQuestions,
+  getSpouseQuestions,
+  previousQuestionIndex,
+  totalQuestionsFor,
+} from '../logic/riskCouple';
 import { calculateDetailResult } from '../logic/riskDetailScoring';
 import { saveRiskResult, loadLatestRisk } from '../lib/riskDb';
 import { useAuth } from '../contexts/AuthContext';
@@ -27,6 +37,8 @@ import { softwareApplicationSchema } from '../lib/seo/schemas';
 type Phase =
   | 'loading'
   | 'simple_only_redirect'
+  | 'mode_select'
+  | 'spouse_handover'
   | 'questions'
   | 'section_transition'
   | 'result';
@@ -38,6 +50,7 @@ type PendingSave = {
   fromStorage: boolean;
 };
 
+/** 本人の問題数（保存・計算に使う20問）。2人で答えるときは配偶者の11問が後ろに付く */
 const TOTAL_QUESTIONS = DETAIL_TOTAL_QUESTIONS;
 const CAPACITY_COUNT = DETAIL_CAPACITY_QUESTIONS.length;
 
@@ -47,8 +60,10 @@ export default function RiskPage() {
 
   const [phase, setPhase] = useState<Phase>('loading');
   const [questionIndex, setQuestionIndex] = useState(0);
+  const [mode, setMode] = useState<RiskMode>('self');
+  const [bothAnswered, setBothAnswered] = useState(false);
   const [answers, setAnswers] = useState<(RiskAnswer | null)[]>(
-    () => new Array(TOTAL_QUESTIONS).fill(null)
+    () => new Array(COUPLE_TOTAL_QUESTIONS).fill(null)
   );
   const [result, setResult] = useState<RiskResult | null>(null);
   const [saving, setSaving] = useState(false);
@@ -75,7 +90,13 @@ export default function RiskPage() {
     if (save.fromStorage) clearAnswersStorage();
   }, []);
 
-  const currentQuestion = RISK_DETAIL_QUESTIONS[questionIndex];
+  const questions = useMemo(
+    () => [...getRiskQuestions(mode), ...(mode === 'couple_both' ? getSpouseQuestions() : [])],
+    [mode]
+  );
+  const totalQuestions = totalQuestionsFor(mode);
+  const isSpouseStep = questionIndex >= TOTAL_QUESTIONS;
+  const currentQuestion = questions[questionIndex];
   const selectedAnswer = answers[questionIndex];
 
   // 初期判定: ログイン済みで過去 version='simple' のみのユーザーは強制リダイレクト画面に遷移
@@ -86,7 +107,7 @@ export default function RiskPage() {
     if (searchParams.get('show_result') === '1' && user) return;
 
     if (!user) {
-      setPhase('questions');
+      setPhase('mode_select');
       return;
     }
 
@@ -97,12 +118,12 @@ export default function RiskPage() {
         if (data && data.version === 'simple') {
           setPhase('simple_only_redirect');
         } else {
-          setPhase('questions');
+          setPhase('mode_select');
         }
       })
       .catch(() => {
         if (cancelled) return;
-        setPhase('questions');
+        setPhase('mode_select');
       });
 
     return () => {
@@ -158,10 +179,29 @@ export default function RiskPage() {
   );
 
   const startDiagnosis = useCallback(() => {
-    setAnswers(new Array(TOTAL_QUESTIONS).fill(null));
+    setAnswers(new Array(COUPLE_TOTAL_QUESTIONS).fill(null));
     setQuestionIndex(0);
+    setBothAnswered(false);
+    setPhase('mode_select');
+  }, []);
+
+  const handleModeSelect = useCallback((m: RiskMode) => {
+    setMode(m);
+    setAnswers(new Array(COUPLE_TOTAL_QUESTIONS).fill(null));
+    setQuestionIndex(0);
+    setBothAnswered(false);
     setPhase('questions');
   }, []);
+
+  /** 本人の20問だけで結果を出す（A・B、または C で「今回は自分の分だけ」） */
+  const finishSelf = useCallback(
+    (all: (RiskAnswer | null)[]) => {
+      const own = all.slice(0, TOTAL_QUESTIONS).filter((a): a is RiskAnswer => a !== null);
+      setBothAnswered(false);
+      showResult(own);
+    },
+    [showResult]
+  );
 
   const handleSelect = useCallback(
     (index: number, value: number) => {
@@ -183,9 +223,22 @@ export default function RiskPage() {
 
     const nextIndex = questionIndex + 1;
 
-    if (nextIndex >= TOTAL_QUESTIONS) {
-      const validAnswers = answers.filter((a): a is RiskAnswer => a !== null);
-      showResult(validAnswers);
+    if (nextIndex >= totalQuestions) {
+      if (mode === 'couple_both') {
+        // 2人とも答えた：T の12問の合計点が低いほうの答えで20問分を作る
+        const own = answers.slice(0, TOTAL_QUESTIONS).filter((a): a is RiskAnswer => a !== null);
+        const spouse = answers.slice(TOTAL_QUESTIONS).filter((a): a is RiskAnswer => a !== null);
+        setBothAnswered(true);
+        showResult(buildCoupleAnswers(own, spouse));
+      } else {
+        finishSelf(answers);
+      }
+      return;
+    }
+
+    if (mode === 'couple_both' && nextIndex === TOTAL_QUESTIONS) {
+      setQuestionIndex(nextIndex);
+      setPhase('spouse_handover');
       return;
     }
 
@@ -196,13 +249,14 @@ export default function RiskPage() {
     }
 
     setQuestionIndex(nextIndex);
-  }, [questionIndex, answers, showResult]);
+  }, [questionIndex, answers, showResult, finishSelf, mode, totalQuestions]);
 
   const handleBack = useCallback(() => {
-    if (questionIndex > 0) {
-      setQuestionIndex(questionIndex - 1);
-      setPhase('questions');
-    }
+    // 配偶者の1問目からは、本人の質問・答えに戻れない
+    const prev = previousQuestionIndex(questionIndex);
+    if (prev === null) return;
+    setQuestionIndex(prev);
+    setPhase('questions');
   }, [questionIndex]);
 
   const handleSectionContinue = useCallback(() => {
@@ -211,11 +265,12 @@ export default function RiskPage() {
 
   const handleRetry = useCallback(() => {
     setQuestionIndex(0);
-    setAnswers(new Array(TOTAL_QUESTIONS).fill(null));
+    setAnswers(new Array(COUPLE_TOTAL_QUESTIONS).fill(null));
     setResult(null);
     setFailedSave(null);
     setRestored(false);
-    setPhase('questions');
+    setBothAnswered(false);
+    setPhase('mode_select');
   }, []);
 
   if (authLoading && searchParams.get('show_result') === '1') {
@@ -288,14 +343,25 @@ export default function RiskPage() {
               リスク許容度診断
             </h1>
             <p className="text-xs text-gray-500">
-              約5分 ・ 全{TOTAL_QUESTIONS}問
+              {phase === 'mode_select'
+                ? '約5分 ・ 全20問（ご夫婦・パートナーの2人で答える場合は31問）'
+                : `約5分 ・ 全${totalQuestions}問`}
             </p>
           </div>
         )}
 
+        {phase === 'mode_select' && <RiskModeSelect onSelect={handleModeSelect} />}
+
+        {phase === 'spouse_handover' && (
+          <RiskSpouseHandover
+            onContinue={() => setPhase('questions')}
+            onSkip={() => finishSelf(answers)}
+          />
+        )}
+
         {/* Progress bar */}
         {(phase === 'questions' || phase === 'section_transition') && (
-          <RiskProgressBar current={questionIndex + 1} total={TOTAL_QUESTIONS} />
+          <RiskProgressBar current={questionIndex + 1} total={totalQuestions} />
         )}
 
         {/* Section label */}
@@ -310,6 +376,11 @@ export default function RiskPage() {
             >
               {currentQuestion.section === 'capacity' ? '投資余力' : '投資許容度'}
             </span>
+            {isSpouseStep && (
+              <span className="ml-2 inline-block text-xs px-2 py-0.5 rounded-full font-medium bg-amber-100 text-amber-700">
+                配偶者・パートナーの方
+              </span>
+            )}
           </div>
         )}
 
@@ -322,7 +393,7 @@ export default function RiskPage() {
             onSelect={handleSelect}
             onNext={handleNext}
             onBack={handleBack}
-            isFirst={questionIndex === 0}
+            isFirst={previousQuestionIndex(questionIndex) === null}
           />
         )}
 
@@ -354,6 +425,8 @@ export default function RiskPage() {
               result={result}
               onRetry={handleRetry}
               holdPopup={showNicknameModal}
+              mode={mode}
+              bothAnswered={bothAnswered}
             />
             {showNicknameModal && (
               <NicknameModal onDone={() => setShowNicknameModal(false)} />

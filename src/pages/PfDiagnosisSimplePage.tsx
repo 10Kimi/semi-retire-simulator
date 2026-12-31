@@ -196,6 +196,9 @@ export default function PfDiagnosisSimplePage() {
             )}
 
             {/* 資産入力フォーム */}
+            <p className="text-xs text-gray-500 mb-1">
+              リスク許容度診断と同じ範囲（ご自分の分だけ／お二人の合計）のお金で入れてください。
+            </p>
             <p className="text-xs text-gray-500 mb-3">
               {user
                 ? '入力はこの端末のブラウザに保存されます（別の端末・ブラウザでは引き継がれません）。'
